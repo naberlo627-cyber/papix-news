@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Papix News — 14 Aralık bülteni</title>
-<meta name="description" content="107 haber: Türkiye, dünya, ekonomi, spor, magazin, yapay zekâ.">
+<meta name="description" content="106 haber, 11 alan. Her sabah 08:00.">
 <meta property="og:title" content="Papix News — 14 Aralık bülteni">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://papixnews.com.tr/bulten/2026-12-14/">
@@ -10,519 +10,544 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);line-height:1.45;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);
-border-bottom:1px solid var(--line);z-index:5}
-.bar{display:flex;align-items:center;justify-content:space-between;height:52px;max-width:680px;margin:0 auto;padding:0 20px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:-.01em;
-text-decoration:none;color:var(--ink)}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-.ust{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
+cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(27px,6.2vw,40px);
-line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
-h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-margin:34px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
-.liste{display:flex;flex-direction:column}
+.bolum{margin-top:8px;border-top:1px solid var(--line)}
+.bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
+font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
+padding:18px 0 14px;cursor:pointer}
+.bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
+.bolum .liste{display:none;padding-bottom:10px}
+.bolum.acik .liste{display:block}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
 .haber .metin{flex:1;min-width:0}
-.haber h3{font-size:16.5px;font-weight:600;line-height:1.32;letter-spacing:-.01em;margin-bottom:5px}
+.haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
-.haber img{width:88px;height:88px;border-radius:8px;object-fit:cover;flex:0 0 88px;background:#f2f2f7}
-.reklam{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
-@media (max-width:420px){.haber img{width:76px;height:76px;flex-basis:76px}}
+.geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
+.icerik p{font-size:16.5px;line-height:1.6;margin-bottom:16px}
+.icerik p:first-of-type::first-letter{float:left;font-family:Georgia,serif;font-size:52px;line-height:.9;padding:4px 8px 0 0}
+.kaynaklar{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.kaynaklar a:hover{color:var(--accent)}
+@media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
 <header><div class="bar"><a class="brand" href="https://papixnews.com.tr/"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">Pazartesi, 14 Aralık</span></div></header>
+<nav><div class="ic"><button data-t="t-rki-ye" onclick="bolumAc('t-rki-ye')">Türkiye</button><button data-t="d-nya" onclick="bolumAc('d-nya')">Dünya</button><button data-t="ekonomi" onclick="bolumAc('ekonomi')">Ekonomi</button><button data-t="yapay-zek" onclick="bolumAc('yapay-zek')">Yapay Zekâ</button><button data-t="spor" onclick="bolumAc('spor')">Spor</button><button data-t="d-nya-sporu" onclick="bolumAc('d-nya-sporu')">Dünya Sporu</button><button data-t="magazi-n" onclick="bolumAc('magazi-n')">Magazin</button><button data-t="e-i-ti-m-sa-lik" onclick="bolumAc('e-i-ti-m-sa-lik')">Eğitim &amp; Sağlık</button><button data-t="kalan-en-i-yi-haberler" onclick="bolumAc('kalan-en-i-yi-haberler')">Kalan En Iyi Haberler</button><button data-t="en-e-lenceli" onclick="bolumAc('en-e-lenceli')">En Eğlenceli</button><button data-t="en-i-lgi-n" onclick="bolumAc('en-i-lgi-n')">En Ilginç</button></div></nav>
 <div class="wrap">
 <div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="https://www.hurriyet.com.tr/gundem/mesrubat-kamyonunda-131-kilo-uyusturucu-43413288">Meşrubat kamyonunda 131 kilo uyuşturucu</a></h1>
+<h1><a href="https://papixnews.com.tr/haber/7fc0bd74b0/">Meşrubat kamyonunda 131 kilo uyuşturucu</a></h1>
 <p>İSTANBUL Emniyet Müdürlüğü Narkotik Suçlarla Mücadele Şube Müdürlüğü ve İstihbarat Şube Müdürlüğü ekiplerinin ortak yürüttüğü çalışmada, meşrubat dağıtımında kullanılan bir nakliye kamyonuyla uyuşturucu sevkıyatı yapıldığı ihbarı üzerine araç takibe alındı.</p>
 <span class="kaynak">Hürriyet</span>
 <img class="gorsel" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f0e229a7be0d9c9faa023.jpg" alt="Meşrubat kamyonunda 131 kilo uyuşturucu" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-<h2>TÜRKİYE</h2><div class="liste">
-<a class="haber" href="https://www.sozcu.com.tr/g20-zirvesinde-gazeteciler-isyan-etti-3-dolara-trump-suyu-satiliyor-p389643">
+<section class="bolum" id="b-t-rki-ye"><button onclick="ac('t-rki-ye')">TÜRKİYE<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/28f06b8a9a/">
 <div class="metin"><h3>G20 zirvesinde gazeteciler isyan etti! 3 dolara &#x27;Trump Suyu&#x27; satılıyor</h3>
 <span class="alt">Sözcü</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/miami-g-20-zirvesi-14-aralik-2026-p389609">
+<a class="haber" href="https://papixnews.com.tr/haber/59ed52feb8/">
+<div class="metin"><h3>Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar</h3>
+<span class="alt">Hürriyet · 2 kaynak</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b20437a9a7be0d9c9faa9e1.jpg" alt="Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/4786f9c020/">
 <div class="metin"><h3>Miami&#x27;de kritik G20 Zirvesi başladı! Cumhurbaşkanı Erdoğan konuşuyor</h3>
-<span class="alt">Sözcü</span></div>
-</a>
-<a class="haber" href="https://www.sozcu.com.tr/kutahya-da-isitici-faciasi-82-yasindaki-yatalak-kadin-hayatini-kaybetti-p389633">
+<span class="alt">Sözcü · 3 kaynak</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fee409a08a601f67d2797.jpg" alt="Miami&#x27;de kritik G20 Zirvesi başladı! Cumhurbaşkanı Erdoğan konuşuyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/ea30492c45/">
 <div class="metin"><h3>Kütahya’da ısıtıcı faciası: 82 yaşındaki yatalak kadın hayatını kaybetti</h3>
 <span class="alt">Sözcü</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/istanbul-15-16-17-aralik-hava-durumu-nasil-p389625">
+<a class="haber" href="https://papixnews.com.tr/haber/eb1d5c4ccf/">
 <div class="metin"><h3>AKOM tarih verdi! İstanbul&#x27;a &#x27;yalancı bahar&#x27; geliyor: 13 dereceye çıkacak</h3>
-<span class="alt">Sözcü</span></div>
+<span class="alt">Sözcü · 2 kaynak</span></div>
 </a>
-<a class="haber" href="https://www.hurriyet.com.tr/gundem/son-dakika-cumhurbaskani-erdogandan-g20-zirvesinde-onemli-aciklamalar-43414332">
-<div class="metin"><h3>Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar</h3>
-<span class="alt">Hürriyet</span></div>
-<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b20437a9a7be0d9c9faa9e1.jpg" alt="Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.sozcu.com.tr/barbie-kaymakam-tugce-orhan-derece-yapmis-torpil-iddialari-konusulunca-sinav-sonucunu-paylasti-p389573">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/09eadb8a51/">
 <div class="metin"><h3>&#x27;Barbie Kaymakam&#x27; Tuğçe Orhan derece yapmış... Torpil iddiaları konuşulunca sınav sonucunu paylaştı</h3>
-<span class="alt">Sözcü</span></div>
+<span class="alt">Sözcü · 2 kaynak</span></div>
 </a>
-<a class="haber" href="https://www.hurriyet.com.tr/gundem/icisleri-bakanligindan-burdur-vali-yardimcisi-tugce-orhan-hakkindaki-iddialara-ilsikin-aciklama-43414306">
+<a class="haber" href="https://papixnews.com.tr/haber/4423c28241/">
 <div class="metin"><h3>İçişleri Bakanlığı&#x27;ndan Burdur Vali Yardımcısı Tuğçe Orhan hakkındaki iddialara ilşikin açıklama</h3>
-<span class="alt">Hürriyet</span></div>
+<span class="alt">Hürriyet · 2 kaynak</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b20398b9a7be0d9c9faa9b4.jpg" alt="İçişleri Bakanlığı&#x27;ndan Burdur Vali Yardımcısı Tuğçe Orhan hakkındaki iddialara ilşikin açıklama" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/otomobille-carpisan-motosikletin-surucusu-asya-oldu-p389635">
+<a class="haber" href="https://papixnews.com.tr/haber/664c8a03a8/">
 <div class="metin"><h3>Otomobille çarpışan motosikletin sürücüsü Asya öldü</h3>
 <span class="alt">Sözcü</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/miami-de-g-20-zirvesi-erdogan-trump-gorusmesinde-kritik-basliklar-ne-p389603">
+<a class="haber" href="https://papixnews.com.tr/haber/998be1ffdb/">
 <div class="metin"><h3>Erdoğan-Trump görüşmesinde kritik başlıklar: F-35, S-400 ve CAATSA</h3>
 <span class="alt">Sözcü</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/murat-kurum-tbmm-butce-gorusmelerinde-konustu-p389623">
+<a class="haber" href="https://papixnews.com.tr/haber/be0fd8b5b0/">
 <div class="metin"><h3>Bakan Kurum açıkladı: Deprem bölgesinde indirimli ödeme için süre uzatılıyor</h3>
-<span class="alt">Sözcü</span></div>
+<span class="alt">Sözcü · 2 kaynak</span></div>
 </a>
-</div>
-<h2>DÜNYA</h2><div class="liste">
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/naza-belgeseli-6-2-milyon-izlenmeyi-asti-43413254">
+</div></section>
+<section class="bolum" id="b-d-nya"><button onclick="ac('d-nya')">DÜNYA<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/24978ce8a6/">
 <div class="metin"><h3>NAZA belgeseli 6.2 milyon izlenmeyi aştı</h3>
 <span class="alt">Hürriyet Dünya</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f02d19a7be0d9c9fa9f4d.jpg" alt="NAZA belgeseli 6.2 milyon izlenmeyi aştı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/trumptan-irana-tehdit-saldiriya-gecebiliriz-p389363">
-<div class="metin"><h3>Trump&#x27;tan İran&#x27;a saldırı sinyali: Petrol fiyatlarında kriz kapıda</h3>
-<span class="alt">Sözcü Dünya</span></div>
-</a>
-<a class="haber" href="https://www.sozcu.com.tr/uzerinde-kiz-cocugu-ve-balon-bulunan-trafik-tabelasini-gorenler-sasiriyor-iste-anlami-p389368">
+<a class="haber" href="https://papixnews.com.tr/haber/6959e6aa02/">
 <div class="metin"><h3>Üzerinde kız çocuğu ve balon bulunan trafik tabelasını görenler şaşırıyor: İşte anlamı</h3>
 <span class="alt">Sözcü Dünya</span></div>
 </a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/israil-iki-cephe-netanyahu-destekcileri-ve-karsitlari-sokakta-43413252">
+<a class="haber" href="https://papixnews.com.tr/haber/8b9e7a9daf/">
 <div class="metin"><h3>İsrail iki cephe! Netanyahu destekçileri ve karşıtları sokakta</h3>
 <span class="alt">Hürriyet Dünya</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f025a9a7be0d9c9fa9f3e.jpg" alt="İsrail iki cephe! Netanyahu destekçileri ve karşıtları sokakta" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/dunyanin-en-kucuk-yetimi-oldurulen-annesinin-karninda-yaralandi-43413253">
+<a class="haber" href="https://papixnews.com.tr/haber/6f6b01ce5b/">
 <div class="metin"><h3>Dünyanın en küçük yetimi! Öldürülen annesinin karnında yaralandı</h3>
 <span class="alt">Hürriyet Dünya</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f029c9a7be0d9c9fa9f45.jpg" alt="Dünyanın en küçük yetimi! Öldürülen annesinin karnında yaralandı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/irakta-diyalog-masasindan-uzlasi-cikmadi-43413257">
+<a class="haber" href="https://papixnews.com.tr/haber/eaab1aedc6/">
 <div class="metin"><h3>Irak’ta diyalog masasından uzlaşı çıkmadı</h3>
 <span class="alt">Hürriyet Dünya</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f03719a7be0d9c9fa9f60.jpg" alt="Irak’ta diyalog masasından uzlaşı çıkmadı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/microsoft-taki-acik-abd-yi-vurdu-nasa-dahil-80-kuruma-yapay-zeka-saldirisi-p389637">
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/b426b8da9d/">
 <div class="metin"><h3>Microsoft’taki açık ABD’yi vurdu: NASA dahil 80 kuruma yapay zeka saldırısı</h3>
 <span class="alt">Sözcü Dünya</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/bbc-icin-netflix-kullanicilarindan-ek-ucret-alinmayacak-p389359">
+<a class="haber" href="https://papixnews.com.tr/haber/52f306b15b/">
 <div class="metin"><h3>BBC için Netflix kullanıcılarından ek ücret alınmayacak</h3>
 <span class="alt">Sözcü Dünya</span></div>
 </a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/cumhurbaskani-erdogan-endonezyali-mevkidasi-subianto-ile-bir-araya-geldi-43413350">
-<div class="metin"><h3>Cumhurbaşkanı Erdoğan, Endonezyalı mevkidaşı Subianto ile bir araya geldi</h3>
-<span class="alt">Hürriyet Dünya</span></div>
-<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f3e160b0ee21195c6aef3.jpg" alt="Cumhurbaşkanı Erdoğan, Endonezyalı mevkidaşı Subianto ile bir araya geldi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.ntv.com.tr/dunya/avrupa-parlamentosu-komiteleri-made-in-eu-duzenlemesini-kabul-etti-1755519">
+<a class="haber" href="https://papixnews.com.tr/haber/7277b9b50f/">
 <div class="metin"><h3>Avrupa Parlamentosu komiteleri, &#x27;&#x27;Made In EU&#x27;&#x27; düzenlemesini kabul etti</h3>
-<span class="alt">NTV Dünya</span></div>
-</a>
-</div>
-<h2>EKONOMİ</h2><div class="liste">
-<a class="haber" href="https://www.bloomberght.com/anthropic-in-tehlikeli-yapay-zeka-modeli-var-mi-ceo-su-yanitladi-3797564">
-<div class="metin"><h3>Anthropic&#x27;in tehlikeli yapay zeka modeli var mı?: CEO&#x27;su yanıtladı</h3>
-<span class="alt">Bloomberg HT</span></div>
-<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797224409/3797564/jpg/1280x720" alt="Anthropic&#x27;in tehlikeli yapay zeka modeli var mı?: CEO&#x27;su yanıtladı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/erdogan-turkiye-ekonomisi-25-ceyrektir-buyumesini-surduruyor-3797687">
+<span class="alt">NTV Dünya · 3 kaynak</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797275926/3797675/jpg/1280x720" alt="Avrupa Parlamentosu komiteleri, &#x27;&#x27;Made In EU&#x27;&#x27; düzenlemesini kabul etti" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/3d2a0927e3/">
+<div class="metin"><h3>Belçika Başbakanı istifa etti</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f03039a7be0d9c9fa9f53.jpg" alt="Belçika Başbakanı istifa etti" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/dc2e6bae4b/">
+<div class="metin"><h3>Sırbistan’da bilanço ağırlaşıyor</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f033b9a7be0d9c9fa9f59.jpg" alt="Sırbistan’da bilanço ağırlaşıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
+<section class="bolum" id="b-ekonomi"><button onclick="ac('ekonomi')">EKONOMİ<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/8fc51215cf/">
 <div class="metin"><h3>Erdoğan: Türkiye ekonomisi 25 çeyrektir büyümesini sürdürüyor</h3>
 <span class="alt">Bloomberg HT</span></div>
 <img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797277803/3797687/jpg/1280x720" alt="Erdoğan: Türkiye ekonomisi 25 çeyrektir büyümesini sürdürüyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/avrupa-da-dogalgaz-fiyatlari-70-euronun-altina-dustu-3797674">
+<a class="haber" href="https://papixnews.com.tr/haber/b4e6aac6d6/">
 <div class="metin"><h3>Avrupa&#x27;da doğalgaz fiyatları 70 euronun altına düştü</h3>
 <span class="alt">Bloomberg HT</span></div>
 <img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797275456/3797674/jpg/1280x720" alt="Avrupa&#x27;da doğalgaz fiyatları 70 euronun altına düştü" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/otomotiv-uretimi-kasim-da-geriledi-3797563">
-<div class="metin"><h3>Otomotiv üretimi Kasım&#x27;da geriledi</h3>
-<span class="alt">Bloomberg HT</span></div>
-<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797223884/3797563/jpg/1280x720" alt="Otomotiv üretimi Kasım&#x27;da geriledi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/si-den-g20-de-korumaciliktan-kacinma-cagrisi-3797671">
+<a class="haber" href="https://papixnews.com.tr/haber/f6d45f86ea/">
+<div class="metin"><h3>ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı</h3>
+<span class="alt">Bloomberg HT · 2 kaynak</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797265910/3797661/jpg/1280x720" alt="ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/21ac986943/">
 <div class="metin"><h3>Şi&#x27;den G20&#x27;de korumacılıktan kaçınma çağrısı</h3>
 <span class="alt">Bloomberg HT</span></div>
 <img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797271550/3797671/jpg/1280x720" alt="Şi&#x27;den G20&#x27;de korumacılıktan kaçınma çağrısı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/3baf57d09c/">
+<div class="metin"><h3>G20&#x27;de Şi Cinping&#x27;den küresel ticaret için işbirliği mesajı</h3>
+<span class="alt">Dünya · 2 kaynak</span></div>
+<img class="" src="https://image.dunya.com/rcman/Cw1280h720q95gc/storage/files/images/2026/12/14/c1c-falh_cover.jpg" alt="G20&#x27;de Şi Cinping&#x27;den küresel ticaret için işbirliği mesajı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.bloomberght.com/kripto-saldirilarinda-9-milyar-dolarlik-rekor-kayip-3797670">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/55009d3977/">
 <div class="metin"><h3>Kripto saldırılarında 9 milyar dolarlık rekor kayıp</h3>
 <span class="alt">Bloomberg HT</span></div>
 <img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797270122/3797670/jpg/1280x720" alt="Kripto saldırılarında 9 milyar dolarlık rekor kayıp" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.dunya.com/gundem/cumhurbaskani-erdogandan-g20de-avrupaya-mesaj-turkiyesiz-rekabet-gucu-azalir-haberi-850995">
+<a class="haber" href="https://papixnews.com.tr/haber/88006878ce/">
 <div class="metin"><h3>Cumhurbaşkanı Erdoğan&#x27;dan G20&#x27;de Avrupa&#x27;ya mesaj: Türkiyesiz rekabet gücü azalır</h3>
 <span class="alt">Dünya</span></div>
 <img class="" src="https://image.dunya.com/rcman/Cw1280h720q95gc/storage/files/images/2026/12/14/ert-z2aj_cover.jpg" alt="Cumhurbaşkanı Erdoğan&#x27;dan G20&#x27;de Avrupa&#x27;ya mesaj: Türkiyesiz rekabet gücü azalır" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/yeni-euro-banknotlarinin-tasarimi-belli-oldu-3797676">
+<a class="haber" href="https://papixnews.com.tr/haber/f872832bab/">
 <div class="metin"><h3>Yeni euro banknotlarının tasarımı belli oldu</h3>
 <span class="alt">Bloomberg HT</span></div>
 <img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797276533/3797676/jpg/1280x720" alt="Yeni euro banknotlarının tasarımı belli oldu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/dogan-holding-hepiyi-sigorta-paylarinin-65-01-ini-satacak-3797673">
+<a class="haber" href="https://papixnews.com.tr/haber/1f89e82b18/">
+<div class="metin"><h3>Beşiktaş&#x27;tan Gaziantep&#x27;te kritik galibiyet</h3>
+<span class="alt">Dünya · 2 kaynak</span></div>
+<img class="" src="https://image.dunya.com/rcman/Cw1280h720q95gc/storage/files/images/2026/12/14/besiktas-bi1a_cover.jpg" alt="Beşiktaş&#x27;tan Gaziantep&#x27;te kritik galibiyet" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.com.tr/haber/8368f7b34d/">
 <div class="metin"><h3>Doğan Holding, Hepiyi Sigorta paylarını satıyor</h3>
 <span class="alt">Bloomberg HT</span></div>
 <img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797273988/3797673/jpg/1280x720" alt="Doğan Holding, Hepiyi Sigorta paylarını satıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.bloomberght.com/abd-de-2-milyon-cocuga-spacex-hisse-bagisi-3797661">
-<div class="metin"><h3>ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı</h3>
-<span class="alt">Bloomberg HT</span></div>
-<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797265910/3797661/jpg/1280x720" alt="ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
-<h2>YAPAY ZEKÂ</h2><div class="liste">
-<a class="haber" href="https://shiftdelete.net/openai-abc-varsayimi-ispat-yapay-zeka">
+</div></section>
+<section class="bolum" id="b-yapay-zek"><button onclick="ac('yapay-zek')">YAPAY ZEKÂ<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/f900818a86/">
 <div class="metin"><h3>OpenAI, abc varsayımını kanıtladığını açıkladı</h3>
 <span class="alt">ShiftDelete</span></div>
 </a>
-<a class="haber" href="https://shiftdelete.net/whatsapp-yapay-zeka-asistan-yasagi-instinct-turkiye-haric">
+<a class="haber" href="https://papixnews.com.tr/haber/e2fed96c2b/">
 <div class="metin"><h3>WhatsApp yapay zeka yasağı Türkiye&#x27;yi kapsıyor mu?</h3>
 <span class="alt">ShiftDelete</span></div>
 </a>
-<a class="haber" href="https://www.donanimhaber.com/apple-watchos-27-3-guncellemesini-yayinladi--214197">
+<a class="haber" href="https://papixnews.com.tr/haber/9df759dfa5/">
 <div class="metin"><h3>watchOS 27.3, yapay zeka yenilikleriyle yayınlandı</h3>
-<span class="alt">DonanımHaber</span></div>
+<span class="alt">DonanımHaber · 2 kaynak</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214197/1200x675apple-watchos-27-3-guncellemesini-yayinladi.jpg" alt="watchOS 27.3, yapay zeka yenilikleriyle yayınlandı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.donanimhaber.com/suno-nun-rakibi-ace-music-v1-artik-yerel-olarak-da-calisabiliyor--214178">
+<a class="haber" href="https://papixnews.com.tr/haber/fb61e090ed/">
 <div class="metin"><h3>Müzik üretiminde Suno&#x27;yu geride bırakan ACE Music v1, artık yerel olarak çalıştırılabiliyor</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214178/1200x675suno-nun-rakibi-ace-music-v1-artik-yerel-olarak-da-calisabiliyor.jpg" alt="Müzik üretiminde Suno&#x27;yu geride bırakan ACE Music v1, artık yerel olarak çalıştırılabiliyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.donanimhaber.com/ios-27-3-guncellemesi-yayinlandi-turkce-siri-ai-geldi--214196">
+<a class="haber" href="https://papixnews.com.tr/haber/1468ecca8b/">
 <div class="metin"><h3>iOS 27.3 yayınlandı: Türkçe Siri AI sonunda geldi</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214196/1200x675ios-27-3-guncellemesi-yayinlandi-turkce-siri-ai-geldi.jpg" alt="iOS 27.3 yayınlandı: Türkçe Siri AI sonunda geldi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/6766033d8d/">
 <div class="metin"><h3>Apple’s iOS 27.3 update expands Siri AI</h3>
 <span class="alt">The Verge</span></div>
 </a>
-<a class="haber" href="https://www.donanimhaber.com/google-antigravity-ssd-lerin-omrunu-tuketiyor-olabilir--214182">
+<a class="haber" href="https://papixnews.com.tr/haber/ce1289fcf6/">
+<div class="metin"><h3>Claude ile ana ekran widget&#x27;ı yapabilirsiniz</h3>
+<span class="alt">ShiftDelete</span></div>
+</a>
+<a class="haber" href="https://papixnews.com.tr/haber/bba85ff4b4/">
 <div class="metin"><h3>Google&#x27;ın yapay zeka aracı Antigravity, SSD&#x27;lerin ömrünü tüketiyor olabilir</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214182/1200x675google-antigravity-ssd-lerin-omrunu-tuketiyor-olabilir.jpg" alt="Google&#x27;ın yapay zeka aracı Antigravity, SSD&#x27;lerin ömrünü tüketiyor olabilir" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.donanimhaber.com/happywan-wan-4-0-ai-ile-video-uretiminde-citayi-yukseltti--214180">
+<a class="haber" href="https://papixnews.com.tr/haber/37a05cff32/">
 <div class="metin"><h3>HappyWan (Wan 4.0), AI ile video üretiminde çıtayı yükseltti: Tek seferde 45 saniye</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214180/1200x675happywan-wan-4-0-ai-ile-video-uretiminde-citayi-yukseltti.jpg" alt="HappyWan (Wan 4.0), AI ile video üretiminde çıtayı yükseltti: Tek seferde 45 saniye" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use">
+<a class="haber" href="https://papixnews.com.tr/haber/a88f38f77d/">
 <div class="metin"><h3>OpenAI claims ChatGPT will use your computer faster than you can with Skydive</h3>
 <span class="alt">The Verge</span></div>
 </a>
-<a class="haber" href="https://www.donanimhaber.com/yapay-zeka-icin-kac-gb-ram-gerekir--214082">
-<div class="metin"><h3>Yapay zeka için kaç GB RAM gerekir? En iyi Laptop önerileri</h3>
-<span class="alt">DonanımHaber</span></div>
-<img class="" src="https://www.donanimhaber.com/images/images/haber/214082/1200x675yapay-zeka-icin-kac-gb-ram-gerekir.jpg" alt="Yapay zeka için kaç GB RAM gerekir? En iyi Laptop önerileri" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
-<h2>SPOR</h2><div class="liste">
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/eczacibasi-peron-istanbul-0-3-vakifbank-mac-ozeti-fivb-kadinlar-dunya-kulupler-sampiyonasi-finali-43413376">
+</div></section>
+<section class="bolum" id="b-spor"><button onclick="ac('spor')">SPOR<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/2a3db33233/">
 <div class="metin"><h3>Eczacıbaşı Peron İstanbul 0-3 VakıfBank maç özeti (FIVB Kadınlar Dünya Kulüpler Şampiyonası finali)</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f72e09a7be0d9c9faa0ff.jpg" alt="Eczacıbaşı Peron İstanbul 0-3 VakıfBank maç özeti (FIVB Kadınlar Dünya Kulüpler Şampiyonası finali)" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/kerem-akturkoglu-galibiyet-sevincine-katilmadi-43413349">
+<a class="haber" href="https://papixnews.com.tr/haber/e576e33123/">
 <div class="metin"><h3>Kerem Aktürkoğlu galibiyet sevincine katılmadı!</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f37ab2e3f29d06ac18162.jpg" alt="Kerem Aktürkoğlu galibiyet sevincine katılmadı!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/avrupanin-en-golcu-stoperi-milan-skriniar-43413234">
+<a class="haber" href="https://papixnews.com.tr/haber/8e4363fd0f/">
 <div class="metin"><h3>Avrupa&#x27;nın en golcü stoperi Milan Skriniar!</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1ef4252e3f29d06ac18123.jpg" alt="Avrupa&#x27;nın en golcü stoperi Milan Skriniar!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/barcelona-baskani-joan-laportadan-vlahovic-aciklamasi-43413232">
+<a class="haber" href="https://papixnews.com.tr/haber/be1b5d3e92/">
 <div class="metin"><h3>Barcelona Başkanı Joan Laporta&#x27;dan Vlahovic açıklaması!</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1ef3ee2e3f29d06ac1811b.jpg" alt="Barcelona Başkanı Joan Laporta&#x27;dan Vlahovic açıklaması!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/besiktas-kritik-virajda-43413201">
-<div class="metin"><h3>Beşiktaş kritik virajda!</h3>
-<span class="alt">Hürriyet Spor</span></div>
-<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1ef3dc2e3f29d06ac18113.jpg" alt="Beşiktaş kritik virajda!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/volkan-demirel-5-6-transferle-lige-tutunabiliriz-43414337">
+<a class="haber" href="https://papixnews.com.tr/haber/a51782fad7/">
 <div class="metin"><h3>Volkan Demirel: &#x27;5-6 transferle lige tutunabiliriz!&#x27;</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b204a20052c311acfb5d773.jpg" alt="Volkan Demirel: &#x27;5-6 transferle lige tutunabiliriz!&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/hyeon-gyu-ohtan-tarihe-gecen-cikis-cenk-tosundan-sonra-bir-ilk-43414266">
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/90e4862ed6/">
 <div class="metin"><h3>Hyeon-gyu Oh&#x27;tan tarihe geçen çıkış! Cenk Tosun&#x27;dan sonra bir ilk</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b203fba052c311acfb5d74a.jpg" alt="Hyeon-gyu Oh&#x27;tan tarihe geçen çıkış! Cenk Tosun&#x27;dan sonra bir ilk" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/vincenzo-italiano-boyle-devam-etmemiz-gerekiyor-dogru-yoldayiz-43414340">
+<a class="haber" href="https://papixnews.com.tr/haber/398a187bfb/">
 <div class="metin"><h3>Vincenzo Italiano: &#x27;Böyle devam etmemiz gerekiyor, doğru yoldayız&#x27;</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b2048ef9a7be0d9c9faa9fa.jpg" alt="Vincenzo Italiano: &#x27;Böyle devam etmemiz gerekiyor, doğru yoldayız&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/pubg-mobile-dunya-sampiyonasi-espor-muzik-ve-eglence-dunyasini-istanbulda-bulusturdu-43414265">
+<a class="haber" href="https://papixnews.com.tr/haber/859ac7590b/">
 <div class="metin"><h3>PUBG Mobile Dünya Şampiyonası espor, müzik ve eğlence dünyasını İstanbul’da buluşturdu</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b2023ba052c311acfb5d70d.jpg" alt="PUBG Mobile Dünya Şampiyonası espor, müzik ve eğlence dünyasını İstanbul’da buluşturdu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/sporarena/manchester-citynin-kural-ihlali-davasinda-temyiz-sureci-basliyor-43414078">
+<a class="haber" href="https://papixnews.com.tr/haber/6c0784e24c/">
 <div class="metin"><h3>Manchester City&#x27;nin kural ihlali davasında temyiz süreci başlıyor</h3>
 <span class="alt">Hürriyet Spor</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fee089a7be0d9c9faa6e1.jpg" alt="Manchester City&#x27;nin kural ihlali davasında temyiz süreci başlıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
-<h2>DÜNYA SPORU</h2><div class="liste">
-<a class="haber" href="https://www.ntv.com.tr/sporskor/vakifbank-5inci-kez-dunya-sampiyonu-1755386">
+<a class="haber" href="https://papixnews.com.tr/haber/54b3bbc280/">
+<div class="metin"><h3>Thomas Reis&#x27;ten Fenerbahçe maçı itirafı: &#x27;Golden sonra toparlanamadık&#x27;</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1eeadb9a7be0d9c9fa9f17.jpg" alt="Thomas Reis&#x27;ten Fenerbahçe maçı itirafı: &#x27;Golden sonra toparlanamadık&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
+<section class="bolum" id="b-d-nya-sporu"><button onclick="ac('d-nya-sporu')">DÜNYA SPORU<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/f7f37f8432/">
 <div class="metin"><h3>Vakıfbank 5&#x27;inci kez Dünya Şampiyonu</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/trabzonspordan-hakem-tepkisi-1-0dan-sonra-ilginc-kararlar-verdi-canimiz-yandi-1755365">
+<a class="haber" href="https://papixnews.com.tr/haber/7dfc5446a5/">
 <div class="metin"><h3>Trabzonspor’dan hakem tepkisi. “1-0’dan sonra ilginç kararlar verdi. Canımız yandı”</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-golculer-konustu-oh-taraftar-icin-oynadim-vlahovic-besiktasta-mutluyum-yazilanlar-onemsiz-1755518">
+<a class="haber" href="https://papixnews.com.tr/haber/c8c4d6d61c/">
 <div class="metin"><h3>Golcüler konuştu. Oh: “Taraftar için oynadım, Vlahovic: “Beşiktaş’ta mutluyum. Yazılanlar önemsiz”</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-reis-yenilgiyi-onemsemedi-elbette-canimiz-yanacak-ama-ayaga-kalkabilmek-icin-onumuzde-maclar-var-1755372">
+<a class="haber" href="https://papixnews.com.tr/haber/2c110a3ef7/">
 <div class="metin"><h3>Reis yenilgiyi önemsemedi. &quot;Elbette canımız yanacak ama ayağa kalkabilmek için önümüzde maçlar var.&quot;</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-manchester-citynin-avukati-kulubu-kurtaracagindan-emin-panige-gerek-yok-1755512">
+<a class="haber" href="https://papixnews.com.tr/haber/f2b6667f28/">
 <div class="metin"><h3>Manchester City’nin avukatı kulübü kurtaracağından emin. “Paniğe gerek yok”</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-muriqiden-taraftara-penalti-gol-kacirabilirim-ama-fenerbahce-icin-mucadeleden-kacmam-1755370">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/e44700a3e4/">
 <div class="metin"><h3>Muriqi’den taraftara. “Penaltı, gol kaçırabilirim ama Fenerbahçe için mücadeleden kaçmam”</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/fenerbahcenin-ingiliz-anahtarlari-mason-greenwoodarchie-brown-1755364">
+<a class="haber" href="https://papixnews.com.tr/haber/134aac348a/">
 <div class="metin"><h3>Fenerbahçe’nin İngiliz anahtarları: Mason Greenwood&amp;Archie Brown</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-eski-fenerbahceli-futbolcunun-basina-gelmisti-unlu-kaleciyi-de-rehin-alip-ellerini-bagladilar-1755498">
+<a class="haber" href="https://papixnews.com.tr/haber/b1be061056/">
 <div class="metin"><h3>Eski Fenerbahçeli futbolcunun başına gelmişti, ünlü kaleciyi de rehin alıp ellerini bağladılar</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-fenerbahceden-ayrilmisti-anderson-talisca-sov-yapiyor-1755481">
+<a class="haber" href="https://papixnews.com.tr/haber/4199394a87/">
 <div class="metin"><h3>Fenerbahçe&#x27;den ayrılmıştı, Anderson Talisca şov yapıyor</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/sporskor/fenerbahce-tarfin-hapoel-tel-aviv-maci-ne-zaman-saat-kacta-ve-hangi-kanalda-basketbol-avrupa-ligi-1755475">
+<a class="haber" href="https://papixnews.com.tr/haber/8a60e77b62/">
 <div class="metin"><h3>Fenerbahçe Tarfin-Hapoel Tel Aviv maçı ne zaman, saat kaçta ve hangi kanalda? Basketbol Avrupa Ligi</h3>
 <span class="alt">NTV Spor</span></div>
 </a>
-</div>
-<h2>MAGAZİN</h2><div class="liste">
-<a class="haber" href="https://www.sozcu.com.tr/daha-17-dizisinin-sevilen-oyuncusu-helin-elveren-in-yeni-projesi-belli-oldu-p389541">
+</div></section>
+<section class="bolum" id="b-magazi-n"><button onclick="ac('magazi-n')">MAGAZİN<span class="adet">8 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/fb9da2cc79/">
 <div class="metin"><h3>Daha 17 dizisinin sevilen oyuncusu Helin Elveren&#x27;in yeni projesi belli oldu</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/selami-sahin-in-uc-konseri-birden-iptal-edildi-p389202">
+<a class="haber" href="https://papixnews.com.tr/haber/fcaaf67ceb/">
 <div class="metin"><h3>Selami Şahin&#x27;in üç konseri birden iptal edildi: Sağlık durumuyla ilgili açıklama yapıldı</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/yesilcam-a-damgasini-vuran-oyuncu-hulya-kocyigit-e-surpriz-dogum-gunu-torunlarindan-sevgi-gosterisi-p389496">
+<a class="haber" href="https://papixnews.com.tr/haber/73fd0c3ff7/">
 <div class="metin"><h3>Yeşilçam&#x27;a damgasını vuran oyuncu Hülya Koçyiğit&#x27;e sürpriz doğum günü: Torunlarından sevgi gösterisi</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/kurtlar-vadisi-nin-sevilen-oyuncusunun-tiktok-takipcilerinden-istegi-sasirtti-p389485">
+<a class="haber" href="https://papixnews.com.tr/haber/f85595cc55/">
 <div class="metin"><h3>Kurtlar Vadisi&#x27;nin sevilen oyuncusunun Tiktok takipçilerinden isteği şaşırttı</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/sevilen-oyuncu-tuzlu-kahve-ye-veda-etti-beklenmedik-ayrilik-p389392">
+<a class="haber" href="https://papixnews.com.tr/haber/e163edee39/">
 <div class="metin"><h3>Sevilen oyuncu Tuzlu Kahve&#x27;ye veda etti: Ayrılığı bu sözlerle duyurdular</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.sozcu.com.tr/uzak-sehir-den-ayrilan-oyuncunun-yeni-dizisi-belli-oldu-p389139">
-<div class="metin"><h3>Uzak Şehir&#x27;den ayrılan oyuncunun yeni dizisi belli oldu</h3>
-<span class="alt">Sözcü Magazin</span></div>
-</a>
-<a class="haber" href="https://www.sozcu.com.tr/vahide-percin-in-yeni-dizisinde-taslar-yerinden-oynadi-centilmen-dizisinin-adi-bile-degisti-p389146">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/49a8612e8e/">
 <div class="metin"><h3>Vahide Perçin&#x27;in yeni dizisinde taşlar yerinden oynadı: Centilmen dizisinin adı bile değişti</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/oktay-kaynarca-nin-yeni-dizisinde-planlar-degisti-bu-hafta-baslamasi-bekleniyordu-ertelendi-p389151">
+<a class="haber" href="https://papixnews.com.tr/haber/612c08653a/">
 <div class="metin"><h3>Oktay Kaynarca&#x27;nın yeni dizisinde planlar değişti: Bu hafta başlaması bekleniyordu, ertelendi</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/unlu-isimler-tek-tek-takipten-cikti-enis-arikan-sessizligini-bozdu-p389210">
+<a class="haber" href="https://papixnews.com.tr/haber/4a49e003e9/">
 <div class="metin"><h3>Ünlü isimler tek tek takipten çıktı: Enis Arıkan sessizliğini bozdu</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-</div>
-<h2>EĞİTİM &amp; SAĞLIK</h2><div class="liste">
-<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-iyilestim-derken-yeniden-hasta-olabilirsiniz-3-nedeni-var-1755477">
+</div></section>
+<section class="bolum" id="b-e-i-ti-m-sa-lik"><button onclick="ac('e-i-ti-m-sa-lik')">EĞİTİM &amp; SAĞLIK<span class="adet">7 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/4c2fea6d68/">
 <div class="metin"><h3>İyileştim derken yeniden hasta olabilirsiniz. 3 nedeni var</h3>
 <span class="alt">NTV Sağlık</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-c-vitamini-deposu-tezgaha-cikti-satislar-yukseldi-kendi-kucuk-ama-faydasi-buyuk-1755437">
+<a class="haber" href="https://papixnews.com.tr/haber/11363b72c9/">
 <div class="metin"><h3>C vitamini deposu tezgaha çıktı, satışlar yükseldi. Kendi küçük ama faydası büyük</h3>
 <span class="alt">NTV Sağlık</span></div>
 </a>
-<a class="haber" href="https://www.hurriyet.com.tr/egitim/ogretmen-adaylarinin-akademi-basvurusu-icin-15-aralik-son-gun-43413832">
+<a class="haber" href="https://papixnews.com.tr/haber/6a1255ae86/">
 <div class="metin"><h3>Öğretmen adaylarının Akademi başvurusu için 15 Aralık son gün</h3>
 <span class="alt">Hürriyet Eğitim</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fc3bf5b4c3821c6ce99ef.jpg" alt="Öğretmen adaylarının Akademi başvurusu için 15 Aralık son gün" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/yerel-haberler/izmir/dunya-egitimine-damgasini-vurdu-43413867">
+<a class="haber" href="https://papixnews.com.tr/haber/d8b4331c21/">
 <div class="metin"><h3>Dünya eğitimine damgasını vurdu</h3>
 <span class="alt">Hürriyet Eğitim</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fc8b00b0ee21195c6b135.jpg" alt="Dünya eğitimine damgasını vurdu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/egitim/ingilizce-ogrenmenin-psikolojisi-43413408">
+<a class="haber" href="https://papixnews.com.tr/haber/829cce32b7/">
 <div class="metin"><h3>İngilizce öğrenmenin psikolojisi</h3>
 <span class="alt">Hürriyet Eğitim</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f9ac65b4c3821c6ce9972.jpg" alt="İngilizce öğrenmenin psikolojisi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-uzmani-saatte-en-az-5-kez-dis-ortam-havasiyla-degismelidiyerek-uyardiviruslere-davetiye-cikariyor-1755280">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/35f1dc0a6f/">
 <div class="metin"><h3>Uzmanı &quot;Saatte en az 5 kez dış ortam havasıyla değişmeli&quot;diyerek uyardı.Virüslere davetiye çıkarıyor</h3>
 <span class="alt">NTV Sağlık</span></div>
 </a>
-<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-ilac-icmek-istemeyen-solugu-orada-aliyorbir-bardak-veriyoruz-iyilestiriyoruz-1755288">
+<a class="haber" href="https://papixnews.com.tr/haber/56f97d5a4d/">
 <div class="metin"><h3>İlaç içmek istemeyen soluğu orada alıyor.&quot;Bir bardak veriyoruz, iyileştiriyoruz&quot;</h3>
 <span class="alt">NTV Sağlık</span></div>
 </a>
-</div>
-<h2>KALAN EN İYİ HABERLER</h2><div class="liste">
-<a class="haber" href="https://www.hurriyet.com.tr/kelebek/magazin/torunlarinin-cocuklarini-gordu-efsane-oyuncu-101inci-yasini-kutladi-43413378">
+</div></section>
+<section class="bolum" id="b-kalan-en-i-yi-haberler"><button onclick="ac('kalan-en-i-yi-haberler')">KALAN EN İYİ HABERLER<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/3989c4ff38/">
 <div class="metin"><h3>Torunlarının çocuklarını gördü… Efsane oyuncu 101’inci yaşını kutladı!</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f76f15b4c3821c6ce98f4.jpg" alt="Torunlarının çocuklarını gördü… Efsane oyuncu 101’inci yaşını kutladı!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/cinde-deprem-felaketi-en-az-39-kisi-hayatini-kaybetti-43413359">
-<div class="metin"><h3>Çin&#x27;de deprem felaketi! En az 62 kişi hayatını kaybetti</h3>
-<span class="alt">Hürriyet</span></div>
-<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f6e3b9a08a601f67d24a2.jpg" alt="Çin&#x27;de deprem felaketi! En az 62 kişi hayatını kaybetti" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/derin-besikcioglu-kaan-abi-cocuklugumu-bilir-43413372">
+<a class="haber" href="https://papixnews.com.tr/haber/60dd475a63/">
 <div class="metin"><h3>Derin Beşikçioğlu: Kaan Abi çocukluğumu bilir</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f71599a7be0d9c9faa0e7.jpg" alt="Derin Beşikçioğlu: Kaan Abi çocukluğumu bilir" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/zehra-cilingiroglundan-nisan-aciklamasi-43413366">
+<a class="haber" href="https://papixnews.com.tr/haber/e1f29a1338/">
 <div class="metin"><h3>Zehra Çilingiroğlu&#x27;ndan nişan açıklaması</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f6f839a7be0d9c9faa0ca.jpg" alt="Zehra Çilingiroğlu&#x27;ndan nişan açıklaması" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://shiftdelete.net/github-saldirisi-son-rapor-4300-depo-ghes-imza-anahtari">
+<a class="haber" href="https://papixnews.com.tr/haber/2f056cfe4e/">
 <div class="metin"><h3>GitHub saldırısında çalınan depo sayısı arttı</h3>
 <span class="alt">ShiftDelete</span></div>
 </a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.milliyet.com.tr/ekonomi/deprem-konutlarinda-yuzde-74-indirim-icin-sure-uzatiliyor-7721129">
-<div class="metin"><h3>Deprem konutlarında yüzde 74 indirim için süre uzatılıyor</h3>
-<span class="alt">Milliyet Magazin</span></div>
-</a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/g20de-erdogana-ayrilan-yer-dunya-basininda-yanki-uyandirdi-o-karenin-ardindaki-diplomatik-sembolizm-43414293">
+<a class="haber" href="https://papixnews.com.tr/haber/c851e2d65f/">
 <div class="metin"><h3>G20&#x27;de Erdoğan&#x27;a ayrılan yer dünya basınında yankı uyandırdı! &#x27;O&#x27; karenin ardındaki diplomatik sembolizm</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b2035649a08a601f67d2818.jpg" alt="G20&#x27;de Erdoğan&#x27;a ayrılan yer dünya basınında yankı uyandırdı! &#x27;O&#x27; karenin ardındaki diplomatik sembolizm" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/kelebek/televizyon/filistine-destek-43413374">
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/146fa8134a/">
 <div class="metin"><h3>Filistin’e destek</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f72249a7be0d9c9faa0f5.jpg" alt="Filistin’e destek" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/aglatan-surpriz-43413360">
+<a class="haber" href="https://papixnews.com.tr/haber/535741d859/">
 <div class="metin"><h3>Ağlatan sürpriz</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f6d729a7be0d9c9faa0a3.jpg" alt="Ağlatan sürpriz" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://shiftdelete.net/azure-kesintisi-depolama-indigo-ucus-iptal">
+<a class="haber" href="https://papixnews.com.tr/haber/92eb49a4a1/">
 <div class="metin"><h3>Microsoft Azure kesintisi havayolu seferlerini de vurdu</h3>
 <span class="alt">ShiftDelete</span></div>
 </a>
-</div>
-<h2>EN EĞLENCELİ</h2><div class="liste">
-<a class="haber" href="https://www.sozcu.com.tr/16-seritli-kopru-icin-nehrin-uzerine-1900-tonluk-yuruyus-yolu-kurdular-p389626">
+<a class="haber" href="https://papixnews.com.tr/haber/19cef7590c/">
+<div class="metin"><h3>‘Emekli zammına refah payı eklenmeli’</h3>
+<span class="alt">Milliyet Magazin</span></div>
+</a>
+<a class="haber" href="https://papixnews.com.tr/haber/ceed6f7d4a/">
+<div class="metin"><h3>Hilton varisine ıstakoz tepkisi</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f03b09a7be0d9c9fa9f67.jpg" alt="Hilton varisine ıstakoz tepkisi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
+<section class="bolum" id="b-en-e-lenceli"><button onclick="ac('en-e-lenceli')">EN EĞLENCELİ<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/ea1f9b2068/">
 <div class="metin"><h3>16 şeritli köprü için nehrin üzerine 1900 tonluk yürüyüş yolu kurdular</h3>
 <span class="alt">Sözcü Dünya</span></div>
 </a>
-<a class="haber" href="https://www.donanimhaber.com/cin-fuzyon-reaktorunu-5-5-saat-calistirarak-dunya-rekoru-kirdi--214188">
+<a class="haber" href="https://papixnews.com.tr/haber/d2a6765760/">
 <div class="metin"><h3>Çin, füzyon reaktörünü 5,5 saat çalıştırarak dünya rekoru kırdı</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214188/1200x675cin-fuzyon-reaktorunu-5-5-saat-calistirarak-dunya-rekoru-kirdi.jpg" alt="Çin, füzyon reaktörünü 5,5 saat çalıştırarak dünya rekoru kırdı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.donanimhaber.com/avengers-doomsday-ve-dune-3-birlikte-rekora-kosuyor--214190">
+<a class="haber" href="https://papixnews.com.tr/haber/46dbc1b559/">
 <div class="metin"><h3>Avengers: Doomsday ve Dune 3 birlikte rekora koşuyor: İki günde 1 milyar dolar!</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214190/1200x675avengers-doomsday-ve-dune-3-birlikte-rekora-kosuyor.jpg" alt="Avengers: Doomsday ve Dune 3 birlikte rekora koşuyor: İki günde 1 milyar dolar!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.milliyet.com.tr/gundem/bakan-yumaklidan-kirsal-kalkinma-yatirim-programi-aciklamasi-2027de-5-kategoride-yeni-vizyon-7721737">
+<a class="haber" href="https://papixnews.com.tr/haber/d36c8121f2/">
 <div class="metin"><h3>Bakan Yumaklı&#x27;dan &#x27;Kırsal Kalkınma Yatırım Programı&#x27; açıklaması: 2027&#x27;de 5 kategoride yeni vizyon!</h3>
 <span class="alt">Milliyet Magazin</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/masterchef-yarismacisi-siyasete-atildi-iste-katildigi-parti-p389584">
+<a class="haber" href="https://papixnews.com.tr/haber/e649d69a83/">
 <div class="metin"><h3>MasterChef yarışmacısı siyasete atıldı: İşte etkinliğine katıldığı parti</h3>
 <span class="alt">Sözcü</span></div>
 </a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.donanimhaber.com/euro-ncap-tarihine-gecti-mercedes-benz-vle-den-rekor-sonuc--214185">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/0af8e1d9ee/">
 <div class="metin"><h3>Euro NCAP tarihine geçti: Mercedes-Benz VLE&#x27;den rekor sonuç</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214185/1200x675euro-ncap-tarihine-gecti-mercedes-benz-vle-den-rekor-sonuc.jpg" alt="Euro NCAP tarihine geçti: Mercedes-Benz VLE&#x27;den rekor sonuç" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/42-saat-icinde-internet-kapanacak-dedi-saatler-sonra-kuresel-kesintiler-basladi-p389532">
+<a class="haber" href="https://papixnews.com.tr/haber/db481bbc48/">
 <div class="metin"><h3>&#x27;42 saat içinde internet kapanacak&#x27; dedi: Saatler sonra küresel kesintiler başladı</h3>
 <span class="alt">Sözcü Dünya</span></div>
 </a>
-<a class="haber" href="https://www.sozcu.com.tr/survivor-2027-yarismacilari-belli-oldu-acun-ilicali-kadrodaki-8-ismi-acikladi-p389563">
+<a class="haber" href="https://papixnews.com.tr/haber/5c8c147531/">
 <div class="metin"><h3>Survivor 2027 yarışmacıları belli oldu: Acun Ilıcalı kadrodaki 8 ismi açıkladı</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/asenadan-romantik-paylasim-kocamla-keyfimiz-yerinde-43413449">
+<a class="haber" href="https://papixnews.com.tr/haber/9977119984/">
 <div class="metin"><h3>Asena&#x27;dan romantik paylaşım! &#x27;Kocamla keyfimiz yerinde&#x27;</h3>
 <span class="alt">Hürriyet</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f94162e3f29d06ac182e9.jpg" alt="Asena&#x27;dan romantik paylaşım! &#x27;Kocamla keyfimiz yerinde&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/baba-yadigari-35-yillik-yelegi-giydi-ibrahim-tatlises-ten-ido-ya-duygulandiran-mesaj-p389453">
+<a class="haber" href="https://papixnews.com.tr/haber/aa9fb69070/">
 <div class="metin"><h3>Baba yadigarı 35 yıllık yeleği giydi: İbrahim Tatlıses&#x27;ten İdo&#x27;ya duygulandıran mesaj</h3>
 <span class="alt">Sözcü Magazin</span></div>
 </a>
-</div>
-<h2>EN İLGİNÇ</h2><div class="liste">
-<a class="haber" href="https://www.milliyet.com.tr/ekonomi/emekli-zammina-refah-payi-eklenmeli-7721132">
-<div class="metin"><h3>‘Emekli zammına refah payı eklenmeli’</h3>
-<span class="alt">Milliyet Magazin</span></div>
-</a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/sarhoslugu-bitiren-hap-43413262">
+</div></section>
+<section class="bolum" id="b-en-i-lgi-n"><button onclick="ac('en-i-lgi-n')">EN İLGİNÇ<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.com.tr/haber/eb76830073/">
 <div class="metin"><h3>Sarhoşluğu bitiren hap</h3>
 <span class="alt">Hürriyet Dünya</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f03f89a7be0d9c9fa9f6e.jpg" alt="Sarhoşluğu bitiren hap" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.hurriyet.com.tr/dunya/sasirtan-isbirligi-43413265">
+<a class="haber" href="https://papixnews.com.tr/haber/7cdd770512/">
 <div class="metin"><h3>Şaşırtan işbirliği</h3>
 <span class="alt">Hürriyet Dünya</span></div>
 <img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f047a9a7be0d9c9fa9f7d.jpg" alt="Şaşırtan işbirliği" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://shiftdelete.net/android-18-av2-video-codec-destegi">
+<a class="haber" href="https://papixnews.com.tr/haber/d2e8dae322/">
 <div class="metin"><h3>Android 18&#x27;e AV2 video desteği gelebilir</h3>
 <span class="alt">ShiftDelete</span></div>
 </a>
-<a class="haber" href="https://www.milliyet.com.tr/dunya/g20de-dikkat-ceken-anlar-cumhurbaskani-erdogandan-aliyev-ve-pasinyana-muhabbetiniz-iyi-7721738">
+<a class="haber" href="https://papixnews.com.tr/haber/6c65ac531d/">
 <div class="metin"><h3>G20&#x27;de dikkat çeken anlar! Cumhurbaşkanı Erdoğan&#x27;dan Aliyev ve Paşinyan&#x27;a: Muhabbetiniz iyi</h3>
 <span class="alt">Milliyet Magazin</span></div>
 </a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/">
+<a class="haber" href="https://papixnews.com.tr/haber/91ce356abc/">
 <div class="metin"><h3>Two of NASA’s next three private astronaut missions have no ride to space</h3>
 <span class="alt">Ars Technica</span></div>
 </a>
-<a class="haber" href="https://www.donanimhaber.com/microsoft-taki-acik-abd-nin-hassas-kurumlarini-vurdu--214181">
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.com.tr/haber/c93cd30a46/">
 <div class="metin"><h3>Microsoft açığı yapay zekaya davetiye çıkardı: ABD’nin hassas kurumlarına sızıldı</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214181/1200x675microsoft-taki-acik-abd-nin-hassas-kurumlarini-vurdu.jpg" alt="Microsoft açığı yapay zekaya davetiye çıkardı: ABD’nin hassas kurumlarına sızıldı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/naim-suleymanoglu-nu-turkiye-ye-getirmisti-evinde-olu-bulundu-p389558">
+<a class="haber" href="https://papixnews.com.tr/haber/8509da5d34/">
 <div class="metin"><h3>Naim Süleymanoğlu&#x27;nu Türkiye&#x27;ye getirmişti, evinde ölü bulundu</h3>
-<span class="alt">Sözcü</span></div>
+<span class="alt">Sözcü · 2 kaynak</span></div>
 </a>
-<a class="haber" href="https://www.donanimhaber.com/insansi-robot-yapay-zeka-sayesinde-315-kilogramlik-araci-itti--214187">
+<a class="haber" href="https://papixnews.com.tr/haber/83603c8e32/">
 <div class="metin"><h3>Yeni yapay zekâ, robotların normalde kaldıramayacağı ağırlıkları kaldırmasını sağlıyor</h3>
 <span class="alt">DonanımHaber</span></div>
 <img class="" src="https://www.donanimhaber.com/images/images/haber/214187/1200x675insansi-robot-yapay-zeka-sayesinde-315-kilogramlik-araci-itti.jpg" alt="Yeni yapay zekâ, robotların normalde kaldıramayacağı ağırlıkları kaldırmasını sağlıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.sozcu.com.tr/ispanyollarin-uzun-omur-corbasi-ortaya-cikti-turkiye-de-her-evde-pisiyor-p389583">
+<a class="haber" href="https://papixnews.com.tr/haber/dcc7cb487c/">
 <div class="metin"><h3>İspanyolların uzun ömür çorbası ortaya çıktı: Türkiye&#x27;de her evde pişiyor</h3>
 <span class="alt">Sözcü Dünya</span></div>
 </a>
-</div>
+<a class="haber" href="https://papixnews.com.tr/haber/63dc12e900/">
+<div class="metin"><h3>İsrail&#x27;in küresel casusluk ağında ABD izi! Gizli ortaklık deşifre oldu</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fe2ac9a08a601f67d2758.jpg" alt="İsrail&#x27;in küresel casusluk ağında ABD izi! Gizli ortaklık deşifre oldu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
 <footer>Papix News · her sabah 08:00 · <a href="https://papixnews.com.tr/">papixnews</a><br>
-Haberler kaynağından alıntıdır; telif hakları ilgili yayıncıya aittir.</footer>
-</div></body></html>
+Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+</div><script>
+function ac(id){var b=document.getElementById('b-'+id);if(!b)return;
+var a=b.classList.contains('acik');
+document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+if(!a){b.classList.add('acik');var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+b.scrollIntoView({behavior:'smooth',block:'start'});}}
+function bolumAc(id){var b=document.getElementById('b-'+id);if(!b)return;
+var a=b.classList.contains('acik');
+document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+if(!a){b.classList.add('acik');var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');}
+b.scrollIntoView({behavior:'smooth',block:'start'});}
+</script></body></html>

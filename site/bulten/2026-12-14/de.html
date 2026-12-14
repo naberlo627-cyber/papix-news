@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Papix News — 14 Aralık bülteni</title>
-<meta name="description" content="60 haber: Türkiye, dünya, ekonomi, spor, magazin, yapay zekâ.">
+<meta name="description" content="58 haber, 6 alan. Her sabah 08:00.">
 <meta property="og:title" content="Papix News — 14 Aralık bülteni">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://papixnews.de/bulten/2026-12-14/">
@@ -10,311 +10,332 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);line-height:1.45;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);
-border-bottom:1px solid var(--line);z-index:5}
-.bar{display:flex;align-items:center;justify-content:space-between;height:52px;max-width:680px;margin:0 auto;padding:0 20px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:-.01em;
-text-decoration:none;color:var(--ink)}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-.ust{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
+cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(27px,6.2vw,40px);
-line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
-h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-margin:34px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
-.liste{display:flex;flex-direction:column}
+.bolum{margin-top:8px;border-top:1px solid var(--line)}
+.bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
+font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
+padding:18px 0 14px;cursor:pointer}
+.bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
+.bolum .liste{display:none;padding-bottom:10px}
+.bolum.acik .liste{display:block}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
 .haber .metin{flex:1;min-width:0}
-.haber h3{font-size:16.5px;font-weight:600;line-height:1.32;letter-spacing:-.01em;margin-bottom:5px}
+.haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
-.haber img{width:88px;height:88px;border-radius:8px;object-fit:cover;flex:0 0 88px;background:#f2f2f7}
-.reklam{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
-footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
-@media (max-width:420px){.haber img{width:76px;height:76px;flex-basis:76px}}
+.geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
+.icerik p{font-size:16.5px;line-height:1.6;margin-bottom:16px}
+.icerik p:first-of-type::first-letter{float:left;font-family:Georgia,serif;font-size:52px;line-height:.9;padding:4px 8px 0 0}
+.kaynaklar{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.kaynaklar a:hover{color:var(--accent)}
+@media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
 <header><div class="bar"><a class="brand" href="https://papixnews.de/"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">Pazartesi, 14 Aralık</span></div></header>
+<nav><div class="ic"><button data-t="deutschland" onclick="bolumAc('deutschland')">Deutschland</button><button data-t="wirtschaft" onclick="bolumAc('wirtschaft')">Wırtschaft</button><button data-t="ki-technik" onclick="bolumAc('ki-technik')">Kı &amp; Technık</button><button data-t="sport" onclick="bolumAc('sport')">Sport</button><button data-t="panorama" onclick="bolumAc('panorama')">Panorama</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen')">Weıtere Meldungen</button></div></nav>
 <div class="wrap">
 <div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="https://www.tagesschau.de/wirtschaft/unternehmen/fusionen-uebernahmen-jpmorgan-rekordjahr-100.html">2026 ist ein Rekordjahr für Fusionen und Übernahmen</a></h1>
+<h1><a href="https://papixnews.de/haber/6c6484f81c/">2026 ist ein Rekordjahr für Fusionen und Übernahmen</a></h1>
 <p>2026 ist ein Rekordjahr für Fusionen und Übernahmen. Bevorzugtes Ziel: deutsche Unternehmen. Steckt dahinter eine Chance, oder droht der Ausverkauf von deutschem Know-how? Von Bianca von der Au.</p>
 <span class="kaynak">tagesschau</span>
 </div>
-<h2>DEUTSCHLAND</h2><div class="liste">
-<a class="haber" href="https://www.tagesschau.de/ausland/asien/un-gaza-winterhilfe-100.html">
+<section class="bolum" id="b-deutschland"><button onclick="ac('deutschland')">DEUTSCHLAND<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.de/haber/ecd18273cf/">
 <div class="metin"><h3>UN fordern Ausweitung der Winterhilfe für den Gazastreifen</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/ausland/amerika/usa-g20-gipfel-100.html">
+<a class="haber" href="https://papixnews.de/haber/3c0f6e470f/">
 <div class="metin"><h3>G20 in Miami - Trumps etwas anderer Gipfel</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/ausland/gedenken-bondi-beach-102.html">
+<a class="haber" href="https://papixnews.de/haber/142c93ee17/">
 <div class="metin"><h3>Australien gedenkt der Opfer des Anschlags am Bondi Beach</h3>
-<span class="alt">tagesschau</span></div>
-</a>
-<a class="haber" href="https://www.tagesschau.de/ausland/europa/serbien-sprengstofffabrik-tote-100.html">
+<span class="alt">tagesschau · 2 kaynak</span></div>
+<img class="" src="https://cdn.prod.www.spiegel.de/images/49d8f562-1bb4-4c58-9039-551a103ec29d_w520_r2.08_fpx63.98_fpy49.99.jpg" alt="Australien gedenkt der Opfer des Anschlags am Bondi Beach" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.de/haber/ae1984de04/">
 <div class="metin"><h3>Explosionen in Sprengstofffabrik: Große Trauer und viele Spekulationen</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/ausland/amerika/g20-miami-perspektive-china-100.html">
+<a class="haber" href="https://papixnews.de/haber/e07e6a01f6/">
 <div class="metin"><h3>G20-Treffen in Miami: Hoffnung auf Wachstum, Sorge vor Eskalation</h3>
 <span class="alt">tagesschau</span></div>
 </a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.spiegel.de/ausland/brasilien-indigenenanfuehrer-raoni-metuktire-mit-94-jahren-gestorben-a-2bd338be-828a-48ff-bcda-2f1c04747cb2#ref=rss">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.de/haber/ba6241516c/">
 <div class="metin"><h3>Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben</h3>
-<span class="alt">Spiegel</span></div>
+<span class="alt">Spiegel · 2 kaynak</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/77440959-d374-498c-9789-a9c1bdb5dcdf_w520_r2.08_fpx58.67_fpy50.jpg" alt="Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.tagesschau.de/ausland/asien/libanon-hisbollah-machtkampf-ausschreitungen-100.html">
+<a class="haber" href="https://papixnews.de/haber/73aa3f487d/">
 <div class="metin"><h3>Ausschreitungen im Libanon: Eine erbitterte Machtprobe</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/inland/regional/berlin/rigaer94-in-berlin-raeumung-100.html">
+<a class="haber" href="https://papixnews.de/haber/444737db55/">
 <div class="metin"><h3>Wohnungen an der Rigaer Straße 94 in Berlin sollen geräumt werden</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/ausland/amerika/g20-gipfel-miami-auftakt-100.html">
+<a class="haber" href="https://papixnews.de/haber/81804c11aa/">
 <div class="metin"><h3>G20-Gipfel in Miami: Opulenter Auftakt, umstrittene Tagesordnung</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/ausland/amerika/brasilien-metuktire-amazonas-100.html">
-<div class="metin"><h3>Indigenen-Anführer Raoni Metuktire: Der Hüter des Amazonas ist tot</h3>
+<a class="haber" href="https://papixnews.de/haber/8c7a319b93/">
+<div class="metin"><h3>EU-Außenministertreffen planen neues Sanktionspaket</h3>
 <span class="alt">tagesschau</span></div>
 </a>
-</div>
-<h2>WIRTSCHAFT</h2><div class="liste">
-<a class="haber" href="https://www.spiegel.de/wirtschaft/soziales/krankenkassen-4-6-millionen-versicherte-duerfen-sich-auf-niedrigere-beitraege-freuen-a-8382cd79-fe15-4723-a504-4a2137e84c60#ref=rss">
+</div></section>
+<section class="bolum" id="b-wirtschaft"><button onclick="ac('wirtschaft')">WIRTSCHAFT<span class="adet">9 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.de/haber/e08a8df78c/">
 <div class="metin"><h3>Krankenkassen: 4,6 Millionen Versicherte dürfen sich auf niedrigere Beiträge freuen</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/90aef042-2073-4bd3-b0be-2beb20977c42_w520_r2.08_fpx33.37_fpy50.jpg" alt="Krankenkassen: 4,6 Millionen Versicherte dürfen sich auf niedrigere Beiträge freuen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/ifo-chef-fuest-fordert-ausbau-des-stromangebots-a-a99b51ab-6edb-4c6a-aebf-953574061c09#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/f64f87ca6b/">
 <div class="metin"><h3>Künstliche Intelligenz: Ifo-Chef Fuest warnt vor Strommangel für KI-Rechenzentren</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/df9235e4-a791-49cc-87f2-66fbff3613a4_w520_r2.08_fpx50_fpy57.jpg" alt="Künstliche Intelligenz: Ifo-Chef Fuest warnt vor Strommangel für KI-Rechenzentren" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/unternehmen/theo-mueller-und-die-afd-ulrich-siegmund-scheitert-mit-rettungsversuch-fuer-saucenwerk-a-d8761e86-5445-409a-b7d3-da5b9934f72c#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/87cf8966a4/">
 <div class="metin"><h3>Theo Müller: Ulrich Siegmund scheitert mit Rettungsversuch für Saucenwerk</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/0baa935b-1db0-4039-a0a0-f8acd54de0ea_w520_r2.08_fpx41.88_fpy44.99.jpg" alt="Theo Müller: Ulrich Siegmund scheitert mit Rettungsversuch für Saucenwerk" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/ki-quiz-wie-lustig-ist-eine-auf-harald-schmidt-trainierte-kuenstliche-intelligenz-a-5c00ae6f-f7bc-4a27-8d19-19534c5c2e10#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/0c8618a87f/">
 <div class="metin"><h3>KI-Quiz: Wie lustig ist eine auf Harald Schmidt trainierte Künstliche Intelligenz?</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/2867bf91-409c-49fc-9923-13438f67dfb0_w520_r2.08_fpx49.99_fpy56.jpg" alt="KI-Quiz: Wie lustig ist eine auf Harald Schmidt trainierte Künstliche Intelligenz?" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/kommission-legt-vorschlaege-zur-verschaerfung-des-mietrechts-vor-a-4e929af1-976c-4c2b-9bb3-384edffa24c7#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/ad79b07047/">
 <div class="metin"><h3>Mietrecht: Kommission legt Vorschläge zur Verschärfung vor</h3>
-<span class="alt">Spiegel Wirtschaft</span></div>
+<span class="alt">Spiegel Wirtschaft · 2 kaynak</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/e2caa2e2-4f1e-4b2c-bc08-13bfcc6bbc72_w520_r2.08_fpx64.76_fpy50.jpg" alt="Mietrecht: Kommission legt Vorschläge zur Verschärfung vor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/service/weihnachten-einzelhandel-beklagt-schleppendes-weihnachtsgeschaeft-a-38f8f971-5c14-46e5-860f-ccef038e4aaa#ref=rss">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.de/haber/6334958448/">
 <div class="metin"><h3>Weihnachten: Einzelhandel beklagt schleppendes Weihnachtsgeschäft</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/973aa119-8628-491e-bcdd-e557829872cb_w520_r2.08_fpx63.2_fpy52.99.jpg" alt="Weihnachten: Einzelhandel beklagt schleppendes Weihnachtsgeschäft" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/soziales/rente-mit-63-sie-verlieren-270-euro-pro-jahr-damit-ihr-nachbar-frueher-in-den-ruhestand-kann-a-60a12643-d8ef-4404-ba61-590e937d3732#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/9c7f7e17dc/">
 <div class="metin"><h3>»Rente mit 63«: Sie verlieren 270 Euro pro Jahr – damit Ihr Nachbar früher in den Ruhestand kann</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/d34518f0-d05a-4d25-b857-f1b80c9d4723_w520_r2.08_fpx50_fpy55.01.jpg" alt="»Rente mit 63«: Sie verlieren 270 Euro pro Jahr – damit Ihr Nachbar früher in den Ruhestand kann" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/service/weihnachten-warum-die-geschenke-trotz-inflation-nicht-teuer-werden-muessen-a-b32c55f4-0d55-47bd-a56a-0a8d1227e0f6#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/f66f77fb36/">
 <div class="metin"><h3>Weihnachten: Warum die Geschenke trotz Inflation nicht teuer werden müssen</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/71abc2f3-3984-4501-84c1-04a0fa214ab0_w520_r2.08_fpx47.25_fpy49.png" alt="Weihnachten: Warum die Geschenke trotz Inflation nicht teuer werden müssen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/wirtschaft/service/nrw-finanzaemter-rufen-weihnachtsfrieden-aus-a-72a537f2-28bb-460b-8c83-590a7338d6e0#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/06bc6bedd6/">
 <div class="metin"><h3>NRW-Finanzämter rufen »Weihnachtsfrieden« aus</h3>
 <span class="alt">Spiegel Wirtschaft</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/352673e2-87fd-408e-9660-3f8dabc38c08_w520_r2.08_fpx36.67_fpy45.jpg" alt="NRW-Finanzämter rufen »Weihnachtsfrieden« aus" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
-<h2>KI &amp; TECHNIK</h2><div class="liste">
-<a class="haber" href="https://www.heise.de/news/Montag-OpenAI-Boersengang-2027-trotz-Umsatzbremse-Kiew-Strategiespiel-per-KI-11558885.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+</div></section>
+<section class="bolum" id="b-ki-technik"><button onclick="ac('ki-technik')">KI &amp; TECHNIK<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.de/haber/38943e59b6/">
 <div class="metin"><h3>Montag: OpenAI-Börsengang 2027 trotz Umsatzbremse, Kiew-Strategiespiel per KI</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://t3n.de/news/telekom-startet-ki-assistent-im-handynetz-das-kann-der-magenta-ai-assistent-1778462/?utm_source=rss&amp;amp;utm_medium=newsFeed&amp;amp;utm_campaign=newsFeed">
-<div class="metin"><h3>Telekom startet KI-Assistent im Handynetz: Das kann der Magenta AI Assistent</h3>
-<span class="alt">t3n</span></div>
-<img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/11/telekom-magentatv.jpg?class=hero" alt="Telekom startet KI-Assistent im Handynetz: Das kann der Magenta AI Assistent" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.heise.de/bestenlisten/testsieger/die-10-besten-in-ear-kopfhoerer-im-test-technics-vor-airpods-pro-3-sony-und-jbl/ef5cmyq?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/9690edb60d/">
 <div class="metin"><h3>Die 10 besten In-Ear-Kopfhörer im Test – Technics vor Airpods Pro 3, Sony &amp; JBL</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://www.golem.de/news/premiere-auf-der-ces-bmw-m3-bringt-bis-zu-625-kw-motorleistung-2612-216362.html">
+<a class="haber" href="https://papixnews.de/haber/4033cd625a/">
 <div class="metin"><h3>Premiere auf der CES: BMW M3 bringt bis zu 625 kW Motorleistung</h3>
 <span class="alt">Golem</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/Mieten-statt-kaufen-Nvidia-aendert-Strategie-fuer-KI-Chips-11560141.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/58fb52e040/">
 <div class="metin"><h3>KI-Hardware: Nvidia plant Mietmodell für einige Cloud-Betreiber</h3>
 <span class="alt">heise online</span></div>
 </a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://t3n.de/news/ki-agenten-gaming-falle-1778446/?utm_source=rss&amp;amp;utm_medium=newsFeed&amp;amp;utm_campaign=newsFeed">
+<a class="haber" href="https://papixnews.de/haber/60efa89c59/">
 <div class="metin"><h3>Spiele zocken statt Account hacken: Forscher stellen KI-Agenten eine Gaming-Falle</h3>
 <span class="alt">t3n</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/Volkswagen-in-Indien-Klage-gegen-Milliardenforderung-gescheitert-11560174.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.de/haber/1c5381a8ab/">
 <div class="metin"><h3>Indien: Gericht weist Volkswagen-Klage gegen Milliardenforderung zurück</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/Bei-Kyiv-2027-verteidigt-man-die-ukrainische-Hauptstadt-Spiel-entstand-mit-KI-11558753.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/aa20860075/">
 <div class="metin"><h3>Kyiv 2027: Ukrainer baut Strategiespiel mit Claude Code</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://t3n.de/news/meetings-mit-sprechererkennung-zusammenfassen-kombucha-1-von-jamie-im-test-1778508/?utm_source=rss&amp;amp;utm_medium=newsFeed&amp;amp;utm_campaign=newsFeed">
+<a class="haber" href="https://papixnews.de/haber/c364d29825/">
 <div class="metin"><h3>Meetings mit Sprechererkennung zusammenfassen: Kombucha-1 von Jamie im Test</h3>
 <span class="alt">t3n</span></div>
 <img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/12/jamie-transkription-meeting-sprechererkennung.jpg?class=hero" alt="Meetings mit Sprechererkennung zusammenfassen: Kombucha-1 von Jamie im Test" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.golem.de/news/ki-agenten-warum-lob-bei-ki-bessere-ergebnisse-bringen-kann-2612-216354.html">
+<a class="haber" href="https://papixnews.de/haber/8b8b4f1c04/">
 <div class="metin"><h3>KI-Agenten: Warum Lob bei KI bessere Ergebnisse bringen kann</h3>
 <span class="alt">Golem</span></div>
 </a>
-</div>
-<h2>SPORT</h2><div class="liste">
-<a class="haber" href="https://www.spiegel.de/sport/handball/handball-em-der-frauen-2026-emily-vogel-kritisiert-spielplan-als-asozial-a-e891aed8-42c3-4407-98e6-afaa5c24ff2e#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/2eecf9ad86/">
+<div class="metin"><h3>KI-Update kompakt: GPT-6.3 Astra, Nano Banana 3, Claude Duet, Telekom</h3>
+<span class="alt">heise online</span></div>
+</a>
+</div></section>
+<section class="bolum" id="b-sport"><button onclick="ac('sport')">SPORT<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.de/haber/524fad521d/">
 <div class="metin"><h3>Handball-EM der Frauen 2026: Emily Vogel kritisiert Spielplan als »asozial«</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/9e37a1d4-d0f9-4066-afac-d21beaff2bff_w520_r2.08_fpx45_fpy16.jpg" alt="Handball-EM der Frauen 2026: Emily Vogel kritisiert Spielplan als »asozial«" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/formel1/formel-1-ondas-sponsor-sorgt-bei-aston-martin-fuer-aufruhr-im-team-vertrag-gekuendigt-a-034fcf99-cb64-49d9-82c0-1c8695aa568a#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/5eda66e55b/">
 <div class="metin"><h3>Formel 1: Ondas-Sponsor sorgt bei Aston Martin für Aufruhr im Team – Vertrag gekündigt</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/a6f2f98f-0d8a-41b6-8b15-db8fd0c0feaf_w520_r2.08_fpx48.67_fpy55.01.jpg" alt="Formel 1: Ondas-Sponsor sorgt bei Aston Martin für Aufruhr im Team – Vertrag gekündigt" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/handball/handball-em-der-frauen-2026-deutsche-handballerinnen-schlagen-frankreich-a-d204bd30-7a6e-455f-9518-6385053ba3f0#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/bb1067301b/">
 <div class="metin"><h3>Handball-EM der Frauen 2026: Deutsche Handballerinnen schlagen Frankreich</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/51dd79e1-e793-4034-b90b-21f056566498_w520_r2.08_fpx59.32_fpy48.99.jpg" alt="Handball-EM der Frauen 2026: Deutsche Handballerinnen schlagen Frankreich" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/fussball/bundesliga-bayer-leverkusen-siegt-in-bremen-und-schnuppert-an-tabellenspitze-a-4abc946b-9dd2-4c20-b40d-d54ffd9b9902#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/9cddf15c69/">
 <div class="metin"><h3>Bundesliga: Bayer Leverkusen siegt in Bremen und schnuppert an Tabellenspitze</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/78dc17e8-954c-4490-bcac-68746c3d4411_w520_r2.08_fpx64.28_fpy54.99.jpg" alt="Bundesliga: Bayer Leverkusen siegt in Bremen und schnuppert an Tabellenspitze" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/fussball/bundesliga-fc-bayern-muenchen-kassiert-gegen-die-tsg-hoffenheim-erste-saisonniederlage-a-a3b255cf-6102-4e8b-9f3a-2cd1615322a4#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/069237fa84/">
 <div class="metin"><h3>Bundesliga: FC Bayern München kassiert gegen die TSG Hoffenheim erste Saisonniederlage</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/be85ba99-5df4-4054-865f-eb4cacc7237c_w520_r2.08_fpx33.34_fpy50.jpg" alt="Bundesliga: FC Bayern München kassiert gegen die TSG Hoffenheim erste Saisonniederlage" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.spiegel.de/sport/wintersport/wintersport-victoria-carl-wird-bei-comeback-nach-dopingsperre-kritisiert-a-dec0a17f-8106-496d-9361-5411a725cefc#ref=rss">
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.de/haber/b90ef47cf4/">
 <div class="metin"><h3>Wintersport: Victoria Carl wird bei Comeback nach Dopingsperre kritisiert</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/2ebbfa8c-7962-4a72-8ba4-c7de2beb47fa_w520_r2.08_fpx54_fpy45.jpg" alt="Wintersport: Victoria Carl wird bei Comeback nach Dopingsperre kritisiert" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/fussball/dfb-pokal-viertelfinale-fc-bayern-muenchen-gegen-fc-augsburg-eintracht-frankfurt-gegen-sc-freiburg-a-a5790826-af6f-48fb-99a8-0cdc5223eebe#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/b5c15c0eb0/">
 <div class="metin"><h3>DFB-Pokal-Viertelfinale: FC Bayern München gegen FC Augsburg, Eintracht Frankfurt gegen SC Freiburg</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/ae60766b-36c6-467a-8da0-beef8a1803dc_w520_r2.08_fpx39.33_fpy44.99.jpg" alt="DFB-Pokal-Viertelfinale: FC Bayern München gegen FC Augsburg, Eintracht Frankfurt gegen SC Freiburg" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/fussball/deniz-undav-der-profi-der-die-fussballnation-spaltet-a-9b597344-0167-4c21-a415-737390d87b6d#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/e8c4699c05/">
 <div class="metin"><h3>Deniz Undav: Der Profi, der die Fußballnation spaltet</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/a322326b-147b-4805-b421-fce1c17ea978_w520_r2.08_fpx45.28_fpy49.97.jpg" alt="Deniz Undav: Der Profi, der die Fußballnation spaltet" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/wintersport/lindsey-vonn-wegen-hautkrebs-am-augenlid-operiert-a-42967854-a796-474a-b66d-72bac7c8b4a8#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/1a02752359/">
 <div class="metin"><h3>Lindsey Vonn: Ski-Superstar wegen Hautkrebs am Augenlid operiert</h3>
 <span class="alt">Spiegel Sport</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/2c3b5508-b7d9-488d-bede-799391873359_w520_r2.08_fpx60.63_fpy48.98.jpg" alt="Lindsey Vonn: Ski-Superstar wegen Hautkrebs am Augenlid operiert" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/sport/formel1/formel-1-ferrari-teamchef-frederic-vasseur-tritt-zurueck-a-a9516c52-d911-41ae-a348-545cae7ddf35#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/b5cd2f7c55/">
 <div class="metin"><h3>Formel 1: Ferrari-Teamchef Frédéric Vasseur tritt zurück</h3>
-<span class="alt">Spiegel Sport</span></div>
+<span class="alt">Spiegel Sport · 2 kaynak</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/d573c9c6-07f6-4330-b6d3-970cecfac5a5_w520_r2.08_fpx52_fpy50.jpg" alt="Formel 1: Ferrari-Teamchef Frédéric Vasseur tritt zurück" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
-<h2>PANORAMA</h2><div class="liste">
-<a class="haber" href="https://www.spiegel.de/panorama/ecuador-ruft-dreimonatigen-notstand-wegen-el-nino-aus-a-138ea77b-7f74-4b04-8b21-0e3be11d4562#ref=rss">
-<div class="metin"><h3>Ecuador ruft dreimonatigen Notstand wegen El Niño aus</h3>
-<span class="alt">Spiegel Panorama</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/58cff972-d466-4c55-b823-04575be710a2_w520_r2.08_fpx33.31_fpy49.97.jpg" alt="Ecuador ruft dreimonatigen Notstand wegen El Niño aus" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/gesellschaft/umfrage-jeder-achte-befuerchtet-verlust-der-wohnung-a-ee2e11f3-ca02-4db5-b9df-eca5c3df71ae#ref=rss">
+</div></section>
+<section class="bolum" id="b-panorama"><button onclick="ac('panorama')">PANORAMA<span class="adet">8 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.de/haber/a5cd61846a/">
 <div class="metin"><h3>Immobilienkrise: Jeder Achte befürchtet Verlust der Wohnung</h3>
 <span class="alt">Spiegel Panorama</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/6c2b0549-4f6f-47d2-ab0d-c9291e050a29_w520_r2.08_fpx64.36_fpy49.98.jpg" alt="Immobilienkrise: Jeder Achte befürchtet Verlust der Wohnung" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/china-tote-und-verletzte-nach-erdbeben-in-gansu-a-68ccad77-2de9-49e4-8135-2d58c14c6c14#ref=rss">
-<div class="metin"><h3>China: Tote und Verletzte nach Erdbeben in Gansu</h3>
-<span class="alt">Spiegel Panorama</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/da6d0fd3-3bea-4f97-a7e0-e3801d80b39b_w520_r2.08_fpx52_fpy47.jpg" alt="China: Tote und Verletzte nach Erdbeben in Gansu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/bondi-beach-in-sydney-australien-gedenkt-der-opfer-des-anschlags-a-1be9608d-2f0c-4cfb-b135-24f0641286c2#ref=rss">
-<div class="metin"><h3>Bondi Beach in Sydney: Ein Jahr nach dem Anschlag – Australien hält Schweigeminute</h3>
-<span class="alt">Spiegel Panorama</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/49d8f562-1bb4-4c58-9039-551a103ec29d_w520_r2.08_fpx63.98_fpy49.99.jpg" alt="Bondi Beach in Sydney: Ein Jahr nach dem Anschlag – Australien hält Schweigeminute" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/leute/mick-jagger-ueberraschungsauftritt-im-glitzerkleid-in-weihnachts-sketch-bei-snl-a-5d9e00fe-8614-4b35-a677-bc542c8b4560#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/ac7fb6f071/">
 <div class="metin"><h3>Mick Jagger: Stones-Frontmann spielt bei »SNL« die Oma von Jesus</h3>
 <span class="alt">Spiegel Panorama</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/c03e161a-2a03-454e-9b4f-7beebb5b0041_w520_r2.08_fpx57.31_fpy49.98.jpg" alt="Mick Jagger: Stones-Frontmann spielt bei »SNL« die Oma von Jesus" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://www.spiegel.de/panorama/justiz/omar-sy-in-paris-zu-1000-euro-geldstrafe-verurteilt-a-b9bde52f-1928-453d-b88d-056c1a689aec#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/42da4b1904/">
 <div class="metin"><h3>Omar Sy in Paris zu 1000 Euro Geldstrafe verurteilt</h3>
 <span class="alt">Spiegel Panorama</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/305f1175-5692-4b9a-b863-aca84429c6b5_w520_r2.08_fpx45.27_fpy49.98.jpg" alt="Omar Sy in Paris zu 1000 Euro Geldstrafe verurteilt" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/china-zahl-der-toten-bei-erdbeben-steigt-auf-mehr-als-60-a-c7967487-e987-467f-95c7-030a912b9005#ref=rss">
-<div class="metin"><h3>China: Zahl der Toten bei Erdbeben steigt auf mehr als 60</h3>
-<span class="alt">Spiegel Panorama</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/7f91ffe2-d618-42c0-bd72-2bf5d50732ff_w520_r2.08_fpx54.65_fpy49.99.jpg" alt="China: Zahl der Toten bei Erdbeben steigt auf mehr als 60" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/justiz/duesseldorf-mordanschlag-im-drogenkrieg-lange-freiheitsstrafen-fuer-angeklagte-a-5941a18f-e7ea-4330-8bf9-946fd127b08f#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/6e43a87c75/">
 <div class="metin"><h3>Düsseldorf: Mordanschlag im Drogenkrieg – lange Freiheitsstrafen für Angeklagte</h3>
 <span class="alt">Spiegel Panorama</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/87a6ddb1-f24b-46f8-9289-2f9688c8670b_w520_r2.08_fpx48.37_fpy49.99.jpg" alt="Düsseldorf: Mordanschlag im Drogenkrieg – lange Freiheitsstrafen für Angeklagte" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/bildung/sachsen-anhalt-lehrkraefte-fordern-nach-regierungsuebernahme-der-afd-unabhaengige-anlaufstelle-a-55c899a9-f447-4109-b897-8a48413d2313#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/f1b801750e/">
 <div class="metin"><h3>AfD in Sachsen-Anhalt: Lehrkräfte fordern unabhängige Anlaufstelle</h3>
 <span class="alt">Spiegel Panorama</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/a8b14212-f1ad-482b-851c-ae3bd43eb671_w520_r2.08_fpx59_fpy55.jpg" alt="AfD in Sachsen-Anhalt: Lehrkräfte fordern unabhängige Anlaufstelle" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.spiegel.de/panorama/kalifornien-wie-ein-haus-an-609-ballons-in-den-himmel-schwebte-a-88c99db7-90fe-4877-bd29-10a14912614e#ref=rss">
-<div class="metin"><h3>Kalifornien: Rekordversuch lässt Haus an 609 Ballons aufsteigen</h3>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.de/haber/6138b9a28c/">
+<div class="metin"><h3>Wetter in Deutschland: Schnee, Regen, Nebel</h3>
 <span class="alt">Spiegel Panorama</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/a63aad50-b6f1-4a1f-8f15-d0fc0c813928_w520_r2.08_fpx48_fpy50.jpg" alt="Kalifornien: Rekordversuch lässt Haus an 609 Ballons aufsteigen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
-<h2>WEITERE MELDUNGEN</h2><div class="liste">
-<a class="haber" href="https://www.heise.de/news/Telekom-uebersetzt-Handytelefonate-live-per-KI-bis-Juni-2027-gratis-11558889.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<img class="" src="https://cdn.prod.www.spiegel.de/images/e257662c-92dc-4149-9f1f-6a827301e9a7_w520_r2.08_fpx59.87_fpy49.99.jpg" alt="Wetter in Deutschland: Schnee, Regen, Nebel" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.de/haber/257087c58a/">
+<div class="metin"><h3>Maximilian Krah (AfD): Freiheitsstrafe für Ex-Mitarbeiter wegen Spionage rechtskräftig</h3>
+<span class="alt">Spiegel Panorama</span></div>
+<img class="" src="https://cdn.prod.www.spiegel.de/images/6381fe12-6119-4f7b-8e04-f23c516fe6f7_w520_r2.08_fpx67.5_fpy50.jpg" alt="Maximilian Krah (AfD): Freiheitsstrafe für Ex-Mitarbeiter wegen Spionage rechtskräftig" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://papixnews.de/haber/48b71212aa/">
+<div class="metin"><h3>Carolin Kebekus: Wofür die Komikerin Deutschland liebt</h3>
+<span class="alt">Spiegel Panorama</span></div>
+<img class="" src="https://cdn.prod.www.spiegel.de/images/7de766d5-ab1b-4cb6-b55c-23e5295d4bab_w520_r2.08_fpx46_fpy41.jpg" alt="Carolin Kebekus: Wofür die Komikerin Deutschland liebt" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
+<section class="bolum" id="b-weitere-meldungen"><button onclick="ac('weitere-meldungen')">WEITERE MELDUNGEN<span class="adet">10 haber</span></button><div class="liste">
+<a class="haber" href="https://papixnews.de/haber/465f0f4586/">
 <div class="metin"><h3>Telekom übersetzt Handytelefonate live per KI, bis Juni 2027 gratis</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/iX-Workshop-Identitaeten-in-Entra-ID-mit-Conditional-Access-Policies-schuetzen-11550229.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/f9ff307e64/">
 <div class="metin"><h3>heise-Angebot: iX-Workshop: Identitäten in Entra ID mit Conditional Access Policies schützen</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/Ueberwachungsgesetz-Weitere-Beschwerde-gegen-NRW-Verfassungsschutzgesetz-11558246.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/5e29d55bbf/">
 <div class="metin"><h3>Digitalcourage klagt gegen Überwachungsgesetz in NRW</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/Kinderwunschklinik-Naechster-grosser-Anbieter-Australiens-Ziel-von-Cyberangriff-11558899.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/3f666c0589/">
 <div class="metin"><h3>Kinderwunschklinik: Nächster großer Anbieter Australiens Ziel von Cyberangriff</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://t3n.de/news/whatsapp-instagram-facebook-meta-dienste-weltweit-gestoert-1778461/?utm_source=rss&amp;amp;utm_medium=newsFeed&amp;amp;utm_campaign=newsFeed">
-<div class="metin"><h3>Whatsapp, Instagram, Facebook: Meta-Dienste offenbar weltweit gestört</h3>
-<span class="alt">t3n</span></div>
-<img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/09/shutterstock_2650502409.jpg?class=hero" alt="Whatsapp, Instagram, Facebook: Meta-Dienste offenbar weltweit gestört" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://t3n.de/news/bedeutungsverlust-im-alter-ich-dachte-ki-macht-mich-ueberfluessig-und-lag-falsch-1775480/?utm_source=rss&amp;amp;utm_medium=newsFeed&amp;amp;utm_campaign=newsFeed">
+<a class="haber" href="https://papixnews.de/haber/b9e8accfa8/">
 <div class="metin"><h3>Bedeutungsverlust im Alter? Ich dachte, KI macht mich überflüssig – und lag falsch</h3>
 <span class="alt">t3n</span></div>
 <img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/12/joberfahren-ki-nutzung.jpg?class=hero" alt="Bedeutungsverlust im Alter? Ich dachte, KI macht mich überflüssig – und lag falsch" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://www.golem.de/news/anzeige-ki-governance-im-unternehmen-aufbauen-2612-216104.html">
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://papixnews.de/haber/bde902b9fe/">
 <div class="metin"><h3>Anzeige: KI-Governance im Unternehmen aufbauen</h3>
 <span class="alt">Golem</span></div>
 </a>
-<a class="haber" href="https://www.heise.de/news/WhatsApp-erlaubt-Austausch-von-Fotos-in-Originalqualitaet-aber-nur-mit-Plus-Abo-11558871.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag">
+<a class="haber" href="https://papixnews.de/haber/db6b931b1a/">
 <div class="metin"><h3>WhatsApp erlaubt Austausch von Fotos in Originalqualität, aber nur mit Plus-Abo</h3>
 <span class="alt">heise online</span></div>
 </a>
-<a class="haber" href="https://www.tagesschau.de/ausland/europa/eu-aussenminister-treffen-ukraine-102.html">
-<div class="metin"><h3>EU-Außenministertreffen planen neues Sanktionspaket</h3>
-<span class="alt">tagesschau</span></div>
-</a>
-<a class="haber" href="https://www.spiegel.de/ausland/g20-gipfel-in-miami-kanzler-friedrich-merz-kritisiert-fehlende-verhandlungsbereitschaft-von-wladimir-putin-a-0a3d4127-6761-4ba7-bab6-9cf9511095b4#ref=rss">
+<a class="haber" href="https://papixnews.de/haber/32a15cb1bf/">
 <div class="metin"><h3>G20-Gipfel in Miami: Kanzler Friedrich Merz kritisiert fehlende Verhandlungsbereitschaft von Wladimir Putin</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/3d49dfad-3567-49da-9fe2-c0fbe46a29f9_w520_r2.08_fpx45.26_fpy49.98.jpg" alt="G20-Gipfel in Miami: Kanzler Friedrich Merz kritisiert fehlende Verhandlungsbereitschaft von Wladimir Putin" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-</div>
+<a class="haber" href="https://papixnews.de/haber/671e66315d/">
+<div class="metin"><h3>Holocaust-Gedenkstätte Yad Vashem errichtet Zentrum in München</h3>
+<span class="alt">tagesschau</span></div>
+</a>
+<a class="haber" href="https://papixnews.de/haber/fa00ad86d1/">
+<div class="metin"><h3>Berlin-Friedrichshain: Großeinsatz der Polizei soll Räumung der »Rigaer 94« begleiten</h3>
+<span class="alt">Spiegel</span></div>
+<img class="" src="https://cdn.prod.www.spiegel.de/images/ce349b87-1544-4539-8634-1593de404c53_w520_r2.08_fpx65.32_fpy49.99.jpg" alt="Berlin-Friedrichshain: Großeinsatz der Polizei soll Räumung der »Rigaer 94« begleiten" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
 <footer>Papix News · her sabah 08:00 · <a href="https://papixnews.de/">papixnews</a><br>
-Haberler kaynağından alıntıdır; telif hakları ilgili yayıncıya aittir.</footer>
-</div></body></html>
+Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+</div><script>
+function ac(id){var b=document.getElementById('b-'+id);if(!b)return;
+var a=b.classList.contains('acik');
+document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+if(!a){b.classList.add('acik');var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+b.scrollIntoView({behavior:'smooth',block:'start'});}}
+function bolumAc(id){var b=document.getElementById('b-'+id);if(!b)return;
+var a=b.classList.contains('acik');
+document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+if(!a){b.classList.add('acik');var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');}
+b.scrollIntoView({behavior:'smooth',block:'start'});}
+</script></body></html>

@@ -5,6 +5,7 @@ Kaynaklar ulke dosyasinda kategori kategori tanimli. Her kategoriden en iyi
 haber secilir, en yuksek puanli haber manset olur. Toplam 10 haber.
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -183,11 +184,47 @@ def puan(h, bas=None, bit=None):
     return s
 
 
+DURAK = set("ve ile bir bu da de mi ne için gibi olan olarak çok daha en son ama "
+            "yine göre kadar sonra önce tüm bütün her".split())
+
+
 def benzer(a, b):
     def kelime(s):
-        return set(re.findall(r"\w+", s.lower()))
+        return {w[:5] for w in re.findall(r"\w+", s.lower())
+                if len(w) > 3 and w not in DURAK}
     x, y = kelime(a), kelime(b)
-    return len(x & y) / max(1, len(x | y)) > 0.5
+    if not x or not y:
+        return False
+    ortak = len(x & y)
+    return ortak >= 2 and ortak / max(1, len(x | y)) > 0.33
+
+
+def slug(link):
+    return hashlib.sha1((link or "").encode()).hexdigest()[:10]
+
+
+def kumele(aday):
+    """Ayni olayi anlatan haberleri tek habere indirger, kaynaklari birlestirir."""
+    kumeler = []
+    for h in sorted(aday, key=puan, reverse=True):
+        for k in kumeler:
+            if benzer(h["baslik"], k["baslik"]):
+                k["kaynaklar"].append(h["kaynak"])
+                k["linkler"].append(h["link"])
+                if h.get("ozet") and len(k["ozet"]) < 300:
+                    if h["ozet"][:50].lower() not in k["ozet"].lower():
+                        k["ozet"] = (k["ozet"] + " " + h["ozet"]).strip()[:420]
+                k["gorsel"] = k["gorsel"] or h.get("gorsel", "")
+                if h.get("tarih") and (not k.get("tarih") or h["tarih"] > k["tarih"]):
+                    k["tarih"] = h["tarih"]
+                break
+        else:
+            kumeler.append({**h, "kaynaklar": [h["kaynak"]], "linkler": [h["link"]],
+                            "slug": slug(h["link"])})
+    for k in kumeler:
+        k["kaynak_sayisi"] = len(set(k["kaynaklar"]))
+        k["puan"] = puan(k) + 3 * (k["kaynak_sayisi"] - 1)
+    return kumeler
 
 
 def _esles(h, kelimeler, sadece_baslik=False):
@@ -234,10 +271,8 @@ def sec(kayitlar, ulke, limit=None, bas=None, bit=None):
             if link_gecerli(h["link"], izinli) and uygun_mu(h)]
 
     anahtar = lambda h: puan(h, bas, bit)
-    tekil = []
-    for h in sorted(aday, key=anahtar, reverse=True):
-        if not any(benzer(h["baslik"], x["baslik"]) for x in tekil):
-            tekil.append(h)
+    tekil = kumele(aday)
+    tekil.sort(key=anahtar, reverse=True)
 
     kullanilan = set()
     sonuc = []

@@ -137,7 +137,10 @@ def yayinla(con, ulke, gonder=True):
         "bolumler": [
             {"bolum": h.get("bolum", ""), "kategori_ad": h.get("kategori_ad", ""),
              "baslik": h["baslik"], "ozet": h["ozet"], "gorsel": h.get("gorsel", ""),
-             "link": h["link"], "kaynak": h["kaynak"], "puan": round(T.puan(h), 2)}
+             "link": h["link"], "kaynak": h["kaynak"], "puan": round(T.puan(h), 2),
+             "slug": h.get("slug") or T.slug(h["link"]),
+             "kaynaklar": h.get("kaynaklar") or [h["kaynak"]],
+             "linkler": h.get("linkler") or [h["link"]]}
             for h in secilen
         ],
     }
