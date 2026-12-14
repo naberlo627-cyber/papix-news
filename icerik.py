@@ -97,6 +97,11 @@ def zenginlestir(con, paket, sinir=140):
         if not b.get("gorsel") and veri.get("gorsel"):
             b["gorsel"] = veri["gorsel"]
     try:
+        import analiz
+        analiz.uygula(paket)
+    except Exception:
+        pass
+    try:
         import sosyal
         for b in paket["bolumler"]:
             yorumlar = sosyal.halk(b["baslik"][:80])

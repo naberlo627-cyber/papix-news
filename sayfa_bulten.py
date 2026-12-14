@@ -195,6 +195,15 @@ def _govde(b):
         for y in halk:
             parcalar.append(f'<p><b>{html.escape(y.get("yazan") or y.get("kaynak") or "")}:</b> '
                             f'{html.escape(y.get("metin") or "")}</p>')
+    arama = b.get("arama") or {}
+    if arama:
+        parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
+                        'color:var(--accent);margin:26px 0 10px">Halk ne arıyor</h2>')
+        parcalar.append(f'<p>{html.escape(arama.get("ozet", ""))}</p>')
+        cipler = "".join(f'<span style="display:inline-block;background:#f2f2f7;border-radius:14px;'
+                         f'padding:6px 12px;margin:0 6px 6px 0;font-size:13px">'
+                         f'{html.escape(o)}</span>' for o in arama.get("oneriler", [])[:6])
+        parcalar.append(f'<p>{cipler}</p>')
     kaynak_ozetleri = b.get("kaynak_ozetleri") or []
     if len(kaynak_ozetleri) > 1:
         parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
