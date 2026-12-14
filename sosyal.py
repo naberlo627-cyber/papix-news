@@ -46,6 +46,35 @@ def youtube_yorumlari(sorgu, adet=5):
         return []
 
 
+def reddit_gonderileri(sorgu, adet=5):
+    """Reddit aramasi (ucretsiz OAuth uygulamasi gerekir)."""
+    cid = os.environ.get("REDDIT_CLIENT_ID", "").strip()
+    sec = os.environ.get("REDDIT_SECRET", "").strip()
+    if not cid or not sec:
+        return []
+    try:
+        import base64
+        kimlik = base64.b64encode(f"{cid}:{sec}".encode()).decode()
+        govde = urllib.parse.urlencode({"grant_type": "client_credentials"}).encode()
+        req = urllib.request.Request("https://www.reddit.com/api/v1/access_token", data=govde,
+                                     headers={"Authorization": f"Basic {kimlik}", "User-Agent": UA})
+        tok = json.loads(urllib.request.urlopen(req, timeout=15).read())["access_token"]
+        a = urllib.parse.quote(sorgu)
+        req2 = urllib.request.Request(
+            f"https://oauth.reddit.com/search?q={a}&sort=relevance&t=day&limit={adet}",
+            headers={"Authorization": f"Bearer {tok}", "User-Agent": UA})
+        d = json.loads(urllib.request.urlopen(req2, timeout=15).read())
+        out = []
+        for c in d.get("data", {}).get("children", []):
+            p = c["data"]
+            metin = (p.get("title") or "") + " — " + (p.get("selftext") or "")
+            out.append({"kaynak": "Reddit", "yazan": "r/" + p.get("subreddit", ""),
+                        "metin": re.sub(r"\s+", " ", metin)[:280], "begeni": p.get("score", 0)})
+        return out
+    except Exception:
+        return []
+
+
 def threads_gonderileri(sorgu, adet=5):
     """Threads'te konuya dair gonderiler."""
     token = os.environ.get("THREADS_TOKEN", "").strip()
@@ -80,6 +109,7 @@ def halk(konu, adet=5):
     """Konuya dair halk yorumlari; hangi kaynak varsa."""
     out = []
     out += youtube_yorumlari(konu, adet)
+    out += reddit_gonderileri(konu, adet)
     out += threads_gonderileri(konu, adet)
     out.sort(key=lambda x: x.get("begeni", 0), reverse=True)
     return out[:adet]
