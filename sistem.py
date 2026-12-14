@@ -149,6 +149,7 @@ def yayinla(con, ulke, gonder=True):
     try:
         import icerik
         icerik.zenginlestir(con, paket)
+        paket["trendler"] = icerik.trendler(ulke.get("trend_geo", "TR"))
     except Exception as e:
         log(f"{ulke['kod']}: içerik zenginleştirilemedi: {e}")
     json.dump(paket, open(f"out/bolumler-{datetime.now():%Y-%m-%d}-{ulke['kod']}.json", "w",

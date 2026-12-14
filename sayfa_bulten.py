@@ -159,6 +159,15 @@ def sayfa(paket, ulke):
 <p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>""")
         parca.append("</div></section>")
 
+    trendler = paket.get("trendler") or []
+    if trendler:
+        parca.append('<section class="bolum" id="b-gundemdekiler"><button onclick="ac(\'gundemdekiler\')">'
+                     f'Gündemdekiler<span class="adet">{len(trendler)} arama</span></button><div class="liste">')
+        for t in trendler:
+            parca.append(f'<div class="haber"><div class="metin"><h3>{html.escape(t)}</h3>'
+                         '<span class="alt">Google Trends · Türkiye</span></div></div>')
+        parca.append("</div></section>")
+
     parca.append(f"""<footer>Papix News · her sabah 08:00 · <a href="{ulke['domain']}/">papixnews</a><br>
 Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
 </div><script>{JS}</script></body></html>""")

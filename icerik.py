@@ -17,7 +17,7 @@ def _temiz(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def cek(link, zaman=12):
+def cek(link, zaman=12, adet=8):
     req = urllib.request.Request(link, headers={"User-Agent": UA, "Accept-Language": "tr,en;q=0.8"})
     with urllib.request.urlopen(req, timeout=zaman) as r:
         ham = r.read(400_000).decode("utf-8", "replace")
@@ -43,7 +43,7 @@ def cek(link, zaman=12):
         if t.count(".") < 1 or len(t.split()) < 12:
             continue
         paragraflar.append(t)
-        if len(paragraflar) >= 4:
+        if len(paragraflar) >= adet:
             break
     return {"ozet": ozet, "paragraflar": paragraflar}
 
@@ -62,18 +62,47 @@ def zenginlestir(con, paket, sinir=140):
         row = con.execute("SELECT veri FROM icerik WHERE slug=?", (slug,)).fetchone()
         if row:
             veri = json.loads(row[0])
-        elif len(b.get("ozet") or "") < sinir or not b.get("paragraflar"):
-            try:
-                veri = cek(b["link"])
-            except Exception:
-                veri = {"ozet": "", "paragraflar": []}
+        else:
+            veri = {"ozet": "", "paragraflar": []}
+            linkler = (b.get("linkler") or [b["link"]])[:2]
+            for link in linkler:
+                try:
+                    v = cek(link)
+                except Exception:
+                    continue
+                if v.get("ozet") and len(v["ozet"]) > len(veri["ozet"]):
+                    veri["ozet"] = v["ozet"]
+                for p in v.get("paragraflar", []):
+                    if not any(p[:60] == x[:60] for x in veri["paragraflar"]):
+                        veri["paragraflar"].append(p)
+                if len(veri["paragraflar"]) >= 8:
+                    break
+            veri["paragraflar"] = veri["paragraflar"][:8]
             con.execute("INSERT OR REPLACE INTO icerik(slug,veri,eklendi) VALUES(?,?,?)",
                         (slug, json.dumps(veri, ensure_ascii=False),
                          datetime.now().isoformat(timespec="seconds")))
             con.commit()
-        else:
-            veri = {"ozet": b.get("ozet", ""), "paragraflar": []}
         if veri.get("ozet") and len(veri["ozet"]) > len(b.get("ozet") or ""):
             b["ozet"] = veri["ozet"]
         b["paragraflar"] = veri.get("paragraflar") or []
     return paket
+
+
+def trendler(geo="TR", adet=12):
+    """Google Trends gunluk aramalar (ucretsiz, anahtarsiz)."""
+    url = f"https://trends.google.com/trending/rss?geo={geo}"
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=12) as r:
+        ham = r.read().decode("utf-8", "replace")
+    out = []
+    for m in re.finditer(r"<item>(.*?)</item>", ham, re.S):
+        blok = m.group(1)
+        t = re.search(r"<title>(.*?)</title>", blok, re.S)
+        if not t:
+            continue
+        ad = html.unescape(re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", t.group(1))).strip()
+        if ad and ad not in out:
+            out.append(ad)
+        if len(out) >= adet:
+            break
+    return out
