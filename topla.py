@@ -211,6 +211,8 @@ def kumele(aday):
             if benzer(h["baslik"], k["baslik"]):
                 k["kaynaklar"].append(h["kaynak"])
                 k["linkler"].append(h["link"])
+                k.setdefault("kaynak_ozetleri", []).append(
+                    {"kaynak": h["kaynak"], "ozet": h.get("ozet", ""), "link": h["link"]})
                 if h.get("ozet") and len(k["ozet"]) < 300:
                     if h["ozet"][:50].lower() not in k["ozet"].lower():
                         k["ozet"] = (k["ozet"] + " " + h["ozet"]).strip()[:420]
@@ -220,6 +222,8 @@ def kumele(aday):
                 break
         else:
             kumeler.append({**h, "kaynaklar": [h["kaynak"]], "linkler": [h["link"]],
+                            "kaynak_ozetleri": [{"kaynak": h["kaynak"], "ozet": h.get("ozet", ""),
+                                                 "link": h["link"]}],
                             "slug": slug(h["link"])})
     for k in kumeler:
         k["kaynak_sayisi"] = len(set(k["kaynaklar"]))

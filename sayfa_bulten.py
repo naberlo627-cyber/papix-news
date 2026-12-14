@@ -165,6 +165,27 @@ Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları 
     return "\n".join(parca)
 
 
+def _govde(b):
+    parcalar = []
+    ozet = (b.get("ozet") or "").strip()
+    if ozet:
+        parcalar.append(f"<p><b>{html.escape(ozet)}</b></p>")
+    for p in b.get("paragraflar") or []:
+        if p and p != ozet:
+            parcalar.append(f"<p>{html.escape(p)}</p>")
+    kaynak_ozetleri = b.get("kaynak_ozetleri") or []
+    if len(kaynak_ozetleri) > 1:
+        parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
+                        'color:var(--accent);margin:26px 0 10px">Kaynaklar ne diyor</h2>')
+        for k in kaynak_ozetleri[:6]:
+            if not k.get("ozet"):
+                continue
+            parcalar.append(f'<p><b>{html.escape(k["kaynak"])}:</b> {html.escape(k["ozet"])}</p>')
+    if not parcalar:
+        parcalar.append("<p>Bu haber için ayrıntı kaynak sayfasında.</p>")
+    return "".join(parcalar)
+
+
 def haber_sayfasi(b, ulke, gun):
     kaynaklar = b.get("linkler") or [b["link"]]
     adlar = b.get("kaynaklar") or [b["kaynak"]]
@@ -188,7 +209,7 @@ def haber_sayfasi(b, ulke, gun):
 <h1>{html.escape(b['baslik'])}</h1>
 <span class="kaynak">{len(set(adlar))} kaynak: {html.escape(', '.join(sorted(set(adlar))))}</span>
 {_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
-<div class="icerik">{(chr(10).join(f'<p>{html.escape(p.strip())}</p>' for p in re.split(r'(?<=[.!?])\\s+', b.get('ozet') or '') if p.strip()))}</div>
+<div class="icerik">{_govde(b)}</div>
 <div class="kaynaklar"><h2>Kaynaklar</h2>{''.join(satirlar)}</div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
 <a class="geri" href="{ulke['domain']}/bulten/{gun}/">← Günün bülteni</a>

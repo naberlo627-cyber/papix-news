@@ -140,10 +140,17 @@ def yayinla(con, ulke, gonder=True):
              "link": h["link"], "kaynak": h["kaynak"], "puan": round(T.puan(h), 2),
              "slug": h.get("slug") or T.slug(h["link"]),
              "kaynaklar": h.get("kaynaklar") or [h["kaynak"]],
-             "linkler": h.get("linkler") or [h["link"]]}
+             "linkler": h.get("linkler") or [h["link"]],
+             "kaynak_ozetleri": h.get("kaynak_ozetleri") or [],
+             "paragraflar": []}
             for h in secilen
         ],
     }
+    try:
+        import icerik
+        icerik.zenginlestir(con, paket)
+    except Exception as e:
+        log(f"{ulke['kod']}: içerik zenginleştirilemedi: {e}")
     json.dump(paket, open(f"out/bolumler-{datetime.now():%Y-%m-%d}-{ulke['kod']}.json", "w",
                           encoding="utf-8"), ensure_ascii=False)
     try:
