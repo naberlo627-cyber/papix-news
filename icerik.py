@@ -32,6 +32,13 @@ def cek(link, zaman=12, adet=8):
     COP = ("font boyutu", "güncelleme tarihi", "paylaş", "yazıyı", "haberler",
            "whatsapp", "kopyala", "linkedin", "flipboard", "@", "reklam",
            "çerez", "abone", "bülten", "giriş yap", "copyright", "tüm hakları")
+    gorsel = ""
+    for pat in (r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image'):
+        m = re.search(pat, ham)
+        if m:
+            gorsel = html.unescape(m.group(1)).strip()
+            break
     paragraflar = []
     for p in re.findall(r"<p[^>]*>(.*?)</p>", ham, re.S):
         t = _temiz(p)
@@ -45,7 +52,7 @@ def cek(link, zaman=12, adet=8):
         paragraflar.append(t)
         if len(paragraflar) >= adet:
             break
-    return {"ozet": ozet, "paragraflar": paragraflar}
+    return {"ozet": ozet, "paragraflar": paragraflar, "gorsel": gorsel}
 
 
 def baglan(db="papix.db"):
@@ -72,6 +79,8 @@ def zenginlestir(con, paket, sinir=140):
                     continue
                 if v.get("ozet") and len(v["ozet"]) > len(veri["ozet"]):
                     veri["ozet"] = v["ozet"]
+                if v.get("gorsel") and not veri.get("gorsel"):
+                    veri["gorsel"] = v["gorsel"]
                 for p in v.get("paragraflar", []):
                     if not any(p[:60] == x[:60] for x in veri["paragraflar"]):
                         veri["paragraflar"].append(p)
@@ -85,6 +94,8 @@ def zenginlestir(con, paket, sinir=140):
         if veri.get("ozet") and len(veri["ozet"]) > len(b.get("ozet") or ""):
             b["ozet"] = veri["ozet"]
         b["paragraflar"] = veri.get("paragraflar") or []
+        if not b.get("gorsel") and veri.get("gorsel"):
+            b["gorsel"] = veri["gorsel"]
     try:
         import sosyal
         for b in paket["bolumler"]:
