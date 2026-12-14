@@ -112,18 +112,20 @@
             "url": "https://www.hurriyet.com.tr/rss/spor"
           }
         ],
-        "agirlik": 2
+        "agirlik": 2,
+        "filtre": "spor"
       },
       {
         "kod": "dunya-spor",
         "ad": "Dünya sporu",
         "kaynaklar": [
           {
-            "ad": "BBC Sport",
-            "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+            "ad": "NTV Spor",
+            "url": "https://www.ntv.com.tr/sporskor.rss"
           }
         ],
-        "agirlik": 2
+        "agirlik": 2,
+        "filtre": "spor"
       },
       {
         "kod": "magazin",
@@ -138,7 +140,8 @@
             "url": "https://www.milliyet.com.tr/rss/rssNew/magazinRss.xml"
           }
         ],
-        "agirlik": 1
+        "agirlik": 1,
+        "filtre": "magazin"
       },
       {
         "kod": "yasam",
@@ -165,7 +168,57 @@
     ],
     "saat": "08:00",
     "cta": "Telegram'da katıl",
-    "not": "Her gün 08:00. Haber yoksa da yazarız."
+    "not": "Her gün 08:00. Haber yoksa da yazarız.",
+    "bolumler": [
+      {
+        "ad": "MANŞET",
+        "kategori": "gundem"
+      },
+      {
+        "ad": "TÜRKİYE",
+        "kategori": "gundem"
+      },
+      {
+        "ad": "DÜNYA",
+        "kategori": "global"
+      },
+      {
+        "ad": "EKONOMİ",
+        "kategori": "ekonomi"
+      },
+      {
+        "ad": "YAPAY ZEKÂ",
+        "kategori": "teknoloji"
+      },
+      {
+        "ad": "SPOR",
+        "kategori": "spor"
+      },
+      {
+        "ad": "DÜNYA SPORU",
+        "kategori": "dunya-spor"
+      },
+      {
+        "ad": "MAGAZİN",
+        "kategori": "magazin"
+      },
+      {
+        "ad": "EĞİTİM & SAĞLIK",
+        "kategori": "yasam"
+      },
+      {
+        "ad": "KALAN EN İYİ HABERLER",
+        "kural": "kalan"
+      },
+      {
+        "ad": "EN EĞLENCELİ",
+        "kural": "eglenceli"
+      },
+      {
+        "ad": "EN İLGİNÇ",
+        "kural": "ilginc"
+      }
+    ]
   },
   {
     "kod": "de",
@@ -260,7 +313,37 @@
     ],
     "saat": "08:00",
     "cta": "Auf Telegram beitreten",
-    "not": "Jeden Tag um 08:00. Auch wenn nichts passiert ist."
+    "not": "Jeden Tag um 08:00. Auch wenn nichts passiert ist.",
+    "bolumler": [
+      {
+        "ad": "MANŞET",
+        "kategori": "gundem"
+      },
+      {
+        "ad": "DEUTSCHLAND",
+        "kategori": "gundem"
+      },
+      {
+        "ad": "WIRTSCHAFT",
+        "kategori": "ekonomi"
+      },
+      {
+        "ad": "KI & TECHNIK",
+        "kategori": "teknoloji"
+      },
+      {
+        "ad": "SPORT",
+        "kategori": "spor"
+      },
+      {
+        "ad": "PANORAMA",
+        "kategori": "magazin"
+      },
+      {
+        "ad": "WEITERE MELDUNGEN",
+        "kural": "kalan"
+      }
+    ]
   },
   {
     "kod": "nl",
@@ -355,6 +438,36 @@
     ],
     "saat": "08:00",
     "cta": "Word lid op Telegram",
-    "not": "Elke dag om 08:00. Ook als er niets gebeurd is."
+    "not": "Elke dag om 08:00. Ook als er niets gebeurd is.",
+    "bolumler": [
+      {
+        "ad": "MANŞET",
+        "kategori": "gundem"
+      },
+      {
+        "ad": "NEDERLAND",
+        "kategori": "gundem"
+      },
+      {
+        "ad": "ECONOMIE",
+        "kategori": "ekonomi"
+      },
+      {
+        "ad": "AI & TECH",
+        "kategori": "teknoloji"
+      },
+      {
+        "ad": "SPORT",
+        "kategori": "spor"
+      },
+      {
+        "ad": "WETENSCHAP",
+        "kategori": "magazin"
+      },
+      {
+        "ad": "MEER NIEUWS",
+        "kural": "kalan"
+      }
+    ]
   }
 ]

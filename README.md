@@ -13,23 +13,25 @@ Her sabah 08:00'de 10 haberi Telegram kanalina gonderir. Gece 00:00-07:00 arasin
 | `ulkeler.json` | Ulke, kaynak, kanal ve alan adi ayarlari |
 | `calistir.sh` | Servisi baslatir |
 
-## Bulten yapisi
+## Bulten yapisi (12 bolum)
 
-| Sira | Alan | Kaynak ornegi |
+| Sira | Bolum | Kaynak |
 |---|---|---|
-| 1 | Manset (gunun en guclu haberi) | tum alanlar |
-| 2 | Turkiye | NTV, Sozcu, Hurriyet, BBC Turkce |
-| 3 | Dunya | NTV Dunya, Hurriyet Dunya, Sozcu Dunya |
-| 4 | Ekonomi | Bloomberg HT, Dunya, NTV Ekonomi |
-| 5 | Yapay zeka | Webrazzi, DonanimHaber, ShiftDelete, The Verge |
-| 6 | Spor | Hurriyet Spor |
-| 7 | Dunya sporu | BBC Sport |
-| 8 | Magazin | Sozcu Magazin, Milliyet Magazin |
-| 9 | Egitim & saglik | Hurriyet Egitim, NTV Saglik |
-| 10 | Kalan en iyi haber | tum alanlar |
+| 1 | MANSET (Turkiye'nin en dikkat cekici haberi) | NTV, Sozcu, Hurriyet, BBC Turkce |
+| 2 | TURKIYE | ayni kaynaklar |
+| 3 | DUNYA | NTV Dunya, Hurriyet Dunya, Sozcu Dunya |
+| 4 | EKONOMI | Bloomberg HT, Dunya, NTV Ekonomi |
+| 5 | YAPAY ZEKA | Webrazzi, DonanimHaber, ShiftDelete, The Verge |
+| 6 | SPOR | Hurriyet Spor |
+| 7 | DUNYA SPORU | NTV Spor |
+| 8 | MAGAZIN | Sozcu Magazin, Milliyet Magazin |
+| 9 | EGITIM & SAGLIK | Hurriyet Egitim, NTV Saglik |
+| 10 | KALAN EN IYI HABERLER | tum alanlar |
+| 11 | EN EGLENCELI | anahtar kelime |
+| 12 | EN ILGINC | anahtar kelime |
 
+Her bolumden tek haber. Manset, Turkiye havuzundaki en yuksek puanli haberdir.
 Puan: tazelik + gece penceresi (00:00-07:00) + alan agirligi + baslik kalitesi.
-Her alandan en fazla 2 haber girer.
 
 ## Kurulum
 

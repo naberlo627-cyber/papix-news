@@ -25,7 +25,7 @@ jobs:
           python-version: "3.12"
       - name: Sızıntı kontrolü
         run: python3 kontrol.py
-      - run: python3 topla.py --ulke tr --limit 5
+      - run: python3 topla.py --ulke tr
       - run: python3 telegram_yayinla.py out/bulten-*-tr.txt
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -42,7 +42,7 @@ jobs:
           python-version: "3.12"
       - name: Sızıntı kontrolü
         run: python3 kontrol.py
-      - run: python3 topla.py --ulke de --limit 5
+      - run: python3 topla.py --ulke de
       - run: python3 telegram_yayinla.py out/bulten-*-de.txt
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -59,7 +59,7 @@ jobs:
           python-version: "3.12"
       - name: Sızıntı kontrolü
         run: python3 kontrol.py
-      - run: python3 topla.py --ulke nl --limit 5
+      - run: python3 topla.py --ulke nl
       - run: python3 telegram_yayinla.py out/bulten-*-nl.txt
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

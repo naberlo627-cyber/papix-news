@@ -28,7 +28,7 @@ DB = "papix.db"
 LOG = "logs/sistem.log"
 TARAMA_DK = 10
 YAYIN_SAAT = 8
-HABER_SAYISI = 10
+HABER_SAYISI = None
 
 
 def log(msg):
@@ -92,6 +92,7 @@ def _oku(con, ulke, bas, bit=None):
         p.append(bit.astimezone(timezone.utc).isoformat())
     adlar = {k["kod"]: k["ad"] for k in ulke["kategoriler"]}
     agirlik = {k["kod"]: k.get("agirlik", 0) for k in ulke["kategoriler"]}
+    filtre = {k["kod"]: k.get("filtre") for k in ulke["kategoriler"]}
     out = []
     for r in con.execute(sql, p).fetchall():
         t = None
@@ -101,12 +102,12 @@ def _oku(con, ulke, bas, bit=None):
             except ValueError:
                 t = None
         out.append({"kategori": r[0], "kategori_ad": adlar.get(r[0], ""),
-                    "agirlik": agirlik.get(r[0], 0),
+                    "agirlik": agirlik.get(r[0], 0), "filtre": filtre.get(r[0]),
                     "kaynak": r[1], "baslik": r[2], "ozet": r[3], "link": r[4], "tarih": t})
     return out
 
 
-def sec(con, ulke, limit=HABER_SAYISI):
+def sec(con, ulke, limit=None):
     tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
     n = datetime.now(tz)
     bas = n.replace(hour=0, minute=0, second=0, microsecond=0)

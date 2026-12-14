@@ -81,6 +81,18 @@ def buyuk(s, dil="tr"):
     return s.replace("i", "İ").upper() if dil == "tr" else s.upper()
 
 
+SPOR_K = ["maç", "gol", "takım", "lig", "futbol", "basketbol", "transfer", "teknik direktör",
+          "şampiyon", "kupa", "puan", "derbi", "sakat", "hakem", "milli takım", "uefa",
+          "fifa", "form", "antrenman", "sözleşme", "golcü", "stoper", "kaleci"]
+MAGAZIN_K = ["magazin", "ünlü", "oyuncu", "şarkıcı", "dizi", "film", "konser", "evlilik",
+             "boşanma", "moda", "sanatçı", "celeb", "sahne", "albüm", "gala", "rol"]
+EGLENCELI = ["şaka", "komik", "mizah", "eğlence", "sürpriz", "kutlama", "festival",
+             "konser", "yarışma", "rekor", "gülümseten", "sevinç", "şenlik", "karnaval"]
+ILGINC = ["keşif", "bilim", "araştırma", "uzay", "nasa", "fosil", "ilk kez",
+          "şaşırtıcı", "gizem", "yüzyıl", "milyon yıl", "bulundu", "ortaya çıktı",
+          "tuhaf", "garip"]
+
+
 def kacis(s):
     return html.escape(s or "", quote=False)
 
@@ -163,17 +175,46 @@ def benzer(a, b):
     return len(x & y) / max(1, len(x | y)) > 0.5
 
 
-def sec(kayitlar, ulke, limit=10, bas=None, bit=None):
+def _esles(h, kelimeler, sadece_baslik=False):
+    metin = h.get("baslik", "") if sadece_baslik else (h.get("baslik", "") + " " + h.get("ozet", ""))
+    metin = metin.lower()
+    kelimeler = [k.lower() for k in kelimeler]
+    return any(t.startswith(k) for t in re.findall(r"\w+", metin) for k in kelimeler)
+
+
+def _bolum_sec(b, havuz, kullanilan, anahtar):
+    kalan = [h for h in havuz if h["link"] not in kullanilan]
+    if b.get("kategori"):
+        g = [h for h in kalan if h.get("kategori") == b["kategori"]]
+        f = b.get("filtre") or (g[0].get("filtre") if g else None)
+        if f == "yz":
+            g = [h for h in g if yz_mi(h)]
+        elif f == "spor":
+            g = [h for h in g if _esles(h, SPOR_K)]
+        elif f == "magazin":
+            g = [h for h in g if _esles(h, MAGAZIN_K, sadece_baslik=True)]
+        g.sort(key=anahtar, reverse=True)
+        if g:
+            return g[0]
+        return None
+    kalan.sort(key=anahtar, reverse=True)
+    kural = b.get("kural")
+    if kural == "eglenceli":
+        return next((h for h in kalan if _esles(h, EGLENCELI)), kalan[0] if kalan else None)
+    if kural == "ilginc":
+        return next((h for h in kalan if _esles(h, ILGINC)), kalan[0] if kalan else None)
+    return kalan[0] if kalan else None
+
+
+def sec(kayitlar, ulke, limit=None, bas=None, bit=None):
     izinli = set()
     for _, _, k in kaynak_listesi(ulke):
         h = urllib.parse.urlparse(k["url"]).hostname or ""
         for v in {h, h[6:] if h.startswith("feeds.") else h, h.replace("bbci.", "bbc.")}:
             izinli.add(kok_alan(v))
-    aday = []
-    for h in kayitlar:
-        if not link_gecerli(h["link"], izinli) or not uygun_mu(h):
-            continue
-        aday.append(h)
+
+    aday = [h for h in kayitlar
+            if link_gecerli(h["link"], izinli) and uygun_mu(h)]
 
     anahtar = lambda h: puan(h, bas, bit)
     tekil = []
@@ -181,39 +222,24 @@ def sec(kayitlar, ulke, limit=10, bas=None, bit=None):
         if not any(benzer(h["baslik"], x["baslik"]) for x in tekil):
             tekil.append(h)
 
-    gruplar = {}
-    for h in tekil:
-        gruplar.setdefault(h.get("kategori", ""), []).append(h)
-
-    secilen = []
-    sayac = {}
-    for kat in ulke["kategoriler"]:
-        g = gruplar.get(kat["kod"], [])
-        if kat.get("filtre") == "yz":
-            g = [h for h in g if yz_mi(h)] or g
-        if kat.get("dil") == "tr":
-            g = [h for h in g if any(c in TR_HARF for c in h["baslik"])] or g
-        if g:
-            secilen.append(g[0])
-            sayac[kat["kod"]] = 1
-
-    kalan = [h for g in gruplar.values() for h in g if h not in secilen]
-    kalan.sort(key=anahtar, reverse=True)
-    for h in kalan:
-        if len(secilen) >= limit:
-            break
-        if sayac.get(h.get("kategori", ""), 0) >= 2:
+    kullanilan = set()
+    sonuc = []
+    for b in ulke.get("bolumler", []):
+        h = _bolum_sec(b, tekil, kullanilan, anahtar)
+        if not h and b["ad"] == "MANŞET":
+            kalan = sorted([x for x in tekil if x["link"] not in kullanilan],
+                           key=anahtar, reverse=True)
+            h = kalan[0] if kalan else None
+        if not h:
             continue
-        secilen.append(h)
-        sayac[h.get("kategori", "")] = sayac.get(h.get("kategori", ""), 0) + 1
+        kullanilan.add(h["link"])
+        x = dict(h)
+        x["bolum"] = b["ad"]
+        sonuc.append(x)
 
-    secilen.sort(key=anahtar, reverse=True)
-    if not secilen:
-        return []
-    manset, geri = secilen[0], secilen[1:]
-    sira = {kat["kod"]: i for i, kat in enumerate(ulke["kategoriler"])}
-    geri.sort(key=lambda h: (sira.get(h.get("kategori", ""), 99), -anahtar(h)))
-    return ([manset] + geri)[:limit]
+    if limit:
+        sonuc = sonuc[:limit]
+    return sonuc
 
 
 def pencere(ulke, mod):
@@ -235,14 +261,9 @@ def bulten_metni(secilen, ulke):
     aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
     satirlar = [f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(secilen)} haber</b>", ""]
-    onceki = None
     for i, h in enumerate(secilen, 1):
-        ad = buyuk(h.get("kategori_ad"), ulke.get("dil", "tr"))
-        if i == 1:
-            satirlar.append(f"<b>MANŞET · {ad}</b>")
-        elif ad != onceki:
-            satirlar.append(f"<b>{ad}</b>")
-        onceki = ad
+        baslik = h.get("bolum") or buyuk(h.get("kategori_ad"), ulke.get("dil", "tr"))
+        satirlar.append(f"<b>{baslik}</b>")
         satirlar.append(f"<b>{i}. {kacis(h['baslik'])}</b>")
         if h.get("ozet"):
             satirlar.append(kacis(kisalt(h["ozet"])))
@@ -255,7 +276,7 @@ def bulten_metni(secilen, ulke):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ulke", default="tr")
-    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--pencere", choices=["24s", "gece"], default="24s")
     a = ap.parse_args()
 
@@ -279,8 +300,6 @@ def main():
 
     bas, bit = pencere(ulke, a.pencere)
     secilen = sec(kayitlar, ulke, a.limit, bas, bit)
-    if len(secilen) < a.limit and a.pencere == "gece":
-        secilen = sec(kayitlar, ulke, a.limit)
 
     if not secilen:
         sys.exit("Uygun haber bulunamadi.")
