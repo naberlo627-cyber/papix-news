@@ -1,0 +1,120 @@
+[
+  {
+    "kod": "tr",
+    "dil": "tr",
+    "ulke": "Türkiye",
+    "bayrak": "TR",
+    "kanal": "@papixnewstr",
+    "saat": "08:00",
+    "h1": "Her sabah 08:00'de, 5 yapay zeka haberi.",
+    "alt": "5 dakikada okunur. Bedava. Telegram'da. Reklam yok, tıklama tuzağı yok.",
+    "maddeler": [
+      "Günde 5 haber, her biri 2–3 cümle",
+      "Tek satırda \"neden önemli\"",
+      "Kaynak linki, doğrulanmış haber"
+    ],
+    "cta": "Telegram'da katıl",
+    "not": "Her gün 08:00. Haber yoksa da yazarız.",
+    "ornek": [
+      "Yerli yapay zeka girişimi 40 milyon $ yatırım aldı",
+      "KVKK, yapay zeka için yeni rehber yayımladı",
+      "Türkiye'nin ilk açık kaynak dil modeli tanıtıldı"
+    ],
+    "domain": "https://papixnews.com.tr",
+    "odak": "Türkiye odaklı",
+    "kaynaklar": [
+      {
+        "ad": "Webrazzi",
+        "url": "https://webrazzi.com/feed"
+      },
+      {
+        "ad": "DonanımHaber",
+        "url": "https://www.donanimhaber.com/rss/tum/"
+      },
+      {
+        "ad": "ShiftDelete",
+        "url": "https://shiftdelete.net/feed"
+      }
+    ]
+  },
+  {
+    "kod": "de",
+    "dil": "de",
+    "ulke": "Deutschland",
+    "bayrak": "DE",
+    "kanal": "@papixnewsde",
+    "saat": "08:00",
+    "h1": "Jeden Morgen um 08:00: die 5 wichtigsten KI-News.",
+    "alt": "In 5 Minuten gelesen. Kostenlos. Auf Telegram. Ohne Werbechaos.",
+    "maddeler": [
+      "5 Meldungen, je 2–3 Sätze",
+      "Eine Zeile: warum es wichtig ist",
+      "Quelle verlinkt, geprüft"
+    ],
+    "cta": "Auf Telegram beitreten",
+    "not": "Jeden Tag um 08:00. Auch wenn nichts passiert ist.",
+    "ornek": [
+      "KI-Verordnung: Was der Mittelstand jetzt umsetzen muss",
+      "Deutsche Banken testen eigene KI-Modelle",
+      "Bund fördert neue KI-Rechenzentren"
+    ],
+    "domain": "https://papixnews.de",
+    "odak": "Deutschland und EU",
+    "kaynaklar": [
+      {
+        "ad": "heise online",
+        "url": "https://www.heise.de/rss/heise-atom.xml"
+      },
+      {
+        "ad": "Golem",
+        "url": "https://www.golem.de/rss.php?feed=RSS2.0"
+      },
+      {
+        "ad": "t3n",
+        "url": "https://t3n.de/rss.xml"
+      }
+    ]
+  },
+  {
+    "kod": "nl",
+    "dil": "nl",
+    "ulke": "Nederland",
+    "bayrak": "NL",
+    "kanal": "@papixnewsnl",
+    "saat": "08:00",
+    "h1": "Elke ochtend om 08:00: de 5 belangrijkste AI-nieuwtjes.",
+    "alt": "In 5 minuten gelezen. Gratis. Op Telegram. Zonder reclamemuur.",
+    "maddeler": [
+      "5 berichten, elk 2–3 zinnen",
+      "Eén regel: waarom het belangrijk is",
+      "Bron gelinkt, gecontroleerd"
+    ],
+    "cta": "Word lid op Telegram",
+    "not": "Elke dag om 08:00. Ook als er niets gebeurd is.",
+    "ornek": [
+      "Nederlandse AI-startup haalt 30 miljoen op",
+      "AP komt met richtlijnen voor AI op de werkvloer",
+      "Overheid start proef met AI-loket"
+    ],
+    "domain": "https://papixnews.nl",
+    "odak": "Nederland",
+    "kaynaklar": [
+      {
+        "ad": "Techzine",
+        "url": "https://www.techzine.nl/feed/"
+      },
+      {
+        "ad": "Computable",
+        "url": "https://www.computable.nl/rss/"
+      },
+      {
+        "ad": "NU.nl Tech",
+        "url": "https://www.nu.nl/rss/Tech"
+      },
+      {
+        "ad": "Bright",
+        "url": "https://www.bright.nl/rss"
+      }
+    ]
+  }
+]
