@@ -1,6 +1,6 @@
 # Papix News
 
-Her sabah 08:00'de 5 yapay zeka haberini Telegram kanalina gonderir. Site ve kanal ulke bazinda ayridir.
+Her sabah 08:00'de 10 haberi Telegram kanalina gonderir. Gece 00:00-07:00 arasindaki taramalardan secilir. Site ve kanal ulke bazinda ayridir.
 
 ## Yapi
 
@@ -12,6 +12,24 @@ Her sabah 08:00'de 5 yapay zeka haberini Telegram kanalina gonderir. Site ve kan
 | `sayfa_uret.py` | Ulke sayfalarini uretir |
 | `ulkeler.json` | Ulke, kaynak, kanal ve alan adi ayarlari |
 | `calistir.sh` | Servisi baslatir |
+
+## Bulten yapisi
+
+| Sira | Alan | Kaynak ornegi |
+|---|---|---|
+| 1 | Manset (gunun en guclu haberi) | tum alanlar |
+| 2 | Turkiye | NTV, Sozcu, Hurriyet, BBC Turkce |
+| 3 | Dunya | NTV Dunya, Hurriyet Dunya, Sozcu Dunya |
+| 4 | Ekonomi | Bloomberg HT, Dunya, NTV Ekonomi |
+| 5 | Yapay zeka | Webrazzi, DonanimHaber, ShiftDelete, The Verge |
+| 6 | Spor | Hurriyet Spor |
+| 7 | Dunya sporu | BBC Sport |
+| 8 | Magazin | Sozcu Magazin, Milliyet Magazin |
+| 9 | Egitim & saglik | Hurriyet Egitim, NTV Saglik |
+| 10 | Kalan en iyi haber | tum alanlar |
+
+Puan: tazelik + gece penceresi (00:00-07:00) + alan agirligi + baslik kalitesi.
+Her alandan en fazla 2 haber girer.
 
 ## Kurulum
 

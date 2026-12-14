@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""Papix News — sifir maliyetli toplama hatti.
+"""Papix News — haber toplama ve bulten uretimi.
 
-RSS kaynaklarini okur, son 48 saatin yapay zeka haberlerini secer,
-tekrarlari ayiklar ve Telegram'a hazir bulten taslagi uretir.
-
-Kullanim: python3 topla.py [--ulke tr] [--limit 5] [--hours 48]
-Cikti   : out/bulten-YYYY-MM-DD.txt
+Kaynaklar ulke dosyasinda kategori kategori tanimli. Her kategoriden en iyi
+haber secilir, en yuksek puanli haber manset olur. Toplam 10 haber.
 """
 import argparse
 import html
@@ -18,13 +15,12 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 UA = "Mozilla/5.0 (compatible; PapixNews/1.0)"
-ANAHTARLAR = [
-    "yapay zeka", "yapay zekâ", "yz", "ai ", " ai", "openai", "chatgpt", "gemini",
-    "claude", "llm", "dil modeli", "makine öğrenmesi", "machine learning", "nvidia",
-    "robot", "otomasyon", "algoritma", "model",
-]
+ENGEL = ["silah", "tüfek", "füze", "bomba", "savaş", "ölüm", "cinayet", "intihar", "kaza"]
+YZ = ["yapay zeka", "yapay zekâ", "openai", "chatgpt", "gemini", "claude", "llm",
+      "dil modeli", "makine öğrenmesi", "model", "ai "]
 
 
 def temizle(s):
@@ -54,10 +50,8 @@ def indir(url):
 
 
 def oku(kaynak, xml_bytes):
-    # bozuk karakterleri temizle (bazi RSS'ler kontrol karakteri iceriyor)
     metin = xml_bytes.decode("utf-8", "replace")
     metin = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", metin)
-    # kacislanmamis & karakterlerini duzelt
     metin = re.sub(r"&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)", "&amp;", metin)
     kok = ET.fromstring(metin)
     kayitlar = []
@@ -74,28 +68,17 @@ def oku(kaynak, xml_bytes):
         link = (alan.get("link") or "").strip()
         t = tarih(alan.get("pubDate") or alan.get("published") or alan.get("updated"))
         if baslik and link:
-            kayitlar.append({
-                "baslik": baslik, "ozet": ozet, "link": link,
-                "tarih": t, "kaynak": kaynak,
-            })
+            kayitlar.append({"baslik": baslik, "ozet": ozet, "link": link,
+                             "tarih": t, "kaynak": kaynak})
     return kayitlar
 
 
-ENGEL = ["silah", "tüfek", "füze", "bomba", "savaş", "ölüm", "cinayet", "intihar", "kaza"]
+TR_HARF = set("ığşçöüİĞŞÇÖÜ")
 
 
-def ilgili(h):
-    metin = (h["baslik"] + " " + h["ozet"]).lower()
-    if any(k in metin for k in ENGEL):
-        return False
-    return any(k in metin for k in ANAHTARLAR)
-
-
-def benzer(a, b):
-    def kelime(s):
-        return set(re.findall(r"\w+", s.lower()))
-    x, y = kelime(a), kelime(b)
-    return len(x & y) / max(1, len(x | y)) > 0.5
+def buyuk(s, dil="tr"):
+    s = s or ""
+    return s.replace("i", "İ").upper() if dil == "tr" else s.upper()
 
 
 def kacis(s):
@@ -120,8 +103,8 @@ def link_gecerli(link, izinli):
     return any(h == d or h.endswith("." + d) for d in izinli)
 
 
-def kisalt(metin, sinir=240):
-    metin = metin.strip()
+def kisalt(metin, sinir=210):
+    metin = (metin or "").strip()
     if not metin:
         return ""
     cumleler = re.split(r"(?<=[.!?])\s+", metin)
@@ -136,11 +119,132 @@ def kisalt(metin, sinir=240):
     return govde
 
 
-def bulten(kayitlar, ulke, tarih_str):
-    satirlar = [f"<b>Günaydın. {tarih_str} — {len(kayitlar)} gelişme</b>", ""]
-    for i, h in enumerate(kayitlar, 1):
+def kaynak_listesi(ulke):
+    for kat in ulke["kategoriler"]:
+        for k in kat["kaynaklar"]:
+            yield kat["kod"], kat["ad"], k
+
+
+def yz_mi(h):
+    metin = (h.get("baslik", "") + " " + h.get("ozet", "")).lower()
+    return any(k in metin for k in YZ)
+
+
+def uygun_mu(h):
+    metin = (h.get("baslik", "") + " " + h.get("ozet", "")).lower()
+    return not any(k in metin for k in ENGEL)
+
+
+def puan(h, bas=None, bit=None):
+    s = 0.0
+    t = h.get("tarih")
+    if t:
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        yas = (datetime.now(timezone.utc) - t).total_seconds() / 3600
+        s += max(0.0, 30 - yas)
+        if bas and t >= bas and (not bit or t <= bit):
+            s += 20
+    b = h.get("baslik", "")
+    if 35 <= len(b) <= 115:
+        s += 4
+    if re.search(r"\d", b):
+        s += 2
+    if len(h.get("ozet", "")) >= 120:
+        s += 2
+    s += h.get("agirlik", 0)
+    return s
+
+
+def benzer(a, b):
+    def kelime(s):
+        return set(re.findall(r"\w+", s.lower()))
+    x, y = kelime(a), kelime(b)
+    return len(x & y) / max(1, len(x | y)) > 0.5
+
+
+def sec(kayitlar, ulke, limit=10, bas=None, bit=None):
+    izinli = set()
+    for _, _, k in kaynak_listesi(ulke):
+        h = urllib.parse.urlparse(k["url"]).hostname or ""
+        for v in {h, h[6:] if h.startswith("feeds.") else h, h.replace("bbci.", "bbc.")}:
+            izinli.add(kok_alan(v))
+    aday = []
+    for h in kayitlar:
+        if not link_gecerli(h["link"], izinli) or not uygun_mu(h):
+            continue
+        aday.append(h)
+
+    anahtar = lambda h: puan(h, bas, bit)
+    tekil = []
+    for h in sorted(aday, key=anahtar, reverse=True):
+        if not any(benzer(h["baslik"], x["baslik"]) for x in tekil):
+            tekil.append(h)
+
+    gruplar = {}
+    for h in tekil:
+        gruplar.setdefault(h.get("kategori", ""), []).append(h)
+
+    secilen = []
+    sayac = {}
+    for kat in ulke["kategoriler"]:
+        g = gruplar.get(kat["kod"], [])
+        if kat.get("filtre") == "yz":
+            g = [h for h in g if yz_mi(h)] or g
+        if kat.get("dil") == "tr":
+            g = [h for h in g if any(c in TR_HARF for c in h["baslik"])] or g
+        if g:
+            secilen.append(g[0])
+            sayac[kat["kod"]] = 1
+
+    kalan = [h for g in gruplar.values() for h in g if h not in secilen]
+    kalan.sort(key=anahtar, reverse=True)
+    for h in kalan:
+        if len(secilen) >= limit:
+            break
+        if sayac.get(h.get("kategori", ""), 0) >= 2:
+            continue
+        secilen.append(h)
+        sayac[h.get("kategori", "")] = sayac.get(h.get("kategori", ""), 0) + 1
+
+    secilen.sort(key=anahtar, reverse=True)
+    if not secilen:
+        return []
+    manset, geri = secilen[0], secilen[1:]
+    sira = {kat["kod"]: i for i, kat in enumerate(ulke["kategoriler"])}
+    geri.sort(key=lambda h: (sira.get(h.get("kategori", ""), 99), -anahtar(h)))
+    return ([manset] + geri)[:limit]
+
+
+def pencere(ulke, mod):
+    tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
+    n = datetime.now(tz)
+    if mod != "gece":
+        return datetime.now(timezone.utc) - timedelta(hours=24), None
+    bas = n.replace(hour=0, minute=0, second=0, microsecond=0)
+    bit = n.replace(hour=7, minute=0, second=0, microsecond=0)
+    if n < bit:
+        bas -= timedelta(days=1)
+        bit -= timedelta(days=1)
+    return bas.astimezone(timezone.utc), bit.astimezone(timezone.utc)
+
+
+def bulten_metni(secilen, ulke):
+    tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
+    n = datetime.now(tz)
+    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+    satirlar = [f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(secilen)} haber</b>", ""]
+    onceki = None
+    for i, h in enumerate(secilen, 1):
+        ad = buyuk(h.get("kategori_ad"), ulke.get("dil", "tr"))
+        if i == 1:
+            satirlar.append(f"<b>MANŞET · {ad}</b>")
+        elif ad != onceki:
+            satirlar.append(f"<b>{ad}</b>")
+        onceki = ad
         satirlar.append(f"<b>{i}. {kacis(h['baslik'])}</b>")
-        if h["ozet"]:
+        if h.get("ozet"):
             satirlar.append(kacis(kisalt(h["ozet"])))
         satirlar.append(f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {kacis(h["kaynak"])}</a>')
         satirlar.append("")
@@ -151,68 +255,42 @@ def bulten(kayitlar, ulke, tarih_str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ulke", default="tr")
-    ap.add_argument("--limit", type=int, default=5)
-    ap.add_argument("--hours", type=int, default=48)
+    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--pencere", choices=["24s", "gece"], default="24s")
     a = ap.parse_args()
 
     ulkeler = json.loads(Path("ulkeler.json").read_text(encoding="utf-8"))
     ulke = next(c for c in ulkeler if c["kod"] == a.ulke)
 
-    izinli = {kok_alan(urllib.parse.urlparse(k["url"]).hostname) for k in ulke["kaynaklar"]}
-    esik = datetime.now(timezone.utc) - timedelta(hours=a.hours)
-    hepsi, hatalar = [], []
-    for k in ulke["kaynaklar"]:
+    kat_agirlik = {k["kod"]: k.get("agirlik", 0) for k in ulke["kategoriler"]}
+    kayitlar = []
+    for kod, ad, k in kaynak_listesi(ulke):
         try:
-            kayitlar = oku(k["ad"], indir(k["url"]))
-            hepsi.extend(kayitlar)
-            print(f"{k['ad']:<18} {len(kayitlar):>3} kayıt", file=sys.stderr)
+            rs = oku(k["ad"], indir(k["url"]))
         except Exception as e:
-            hatalar.append(k["ad"])
             print(f"{k['ad']:<18} HATA: {e}", file=sys.stderr)
-
-    # son 48 saat + konu filtresi
-    secili = []
-    for h in hepsi:
-        if h["tarih"]:
-            t = h["tarih"] if h["tarih"].tzinfo else h["tarih"].replace(tzinfo=timezone.utc)
-            if t < esik:
-                continue
-        if ilgili(h) and link_gecerli(h["link"], izinli):
-            secili.append(h)
-
-    # tekrar ayiklama (baslik benzerligi)
-    tekil = []
-    for h in sorted(secili, key=lambda x: x["tarih"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True):
-        if not any(benzer(h["baslik"], t["baslik"]) for t in tekil):
-            tekil.append(h)
-
-    # kaynak cesitliligi: ayni kaynaktan en fazla 2 haber
-    secilen, sayac = [], {}
-    for h in tekil:
-        if sayac.get(h["kaynak"], 0) >= 2:
             continue
-        secilen.append(h)
-        sayac[h["kaynak"]] = sayac.get(h["kaynak"], 0) + 1
-        if len(secilen) >= a.limit:
-            break
+        for h in rs:
+            h["kategori"] = kod
+            h["kategori_ad"] = ad
+            h["agirlik"] = kat_agirlik.get(kod, 0)
+        kayitlar += rs
+        print(f"{ad:<14} {k['ad']:<18} {len(rs):>3} kayıt", file=sys.stderr)
+
+    bas, bit = pencere(ulke, a.pencere)
+    secilen = sec(kayitlar, ulke, a.limit, bas, bit)
+    if len(secilen) < a.limit and a.pencere == "gece":
+        secilen = sec(kayitlar, ulke, a.limit)
+
     if not secilen:
         sys.exit("Uygun haber bulunamadi.")
 
-    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-    n = datetime.now()
-    bugun = f"{n.day} {aylar[n.month-1]}"
-    metin = bulten(secilen, ulke["ulke"], bugun)
-
+    metin = bulten_metni(secilen, ulke)
     out = Path("out")
     out.mkdir(exist_ok=True)
     dosya = out / f"bulten-{datetime.now():%Y-%m-%d}-{a.ulke}.txt"
     dosya.write_text(metin, encoding="utf-8")
-
-    print(f"\n{len(hepsi)} kayıt → {len(secili)} ilgili → {len(tekil)} tekil → {len(secilen)} seçildi", file=sys.stderr)
-    if hatalar:
-        print(f"ulaşılamayan kaynak: {', '.join(hatalar)}", file=sys.stderr)
-    print(f"yazıldı: {dosya}")
+    print(f"\n{len(kayitlar)} kayıt → {len(secilen)} haber → {dosya}", file=sys.stderr)
     print("-" * 60)
     print(metin)
 

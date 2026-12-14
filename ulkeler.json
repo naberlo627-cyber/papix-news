@@ -1,120 +1,360 @@
 [
   {
     "kod": "tr",
-    "dil": "tr",
     "ulke": "Türkiye",
     "bayrak": "TR",
+    "dil": "tr",
+    "saat_dilimi": "Europe/Istanbul",
+    "domain": "https://papixnews.com.tr",
     "kanal": "@papixnewstr",
-    "saat": "08:00",
-    "h1": "Her sabah 08:00'de, 5 yapay zeka haberi.",
-    "alt": "5 dakikada okunur. Bedava. Telegram'da. Reklam yok, tıklama tuzağı yok.",
-    "maddeler": [
-      "Günde 5 haber, her biri 2–3 cümle",
-      "Tek satırda \"neden önemli\"",
-      "Kaynak linki, doğrulanmış haber"
-    ],
-    "cta": "Telegram'da katıl",
-    "not": "Her gün 08:00. Haber yoksa da yazarız.",
+    "odak": "Türkiye odaklı",
     "ornek": [
       "Yerli yapay zeka girişimi 40 milyon $ yatırım aldı",
-      "KVKK, yapay zeka için yeni rehber yayımladı",
-      "Türkiye'nin ilk açık kaynak dil modeli tanıtıldı"
+      "Merkez Bankası faiz kararını açıkladı",
+      "Süper Lig'de derbi haftası"
     ],
-    "domain": "https://papixnews.com.tr",
-    "odak": "Türkiye odaklı",
-    "kaynaklar": [
+    "kategoriler": [
       {
-        "ad": "Webrazzi",
-        "url": "https://webrazzi.com/feed"
+        "kod": "gundem",
+        "ad": "Türkiye",
+        "kaynaklar": [
+          {
+            "ad": "NTV",
+            "url": "https://www.ntv.com.tr/turkiye.rss"
+          },
+          {
+            "ad": "Sözcü",
+            "url": "https://www.sozcu.com.tr/feeds-rss-category-gundem"
+          },
+          {
+            "ad": "Hürriyet",
+            "url": "https://www.hurriyet.com.tr/rss/anasayfa"
+          },
+          {
+            "ad": "BBC Türkçe",
+            "url": "https://www.bbc.com/turkce/index.xml"
+          }
+        ],
+        "agirlik": 6
       },
       {
-        "ad": "DonanımHaber",
-        "url": "https://www.donanimhaber.com/rss/tum/"
+        "kod": "global",
+        "ad": "Dünya",
+        "kaynaklar": [
+          {
+            "ad": "NTV Dünya",
+            "url": "https://www.ntv.com.tr/dunya.rss"
+          },
+          {
+            "ad": "Hürriyet Dünya",
+            "url": "https://www.hurriyet.com.tr/rss/dunya"
+          },
+          {
+            "ad": "Sözcü Dünya",
+            "url": "https://www.sozcu.com.tr/feeds-rss-category-dunya"
+          }
+        ],
+        "agirlik": 5
       },
       {
-        "ad": "ShiftDelete",
-        "url": "https://shiftdelete.net/feed"
+        "kod": "ekonomi",
+        "ad": "Ekonomi",
+        "kaynaklar": [
+          {
+            "ad": "Bloomberg HT",
+            "url": "https://www.bloomberght.com/rss"
+          },
+          {
+            "ad": "Dünya",
+            "url": "https://www.dunya.com/rss"
+          },
+          {
+            "ad": "NTV Ekonomi",
+            "url": "https://www.ntv.com.tr/ekonomi.rss"
+          }
+        ],
+        "agirlik": 4
+      },
+      {
+        "kod": "teknoloji",
+        "ad": "Yapay zekâ",
+        "filtre": "yz",
+        "kaynaklar": [
+          {
+            "ad": "Webrazzi",
+            "url": "https://webrazzi.com/feed"
+          },
+          {
+            "ad": "DonanımHaber",
+            "url": "https://www.donanimhaber.com/rss/tum/"
+          },
+          {
+            "ad": "ShiftDelete",
+            "url": "https://shiftdelete.net/feed"
+          },
+          {
+            "ad": "The Verge",
+            "url": "https://www.theverge.com/rss/index.xml"
+          },
+          {
+            "ad": "Ars Technica",
+            "url": "https://feeds.arstechnica.com/arstechnica/index"
+          }
+        ],
+        "agirlik": 3
+      },
+      {
+        "kod": "spor",
+        "ad": "Spor",
+        "kaynaklar": [
+          {
+            "ad": "Hürriyet Spor",
+            "url": "https://www.hurriyet.com.tr/rss/spor"
+          }
+        ],
+        "agirlik": 2
+      },
+      {
+        "kod": "dunya-spor",
+        "ad": "Dünya sporu",
+        "kaynaklar": [
+          {
+            "ad": "BBC Sport",
+            "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+          }
+        ],
+        "agirlik": 2
+      },
+      {
+        "kod": "magazin",
+        "ad": "Magazin",
+        "kaynaklar": [
+          {
+            "ad": "Sözcü Magazin",
+            "url": "https://www.sozcu.com.tr/feeds-rss-category-magazin"
+          },
+          {
+            "ad": "Milliyet Magazin",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/magazinRss.xml"
+          }
+        ],
+        "agirlik": 1
+      },
+      {
+        "kod": "yasam",
+        "ad": "Eğitim & sağlık",
+        "kaynaklar": [
+          {
+            "ad": "Hürriyet Eğitim",
+            "url": "https://www.hurriyet.com.tr/rss/egitim"
+          },
+          {
+            "ad": "NTV Sağlık",
+            "url": "https://www.ntv.com.tr/saglik.rss"
+          }
+        ],
+        "agirlik": 2
       }
-    ]
+    ],
+    "h1": "Her sabah 08:00'de,<br>10 haber.",
+    "alt": "Türkiye, dünya, ekonomi, spor, magazin ve yapay zekâ. 6 dakikada okunur. Bedava. Telegram'da. Reklam yok, tıklama tuzağı yok.",
+    "maddeler": [
+      "Günde 10 haber, her biri 2-3 cümle",
+      "Önce manşet, sonra alan alan",
+      "Kaynak linki, doğrulanmış haber"
+    ],
+    "saat": "08:00",
+    "cta": "Telegram'da katıl",
+    "not": "Her gün 08:00. Haber yoksa da yazarız."
   },
   {
     "kod": "de",
-    "dil": "de",
-    "ulke": "Deutschland",
+    "ulke": "Almanya",
     "bayrak": "DE",
+    "dil": "de",
+    "saat_dilimi": "Europe/Berlin",
+    "domain": "https://papixnews.de",
     "kanal": "@papixnewsde",
-    "saat": "08:00",
-    "h1": "Jeden Morgen um 08:00: die 5 wichtigsten KI-News.",
-    "alt": "In 5 Minuten gelesen. Kostenlos. Auf Telegram. Ohne Werbechaos.",
-    "maddeler": [
-      "5 Meldungen, je 2–3 Sätze",
-      "Eine Zeile: warum es wichtig ist",
-      "Quelle verlinkt, geprüft"
-    ],
-    "cta": "Auf Telegram beitreten",
-    "not": "Jeden Tag um 08:00. Auch wenn nichts passiert ist.",
+    "odak": "Deutschland und EU",
     "ornek": [
       "KI-Verordnung: Was der Mittelstand jetzt umsetzen muss",
       "Deutsche Banken testen eigene KI-Modelle",
       "Bund fördert neue KI-Rechenzentren"
     ],
-    "domain": "https://papixnews.de",
-    "odak": "Deutschland und EU",
-    "kaynaklar": [
+    "kategoriler": [
       {
-        "ad": "heise online",
-        "url": "https://www.heise.de/rss/heise-atom.xml"
+        "kod": "gundem",
+        "ad": "Deutschland",
+        "kaynaklar": [
+          {
+            "ad": "tagesschau",
+            "url": "https://www.tagesschau.de/xml/rss2"
+          },
+          {
+            "ad": "Spiegel",
+            "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+          }
+        ],
+        "agirlik": 6
       },
       {
-        "ad": "Golem",
-        "url": "https://www.golem.de/rss.php?feed=RSS2.0"
+        "kod": "ekonomi",
+        "ad": "Wirtschaft",
+        "kaynaklar": [
+          {
+            "ad": "Spiegel Wirtschaft",
+            "url": "https://www.spiegel.de/wirtschaft/index.rss"
+          }
+        ],
+        "agirlik": 4
       },
       {
-        "ad": "t3n",
-        "url": "https://t3n.de/rss.xml"
+        "kod": "teknoloji",
+        "ad": "KI & Technik",
+        "filtre": "yz",
+        "kaynaklar": [
+          {
+            "ad": "heise online",
+            "url": "https://www.heise.de/rss/heise-atom.xml"
+          },
+          {
+            "ad": "Golem",
+            "url": "https://www.golem.de/rss.php?feed=RSS2.0"
+          },
+          {
+            "ad": "t3n",
+            "url": "https://t3n.de/rss.xml"
+          }
+        ],
+        "agirlik": 3
+      },
+      {
+        "kod": "spor",
+        "ad": "Sport",
+        "kaynaklar": [
+          {
+            "ad": "Spiegel Sport",
+            "url": "https://www.spiegel.de/sport/index.rss"
+          }
+        ],
+        "agirlik": 2
+      },
+      {
+        "kod": "magazin",
+        "ad": "Panorama",
+        "kaynaklar": [
+          {
+            "ad": "Spiegel Panorama",
+            "url": "https://www.spiegel.de/panorama/index.rss"
+          }
+        ],
+        "agirlik": 1
       }
-    ]
+    ],
+    "h1": "Jeden Morgen um 08:00:<br>10 Meldungen.",
+    "alt": "Deutschland, Welt, Wirtschaft, Sport, Unterhaltung und KI. In 6 Minuten gelesen. Kostenlos. Auf Telegram. Ohne Werbung.",
+    "maddeler": [
+      "10 Meldungen, je 2-3 Sätze",
+      "Zuerst die Schlagzeile, dann die Ressorts",
+      "Quelle verlinkt, geprüft"
+    ],
+    "saat": "08:00",
+    "cta": "Auf Telegram beitreten",
+    "not": "Jeden Tag um 08:00. Auch wenn nichts passiert ist."
   },
   {
     "kod": "nl",
-    "dil": "nl",
-    "ulke": "Nederland",
+    "ulke": "Hollanda",
     "bayrak": "NL",
+    "dil": "nl",
+    "saat_dilimi": "Europe/Amsterdam",
+    "domain": "https://papixnews.nl",
     "kanal": "@papixnewsnl",
-    "saat": "08:00",
-    "h1": "Elke ochtend om 08:00: de 5 belangrijkste AI-nieuwtjes.",
-    "alt": "In 5 minuten gelezen. Gratis. Op Telegram. Zonder reclamemuur.",
-    "maddeler": [
-      "5 berichten, elk 2–3 zinnen",
-      "Eén regel: waarom het belangrijk is",
-      "Bron gelinkt, gecontroleerd"
-    ],
-    "cta": "Word lid op Telegram",
-    "not": "Elke dag om 08:00. Ook als er niets gebeurd is.",
+    "odak": "Nederland",
     "ornek": [
       "Nederlandse AI-startup haalt 30 miljoen op",
       "AP komt met richtlijnen voor AI op de werkvloer",
       "Overheid start proef met AI-loket"
     ],
-    "domain": "https://papixnews.nl",
-    "odak": "Nederland",
-    "kaynaklar": [
+    "kategoriler": [
       {
-        "ad": "Techzine",
-        "url": "https://www.techzine.nl/feed/"
+        "kod": "gundem",
+        "ad": "Nederland",
+        "kaynaklar": [
+          {
+            "ad": "NU.nl",
+            "url": "https://www.nu.nl/rss/Algemeen"
+          },
+          {
+            "ad": "NU.nl Politiek",
+            "url": "https://www.nu.nl/rss/Politiek"
+          }
+        ],
+        "agirlik": 6
       },
       {
-        "ad": "Computable",
-        "url": "https://www.computable.nl/rss/"
+        "kod": "ekonomi",
+        "ad": "Economie",
+        "kaynaklar": [
+          {
+            "ad": "NU.nl Economie",
+            "url": "https://www.nu.nl/rss/Economie"
+          }
+        ],
+        "agirlik": 4
       },
       {
-        "ad": "NU.nl Tech",
-        "url": "https://www.nu.nl/rss/Tech"
+        "kod": "teknoloji",
+        "ad": "AI & tech",
+        "filtre": "yz",
+        "kaynaklar": [
+          {
+            "ad": "Techzine",
+            "url": "https://www.techzine.nl/feed/"
+          },
+          {
+            "ad": "Computable",
+            "url": "https://www.computable.nl/rss/"
+          },
+          {
+            "ad": "Bright",
+            "url": "https://www.bright.nl/rss"
+          }
+        ],
+        "agirlik": 3
       },
       {
-        "ad": "Bright",
-        "url": "https://www.bright.nl/rss"
+        "kod": "spor",
+        "ad": "Sport",
+        "kaynaklar": [
+          {
+            "ad": "NU.nl Sport",
+            "url": "https://www.nu.nl/rss/Sport"
+          }
+        ],
+        "agirlik": 2
+      },
+      {
+        "kod": "magazin",
+        "ad": "Wetenschap",
+        "kaynaklar": [
+          {
+            "ad": "NU.nl Wetenschap",
+            "url": "https://www.nu.nl/rss/Wetenschap"
+          }
+        ],
+        "agirlik": 1
       }
-    ]
+    ],
+    "h1": "Elke ochtend om 08:00:<br>10 berichten.",
+    "alt": "Nederland, wereld, economie, sport, entertainment en AI. In 6 minuten gelezen. Gratis. Op Telegram. Geen advertenties.",
+    "maddeler": [
+      "10 berichten, elk 2-3 zinnen",
+      "Eerst de kop, dan per rubriek",
+      "Bron gelinkt, gecontroleerd"
+    ],
+    "saat": "08:00",
+    "cta": "Word lid op Telegram",
+    "not": "Elke dag om 08:00. Ook als er niets gebeurd is."
   }
 ]

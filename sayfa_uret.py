@@ -112,6 +112,18 @@ TITLE = {
 }
 
 
+def kaynak_ozeti(c):
+    adlar = []
+    for kat in c.get("kategoriler", []):
+        for k in kat["kaynaklar"]:
+            if k["ad"] not in adlar:
+                adlar.append(k["ad"])
+    for k in c.get("kaynaklar", []):
+        if k["ad"] not in adlar:
+            adlar.append(k["ad"])
+    return ", ".join(adlar[:4]) + ("…" if len(adlar) > 4 else "")
+
+
 def switch(cur, items):
     out = []
     for c in items:
@@ -151,7 +163,7 @@ def render(cur, items):
         "{{SWITCH}}": switch(cur, items),
         "{{CANONICAL}}": cur["domain"] + "/",
         "{{HREFLANG}}": hreflang(items),
-        "{{KAYNAKLAR}}": ", ".join(k["ad"] for k in cur["kaynaklar"]),
+        "{{KAYNAKLAR}}": kaynak_ozeti(cur),
     }.items():
         html = html.replace(k, v)
     return html
