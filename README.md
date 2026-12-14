@@ -67,3 +67,21 @@ python3 sistem.py --yayinla
 - Bulten metni HTML olarak kacislanir; baglantilar yalnizca kaynak alan adlarina kabul edilir.
 - `python3 kontrol.py` depoda token/anahtar sizintisi arar ve her Actions calismasinda once kosar.
 - Telegram botu kanalda yalnizca "Mesaj gonder" yetkisiyle durur.
+
+## Kisisel bot (C)
+
+| Dosya | Is |
+|---|---|
+| `bot.py` | /start, /ayarlar, /durum, /sil — alan secimi |
+| `kisisel_gonder.py` | Her kullaniciya sadece sectigi alanlari gonderir |
+| `out/bolumler-*.json` | Bulten bolumleri (kisisel gonderim icin) |
+
+Akis: 08:00'de `sistem.py` bulteni uretir ve JSON yazar, `kisisel_gonder.py`
+her kullaniciya kendi secimine gore mesaj atar.
+
+Bot 7/24 calisan bir yerde durmali (GitHub Actions buna uygun degil):
+
+```bash
+python3 bot.py              # uzun anket (long polling)
+python3 kisisel_gonder.py   # gunluk kisisel gonderim
+```

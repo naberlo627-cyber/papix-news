@@ -130,6 +130,19 @@ def yayinla(con, ulke, gonder=True):
     open(dosya, "w", encoding="utf-8").write(metin)
     log(f"{ulke['kod']}: bülten yazıldı ({len(secilen)} haber) → {dosya}")
 
+    paket = {
+        "ulke": ulke["kod"],
+        "gun": datetime.now().date().isoformat(),
+        "bolumler": [
+            {"bolum": h.get("bolum", ""), "kategori_ad": h.get("kategori_ad", ""),
+             "baslik": h["baslik"], "ozet": h["ozet"],
+             "link": h["link"], "kaynak": h["kaynak"], "puan": round(T.puan(h), 2)}
+            for h in secilen
+        ],
+    }
+    json.dump(paket, open(f"out/bolumler-{datetime.now():%Y-%m-%d}-{ulke['kod']}.json", "w",
+                          encoding="utf-8"), ensure_ascii=False)
+
     chat = (os.environ.get(f"TELEGRAM_CHAT_ID_{ulke['kod'].upper()}")
             or os.environ.get("TELEGRAM_CHAT_ID"))
     if gonder and os.environ.get("TELEGRAM_BOT_TOKEN") and chat:
