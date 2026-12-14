@@ -136,6 +136,11 @@ def yayinla(con, ulke, gonder=True):
     }
     json.dump(paket, open(f"out/bolumler-{datetime.now():%Y-%m-%d}-{ulke['kod']}.json", "w",
                           encoding="utf-8"), ensure_ascii=False)
+    try:
+        import sayfa_bulten
+        sayfa_bulten.yaz(ulke["kod"])
+    except Exception as e:
+        log(f"{ulke['kod']}: sayfa yazılamadı: {e}")
 
     chat = (os.environ.get(f"TELEGRAM_CHAT_ID_{ulke['kod'].upper()}")
             or os.environ.get("TELEGRAM_CHAT_ID"))

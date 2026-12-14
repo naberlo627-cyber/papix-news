@@ -182,7 +182,7 @@ def _esles(h, kelimeler, sadece_baslik=False):
     return any(t.startswith(k) for t in re.findall(r"\w+", metin) for k in kelimeler)
 
 
-def _bolum_sec(b, havuz, kullanilan, anahtar):
+def _bolum_sec(b, havuz, kullanilan, anahtar, adet=1):
     kalan = [h for h in havuz if h["link"] not in kullanilan]
     if b.get("kategori"):
         g = [h for h in kalan if h.get("kategori") == b["kategori"]]
@@ -196,16 +196,16 @@ def _bolum_sec(b, havuz, kullanilan, anahtar):
         elif f == "magazin":
             g = [h for h in g if _esles(h, MAGAZIN_K, sadece_baslik=True)]
         g.sort(key=anahtar, reverse=True)
-        if g:
-            return g[0]
-        return None
+        return g[:adet]
     kalan.sort(key=anahtar, reverse=True)
     kural = b.get("kural")
     if kural == "eglenceli":
-        return next((h for h in kalan if _esles(h, EGLENCELI)), kalan[0] if kalan else None)
+        m = [h for h in kalan if _esles(h, EGLENCELI)]
+        return (m or kalan)[:adet]
     if kural == "ilginc":
-        return next((h for h in kalan if _esles(h, ILGINC)), kalan[0] if kalan else None)
-    return kalan[0] if kalan else None
+        m = [h for h in kalan if _esles(h, ILGINC)]
+        return (m or kalan)[:adet]
+    return kalan[:adet]
 
 
 def sec(kayitlar, ulke, limit=None, bas=None, bit=None):
@@ -226,18 +226,18 @@ def sec(kayitlar, ulke, limit=None, bas=None, bit=None):
 
     kullanilan = set()
     sonuc = []
+    adet = ulke.get("bolum_limit", 10)
     for b in ulke.get("bolumler", []):
-        h = _bolum_sec(b, tekil, kullanilan, anahtar)
-        if not h and b["ad"] == "MANŞET":
-            kalan = sorted([x for x in tekil if x["link"] not in kullanilan],
-                           key=anahtar, reverse=True)
-            h = kalan[0] if kalan else None
-        if not h:
-            continue
-        kullanilan.add(h["link"])
-        x = dict(h)
-        x["bolum"] = b["ad"]
-        sonuc.append(x)
+        n = 1 if b["ad"] == "MANŞET" else adet
+        secilenler = _bolum_sec(b, tekil, kullanilan, anahtar, n)
+        if not secilenler and b["ad"] == "MANŞET":
+            secilenler = sorted([x for x in tekil if x["link"] not in kullanilan],
+                                key=anahtar, reverse=True)[:1]
+        for h in secilenler:
+            kullanilan.add(h["link"])
+            x = dict(h)
+            x["bolum"] = b["ad"]
+            sonuc.append(x)
 
     if limit:
         sonuc = sonuc[:limit]
@@ -296,9 +296,12 @@ def tek_mesaj(secilen, ulke):
         return (f"<b>{kacis(manset['baslik'])}</b>\n"
                 f"<blockquote expandable>{chr(10).join(govde)}</blockquote>")
 
-    metin = kur(True)
-    if len(metin) > 4000:
-        metin = kur(False)
+    url = f"{ulke.get('domain', '')}/bulten/{datetime.now():%Y-%m-%d}/"
+    metin = (f"<b>{kacis(manset['baslik'])}</b>\n"
+             f"<blockquote expandable>{kacis(kisalt(manset.get('ozet', ''), 200))}\n"
+             f'<a href="{html.escape(manset["link"], quote=True)}">Kaynak: {kacis(manset["kaynak"])}</a>'
+             f"</blockquote>\n"
+             f'<a href="{url}">Bugünün {len(secilen)} haberi →</a>')
     return metin[:4096]
 
 

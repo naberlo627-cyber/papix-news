@@ -106,7 +106,7 @@ NEXT = {
     "nl": "Volgende editie:",
 }
 TITLE = {
-    "tr": "Papix News — her sabah 08:00'de 5 yapay zeka haberi",
+    "tr": "Papix News — her sabah 08:00'de 10 haber",
     "de": "Papix News — jeden Morgen um 08:00 die 5 wichtigsten KI-News",
     "nl": "Papix News — elke ochtend om 08:00 de 5 belangrijkste AI-nieuwtjes",
 }
