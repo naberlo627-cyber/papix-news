@@ -102,6 +102,7 @@ def zenginlestir(con, paket, sinir=140):
             yorumlar = sosyal.halk(b["baslik"][:80])
             if yorumlar:
                 b["halk"] = yorumlar
+                b["halk_ozet"] = sosyal.ozetle(yorumlar, b["baslik"])
     except Exception:
         pass
     try:

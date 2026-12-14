@@ -62,6 +62,20 @@ def threads_gonderileri(sorgu, adet=5):
         return []
 
 
+def ozetle(yorumlar, baslik):
+    """Yorumlardan 'halk ne diyor' ozeti (yapay zeka varsa)."""
+    if not yorumlar:
+        return ""
+    satirlar = "\n".join(f"- {y.get('yazan') or y.get('kaynak')}: {y['metin']}" for y in yorumlar[:8])
+    istem = (f"Asagidaki yorumlardan halkin nabzini 3 cumlede ozetle. Taraf tutma, "
+             f"kimseyi kotuleme, sadece egilimi yaz.\n\nHABER: {baslik}\n\nYORUMLAR:\n{satirlar}")
+    try:
+        import ai
+        return ai._openai_uyumlu(istem) or ""
+    except Exception:
+        return ""
+
+
 def halk(konu, adet=5):
     """Konuya dair halk yorumlari; hangi kaynak varsa."""
     out = []

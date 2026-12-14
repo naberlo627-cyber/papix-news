@@ -190,6 +190,8 @@ def _govde(b):
     if halk:
         parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
                         'color:var(--accent);margin:26px 0 10px">Halk ne dedi</h2>')
+        if b.get("halk_ozet"):
+            parcalar.append(f'<p><b>{html.escape(b["halk_ozet"])}</b></p>')
         for y in halk:
             parcalar.append(f'<p><b>{html.escape(y.get("yazan") or y.get("kaynak") or "")}:</b> '
                             f'{html.escape(y.get("metin") or "")}</p>')
