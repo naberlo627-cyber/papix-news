@@ -133,8 +133,17 @@ def yayinla(con, ulke, gonder=True):
     chat = (os.environ.get(f"TELEGRAM_CHAT_ID_{ulke['kod'].upper()}")
             or os.environ.get("TELEGRAM_CHAT_ID"))
     if gonder and os.environ.get("TELEGRAM_BOT_TOKEN") and chat:
-        for parca in tg.chunk(metin):
-            res = tg.send(os.environ["TELEGRAM_BOT_TOKEN"], chat, parca)
+        token = os.environ["TELEGRAM_BOT_TOKEN"]
+        konular = ulke.get("konular") or {}
+        if konular:
+            giris, bolumler = T.bolum_listesi(secilen, ulke)
+            gonderim = [tg.send(token, chat, giris)] + [
+                tg.send(token, chat, b["metin"], thread=konular.get(b["ad"]))
+                for b in bolumler
+            ]
+        else:
+            gonderim = [tg.send(token, chat, p) for p in tg.chunk(metin)]
+        for res in gonderim:
             if not res.get("ok"):
                 log(f"{ulke['kod']}: TELEGRAM HATASI {res}")
                 return False

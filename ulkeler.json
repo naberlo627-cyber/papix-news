@@ -218,7 +218,8 @@
         "ad": "EN İLGİNÇ",
         "kural": "ilginc"
       }
-    ]
+    ],
+    "konular": {}
   },
   {
     "kod": "de",
@@ -343,7 +344,8 @@
         "ad": "WEITERE MELDUNGEN",
         "kural": "kalan"
       }
-    ]
+    ],
+    "konular": {}
   },
   {
     "kod": "nl",
@@ -468,6 +470,7 @@
         "ad": "MEER NIEUWS",
         "kural": "kalan"
       }
-    ]
+    ],
+    "konular": {}
   }
 ]

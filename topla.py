@@ -255,6 +255,24 @@ def pencere(ulke, mod):
     return bas.astimezone(timezone.utc), bit.astimezone(timezone.utc)
 
 
+def bolum_listesi(secilen, ulke):
+    """Bulteni bolum bolum dondurur: (giris metni, [{ad, metin}, ...])."""
+    tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
+    n = datetime.now(tz)
+    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+    giris = f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(secilen)} haber</b>"
+    bolumler = []
+    for i, h in enumerate(secilen, 1):
+        satirlar = [f"<b>{h.get('bolum') or ''}</b>",
+                    f"<b>{i}. {kacis(h['baslik'])}</b>"]
+        if h.get("ozet"):
+            satirlar.append(kacis(kisalt(h["ozet"])))
+        satirlar.append(f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {kacis(h["kaynak"])}</a>')
+        bolumler.append({"ad": h.get("bolum") or "", "metin": "\n".join(satirlar)})
+    return giris, bolumler
+
+
 def bulten_metni(secilen, ulke):
     tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
     n = datetime.now(tz)

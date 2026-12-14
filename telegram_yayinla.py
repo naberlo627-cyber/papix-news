@@ -45,14 +45,17 @@ def chunk(text, size=LIMIT):
     return parts
 
 
-def send(token, chat_id, text):
+def send(token, chat_id, text, thread=None):
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    body = json.dumps({
+    govde = {
         "chat_id": chat_id,
         "text": text,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
-    }).encode("utf-8")
+    }
+    if thread:
+        govde["message_thread_id"] = int(thread)
+    body = json.dumps(govde).encode("utf-8")
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
