@@ -176,12 +176,23 @@ Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları 
 
 def _govde(b):
     parcalar = []
+    if b.get("ai_metin"):
+        for p in [x.strip() for x in b["ai_metin"].split("\n") if x.strip()]:
+            parcalar.append(f"<p>{html.escape(p)}</p>")
+        return "".join(parcalar)
     ozet = (b.get("ozet") or "").strip()
     if ozet:
         parcalar.append(f"<p><b>{html.escape(ozet)}</b></p>")
     for p in b.get("paragraflar") or []:
         if p and p != ozet:
             parcalar.append(f"<p>{html.escape(p)}</p>")
+    halk = b.get("halk") or []
+    if halk:
+        parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
+                        'color:var(--accent);margin:26px 0 10px">Halk ne dedi</h2>')
+        for y in halk:
+            parcalar.append(f'<p><b>{html.escape(y.get("yazan") or y.get("kaynak") or "")}:</b> '
+                            f'{html.escape(y.get("metin") or "")}</p>')
     kaynak_ozetleri = b.get("kaynak_ozetleri") or []
     if len(kaynak_ozetleri) > 1:
         parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'

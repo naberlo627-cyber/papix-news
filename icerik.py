@@ -85,6 +85,22 @@ def zenginlestir(con, paket, sinir=140):
         if veri.get("ozet") and len(veri["ozet"]) > len(b.get("ozet") or ""):
             b["ozet"] = veri["ozet"]
         b["paragraflar"] = veri.get("paragraflar") or []
+    try:
+        import sosyal
+        for b in paket["bolumler"]:
+            yorumlar = sosyal.halk(b["baslik"][:80])
+            if yorumlar:
+                b["halk"] = yorumlar
+    except Exception:
+        pass
+    try:
+        import ai
+        for b in paket["bolumler"]:
+            metin = ai.yaz(con, b)
+            if metin:
+                b["ai_metin"] = metin
+    except Exception as e:
+        print(f"ai atlandi: {e}")
     return paket
 
 
