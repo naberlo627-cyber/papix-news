@@ -108,15 +108,9 @@ def _oku(con, ulke, bas, bit=None):
 
 
 def sec(con, ulke, limit=None):
-    tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
-    n = datetime.now(tz)
-    bas = n.replace(hour=0, minute=0, second=0, microsecond=0)
-    bit = n.replace(hour=7, minute=0, second=0, microsecond=0)
-    if n < bit:
-        bas -= timedelta(days=1)
-        bit -= timedelta(days=1)
+    bas, bit = T.pencere(ulke, "gece")
     return T.sec(_oku(con, ulke, datetime.now(timezone.utc) - timedelta(hours=36)),
-                 ulke, limit, bas.astimezone(timezone.utc), bit.astimezone(timezone.utc))
+                 ulke, limit, bas, bit)
 
 
 def yayinla(con, ulke, gonder=True):
@@ -148,14 +142,14 @@ def yayinla(con, ulke, gonder=True):
     if gonder and os.environ.get("TELEGRAM_BOT_TOKEN") and chat:
         token = os.environ["TELEGRAM_BOT_TOKEN"]
         konular = ulke.get("konular") or {}
-        if konular:
+        if ulke.get("tek_mesaj"):
+            gonderim = [tg.send(token, chat, p) for p in tg.chunk(metin)]
+        else:
             giris, bolumler = T.bolum_listesi(secilen, ulke)
             gonderim = [tg.send(token, chat, giris)] + [
                 tg.send(token, chat, b["metin"], thread=konular.get(b["ad"]))
                 for b in bolumler
             ]
-        else:
-            gonderim = [tg.send(token, chat, p) for p in tg.chunk(metin)]
         for res in gonderim:
             if not res.get("ok"):
                 log(f"{ulke['kod']}: TELEGRAM HATASI {res}")

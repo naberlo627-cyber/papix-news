@@ -186,6 +186,8 @@ def _bolum_sec(b, havuz, kullanilan, anahtar):
     kalan = [h for h in havuz if h["link"] not in kullanilan]
     if b.get("kategori"):
         g = [h for h in kalan if h.get("kategori") == b["kategori"]]
+        if b["kategori"] == "gundem":
+            g = [h for h in g if "/magazin/" not in h["link"] and "/kelebek/" not in h["link"]]
         f = b.get("filtre") or (g[0].get("filtre") if g else None)
         if f == "yz":
             g = [h for h in g if yz_mi(h)]
@@ -247,11 +249,10 @@ def pencere(ulke, mod):
     n = datetime.now(tz)
     if mod != "gece":
         return datetime.now(timezone.utc) - timedelta(hours=24), None
-    bas = n.replace(hour=0, minute=0, second=0, microsecond=0)
-    bit = n.replace(hour=7, minute=0, second=0, microsecond=0)
+    bit = n.replace(hour=8, minute=0, second=0, microsecond=0)
     if n < bit:
-        bas -= timedelta(days=1)
         bit -= timedelta(days=1)
+    bas = bit - timedelta(hours=ulke.get("pencere_saat", 20))
     return bas.astimezone(timezone.utc), bit.astimezone(timezone.utc)
 
 
@@ -264,12 +265,12 @@ def bolum_listesi(secilen, ulke):
     giris = f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(secilen)} haber</b>"
     bolumler = []
     for i, h in enumerate(secilen, 1):
-        satirlar = [f"<b>{h.get('bolum') or ''}</b>",
-                    f"<b>{i}. {kacis(h['baslik'])}</b>"]
-        if h.get("ozet"):
-            satirlar.append(kacis(kisalt(h["ozet"])))
-        satirlar.append(f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {kacis(h["kaynak"])}</a>')
-        bolumler.append({"ad": h.get("bolum") or "", "metin": "\n".join(satirlar)})
+        kaynak = f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {kacis(h["kaynak"])}</a>'
+        icerik = kacis(kisalt(h["ozet"])) if h.get("ozet") else ""
+        metin = (f"<b>{h.get('bolum') or ''}</b>\n"
+                 f"<b>{i}. {kacis(h['baslik'])}</b>\n"
+                 f"<blockquote expandable>{icerik + chr(10) if icerik else ''}{kaynak}</blockquote>")
+        bolumler.append({"ad": h.get("bolum") or "", "metin": metin})
     return giris, bolumler
 
 
@@ -278,17 +279,10 @@ def bulten_metni(secilen, ulke):
     n = datetime.now(tz)
     aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-    satirlar = [f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(secilen)} haber</b>", ""]
-    for i, h in enumerate(secilen, 1):
-        baslik = h.get("bolum") or buyuk(h.get("kategori_ad"), ulke.get("dil", "tr"))
-        satirlar.append(f"<b>{baslik}</b>")
-        satirlar.append(f"<b>{i}. {kacis(h['baslik'])}</b>")
-        if h.get("ozet"):
-            satirlar.append(kacis(kisalt(h["ozet"])))
-        satirlar.append(f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {kacis(h["kaynak"])}</a>')
-        satirlar.append("")
-    satirlar.append("<i>Papix News · her sabah 08:00</i>")
-    return "\n".join(satirlar)
+    giris, bolumler = bolum_listesi(secilen, ulke)
+    parcalar = [giris] + [b["metin"] for b in bolumler]
+    parcalar.append("<i>Papix News · her sabah 08:00</i>")
+    return "\n\n".join(parcalar)
 
 
 def main():

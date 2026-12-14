@@ -28,6 +28,38 @@ def paket_oku(ulke, gun=None):
     return json.loads(yol.read_text(encoding="utf-8"))
 
 
+def mesaj_listesi(paket, secili):
+    """Kullaniciya gidecek mesajlari bolum bolum dondurur."""
+    bolumler = [b for b in paket["bolumler"] if b["bolum"] in secili]
+    if not bolumler:
+        return []
+    sira = {b["bolum"]: i for i, b in enumerate(paket["bolumler"])}
+    manset = next((b for b in bolumler if b["bolum"] == "MANŞET"), None)
+    if manset is None:
+        manset = min(bolumler, key=lambda b: sira.get(b["bolum"], 99))
+    geri = sorted([b for b in bolumler if b is not manset], key=lambda b: sira.get(b["bolum"], 99))
+    liste = [manset] + geri
+
+    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+    n = datetime.now(ZoneInfo("Europe/Istanbul"))
+    giris = f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(liste)} haber</b>"
+    mesajlar = [giris]
+    for i, b in enumerate(liste, 1):
+        etiket = b["bolum"]
+        if i == 1:
+            ek = b.get("kategori_ad") or ""
+            etiket = f"MANŞET · {ek}" if ek else "MANŞET"
+        icerik = html.escape(b["ozet"][:240].rsplit(" ", 1)[0] + "…", quote=False) if b.get("ozet") else ""
+        kaynak = f'<a href="{html.escape(b["link"], quote=True)}">Kaynak: {html.escape(b["kaynak"], quote=False)}</a>'
+        mesajlar.append(
+            f"<b>{etiket}</b>\n"
+            f"<b>{i}. {html.escape(b['baslik'], quote=False)}</b>\n"
+            f"<blockquote expandable>{icerik + chr(10) if icerik else ''}{kaynak}</blockquote>"
+        )
+    return mesajlar
+
+
 def mesaj_olustur(paket, secili, saat="08:00"):
     bolumler = [b for b in paket["bolumler"] if b["bolum"] in secili]
     if not bolumler:
@@ -35,7 +67,7 @@ def mesaj_olustur(paket, secili, saat="08:00"):
     sira = {b["bolum"]: i for i, b in enumerate(paket["bolumler"])}
     manset = next((b for b in bolumler if b["bolum"] == "MANŞET"), None)
     if manset is None:
-        manset = max(bolumler, key=lambda b: b["puan"])
+        manset = min(bolumler, key=lambda b: sira.get(b["bolum"], 99))
     geri = sorted([b for b in bolumler if b is not manset], key=lambda b: sira.get(b["bolum"], 99))
     liste = [manset] + geri
 
@@ -93,11 +125,11 @@ def main():
     con = sqlite3.connect(DB, timeout=30)
     gonderilen = hata = 0
     for kid, ad, secili in kullanicilar(con):
-        metin = mesaj_olustur(paket, secili or tumu)
-        if not metin:
+        mesajlar = mesaj_listesi(paket, secili or tumu)
+        if not mesajlar:
             continue
         ok = True
-        for parca in tg.chunk(metin):
+        for parca in mesajlar:
             res = tg.send(token, kid, parca)
             if not res.get("ok"):
                 ok = False

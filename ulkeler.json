@@ -219,7 +219,8 @@
         "kural": "ilginc"
       }
     ],
-    "konular": {}
+    "konular": {},
+    "pencere_saat": 20
   },
   {
     "kod": "de",
@@ -345,7 +346,8 @@
         "kural": "kalan"
       }
     ],
-    "konular": {}
+    "konular": {},
+    "pencere_saat": 20
   },
   {
     "kod": "nl",
@@ -471,6 +473,7 @@
         "kural": "kalan"
       }
     ],
-    "konular": {}
+    "konular": {},
+    "pencere_saat": 20
   }
 ]
