@@ -44,10 +44,38 @@ def baglan(db="papix.db"):
     return con
 
 
+def _openai_uyumlu(istem):
+    """OpenAI uyumlu uc nokta (EVREN, Qwen, DeepSeek, Groq...)."""
+    anahtar = os.environ.get("AI_API_KEY", "").strip()
+    if not anahtar:
+        return None
+    taban = os.environ.get("AI_BASE_URL", "").rstrip("/")
+    model = os.environ.get("AI_MODEL", "")
+    if not taban:
+        if anahtar.startswith("gsk_"):
+            taban, model = "https://api.groq.com/openai/v1", model or "llama-3.3-70b-versatile"
+        elif anahtar.startswith("sk-"):
+            taban, model = "https://api.openai.com/v1", model or "gpt-4o-mini"
+        else:
+            taban, model = "https://evren-llmapi.ssyz.org.tr/v1", model or "evren"
+    govde = json.dumps({
+        "model": model,
+        "messages": [{"role": "user", "content": istem}],
+        "temperature": 0.3,
+        "max_tokens": 900,
+    }).encode("utf-8")
+    req = urllib.request.Request(f"{taban}/chat/completions", data=govde,
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": f"Bearer {anahtar}"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        veri = json.loads(r.read().decode("utf-8"))
+    return veri["choices"][0]["message"]["content"].strip()
+
+
 def yaz(con, b):
     """Haber icin yapay zeka metni; yoksa None."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    if not api_key and not os.environ.get("AI_API_KEY", "").strip():
         return None
     row = con.execute("SELECT metin FROM ai WHERE slug=?", (b["slug"],)).fetchone()
     if row:
@@ -58,7 +86,7 @@ def yaz(con, b):
         ozetler = f"- {b['kaynak']}: {b.get('ozet', '')}"
     istem = f"{KURAL}\n\nBAŞLIK: {b['baslik']}\n\nKAYNAK ÖZETLERİ:\n{ozetler}"
     try:
-        metin = _cagri(api_key, istem)
+        metin = _cagri(api_key, istem) if api_key else _openai_uyumlu(istem)
     except urllib.error.HTTPError as e:
         print(f"ai hata {e.code}: {e.read().decode('utf-8', 'replace')[:120]}")
         return None
