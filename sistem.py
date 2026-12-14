@@ -12,7 +12,9 @@ Kullanim:
   python3 sistem.py --durum    # veritabani ozeti
 """
 import argparse
+import urllib.parse
 import hashlib
+import html
 import json
 import os
 import signal
@@ -86,9 +88,11 @@ def sec(con, ulke, limit=5, saat=24):
         " WHERE ulke=? AND (tarih='' OR tarih>=?) ORDER BY tarih DESC",
         (ulke["kod"], esik),
     ).fetchall()
+    izinli = {T.kok_alan(urllib.parse.urlparse(k["url"]).hostname) for k in ulke["kaynaklar"]}
     adaylar = [
         {"kaynak": r[0], "baslik": r[1], "ozet": r[2], "link": r[3]}
-        for r in rows if T.ilgili({"baslik": r[1], "ozet": r[2]})
+        for r in rows
+        if T.ilgili({"baslik": r[1], "ozet": r[2]}) and T.link_gecerli(r[3], izinli)
     ]
     tekil = []
     for h in adaylar:
@@ -111,10 +115,10 @@ def bulten_metni(secilen):
     n = datetime.now()
     satirlar = [f"<b>Günaydın. {n.day} {aylar[n.month-1]} — {len(secilen)} gelişme</b>", ""]
     for i, h in enumerate(secilen, 1):
-        satirlar.append(f"<b>{i}. {h['baslik']}</b>")
+        satirlar.append(f"<b>{i}. {T.kacis(h['baslik'])}</b>")
         if h["ozet"]:
-            satirlar.append(T.kisalt(h["ozet"]))
-        satirlar.append(f"<a href=\"{h['link']}\">Kaynak: {h['kaynak']}</a>")
+            satirlar.append(T.kacis(T.kisalt(h["ozet"])))
+        satirlar.append(f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {T.kacis(h["kaynak"])}</a>')
         satirlar.append("")
     satirlar.append("<i>Papix News · her sabah 08:00</i>")
     return "\n".join(satirlar)

@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -97,6 +98,28 @@ def benzer(a, b):
     return len(x & y) / max(1, len(x | y)) > 0.5
 
 
+def kacis(s):
+    return html.escape(s or "", quote=False)
+
+
+def kok_alan(host):
+    p = (host or "").lower().split(".")
+    if len(p) >= 3 and p[-2] in ("com", "co", "org", "net", "gov", "edu") and len(p[-1]) == 2:
+        return ".".join(p[-3:])
+    return ".".join(p[-2:])
+
+
+def link_gecerli(link, izinli):
+    try:
+        u = urllib.parse.urlparse(link)
+    except ValueError:
+        return False
+    if u.scheme not in ("http", "https") or not u.hostname:
+        return False
+    h = u.hostname.lower()
+    return any(h == d or h.endswith("." + d) for d in izinli)
+
+
 def kisalt(metin, sinir=240):
     metin = metin.strip()
     if not metin:
@@ -116,10 +139,10 @@ def kisalt(metin, sinir=240):
 def bulten(kayitlar, ulke, tarih_str):
     satirlar = [f"<b>Günaydın. {tarih_str} — {len(kayitlar)} gelişme</b>", ""]
     for i, h in enumerate(kayitlar, 1):
-        satirlar.append(f"<b>{i}. {h['baslik']}</b>")
+        satirlar.append(f"<b>{i}. {kacis(h['baslik'])}</b>")
         if h["ozet"]:
-            satirlar.append(kisalt(h["ozet"]))
-        satirlar.append(f"<a href=\"{h['link']}\">Kaynak: {h['kaynak']}</a>")
+            satirlar.append(kacis(kisalt(h["ozet"])))
+        satirlar.append(f'<a href="{html.escape(h["link"], quote=True)}">Kaynak: {kacis(h["kaynak"])}</a>')
         satirlar.append("")
     satirlar.append("<i>Papix News · her sabah 08:00</i>")
     return "\n".join(satirlar)
@@ -135,6 +158,7 @@ def main():
     ulkeler = json.loads(Path("ulkeler.json").read_text(encoding="utf-8"))
     ulke = next(c for c in ulkeler if c["kod"] == a.ulke)
 
+    izinli = {kok_alan(urllib.parse.urlparse(k["url"]).hostname) for k in ulke["kaynaklar"]}
     esik = datetime.now(timezone.utc) - timedelta(hours=a.hours)
     hepsi, hatalar = [], []
     for k in ulke["kaynaklar"]:
@@ -153,7 +177,7 @@ def main():
             t = h["tarih"] if h["tarih"].tzinfo else h["tarih"].replace(tzinfo=timezone.utc)
             if t < esik:
                 continue
-        if ilgili(h):
+        if ilgili(h) and link_gecerli(h["link"], izinli):
             secili.append(h)
 
     # tekrar ayiklama (baslik benzerligi)

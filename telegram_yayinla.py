@@ -17,9 +17,12 @@ import urllib.error
 LIMIT = 4000  # Telegram siniri 4096; guvenli pay birakiyoruz
 
 
-def yukle_env(yol=".env"):
-    """Varsa .env dosyasini ortam degiskenlerine ekler (mevcutlari ezmez)."""
-    if not os.path.exists(yol):
+def yukle_env(yol=None):
+    """Ortam degiskenlerini dosyadan yukler (mevcutlari ezmez)."""
+    adaylar = [yol] if yol else [os.environ.get("PAPIX_ENV"),
+                                 os.path.expanduser("~/.papix/env"), ".env"]
+    yol = next((a for a in adaylar if a and os.path.exists(a)), None)
+    if not yol:
         return
     for satir in open(yol, encoding="utf-8"):
         satir = satir.strip()

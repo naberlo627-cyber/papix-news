@@ -39,3 +39,11 @@ python3 sistem.py --yayinla
 - Haberler yalnizca RSS kaynaklarindan alinir, kaynak baglantisi bultende verilir.
 - Ayni haber iki kez yayinlanmaz (baslik benzerligi ile ayiklanir).
 - Silah, siddet ve kaza haberleri elenir.
+
+## Guvenlik
+
+- Token ve kanal id'leri kodda tutulmaz. Yerelde `~/.papix/env` (600 izin), sunucuda GitHub Secrets.
+- Web sunucusu yalnizca `site/` klasorunu servis eder; `.env`, veritabani ve loglar web kokunun disindadir.
+- Bulten metni HTML olarak kacislanir; baglantilar yalnizca kaynak alan adlarina kabul edilir.
+- `python3 kontrol.py` depoda token/anahtar sizintisi arar ve her Actions calismasinda once kosar.
+- Telegram botu kanalda yalnizca "Mesaj gonder" yetkisiyle durur.
