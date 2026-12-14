@@ -16,6 +16,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import telegram_yayinla as tg
+import topla as T
 
 DB = "papix.db"
 
@@ -29,7 +30,7 @@ def paket_oku(ulke, gun=None):
 
 
 def mesaj_listesi(paket, secili):
-    """Kullaniciya gidecek mesajlari bolum bolum dondurur."""
+    """Kullaniciya gidecek tek mesaji dondurur (manset gorunur, gerisi katlanir)."""
     bolumler = [b for b in paket["bolumler"] if b["bolum"] in secili]
     if not bolumler:
         return []
@@ -38,26 +39,7 @@ def mesaj_listesi(paket, secili):
     if manset is None:
         manset = min(bolumler, key=lambda b: sira.get(b["bolum"], 99))
     geri = sorted([b for b in bolumler if b is not manset], key=lambda b: sira.get(b["bolum"], 99))
-    liste = [manset] + geri
-
-    aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-    n = datetime.now(ZoneInfo("Europe/Istanbul"))
-    giris = f"<b>Günaydın. {n.day} {aylar[n.month - 1]} — {len(liste)} haber</b>"
-    mesajlar = [giris]
-    for i, b in enumerate(liste, 1):
-        etiket = b["bolum"]
-        if i == 1:
-            ek = b.get("kategori_ad") or ""
-            etiket = f"MANŞET · {ek}" if ek else "MANŞET"
-        icerik = html.escape(b["ozet"][:240].rsplit(" ", 1)[0] + "…", quote=False) if b.get("ozet") else ""
-        kaynak = f'<a href="{html.escape(b["link"], quote=True)}">Kaynak: {html.escape(b["kaynak"], quote=False)}</a>'
-        mesajlar.append(
-            f"<b>{etiket}</b>\n"
-            f"<b>{i}. {html.escape(b['baslik'], quote=False)}</b>\n"
-            f"<blockquote expandable>{icerik + chr(10) if icerik else ''}{kaynak}</blockquote>"
-        )
-    return mesajlar
+    return [T.tek_mesaj([manset] + geri, {"kod": paket["ulke"]})]
 
 
 def mesaj_olustur(paket, secili, saat="08:00"):

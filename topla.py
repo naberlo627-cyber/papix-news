@@ -187,7 +187,7 @@ def _bolum_sec(b, havuz, kullanilan, anahtar):
     if b.get("kategori"):
         g = [h for h in kalan if h.get("kategori") == b["kategori"]]
         if b["kategori"] == "gundem":
-            g = [h for h in g if "/magazin/" not in h["link"] and "/kelebek/" not in h["link"]]
+            g = [h for h in g if not any(x in h["link"] for x in ("/magazin/", "/kelebek/", "/dunya/"))]
         f = b.get("filtre") or (g[0].get("filtre") if g else None)
         if f == "yz":
             g = [h for h in g if yz_mi(h)]
@@ -274,15 +274,40 @@ def bolum_listesi(secilen, ulke):
     return giris, bolumler
 
 
+def tek_mesaj(secilen, ulke):
+    """Tek mesaj: gorunen manset basligi, katlanir blokta tum bolumler."""
+    if not secilen:
+        return ""
+    manset = secilen[0]
+
+    def kur(kisa):
+        govde = []
+        if manset.get("ozet") and kisa:
+            govde.append(kacis(kisalt(manset["ozet"], 160)))
+        govde.append(f'<a href="{html.escape(manset["link"], quote=True)}">'
+                     f'Kaynak: {kacis(manset["kaynak"])}</a>')
+        for i, h in enumerate(secilen[1:], 2):
+            parca = f"<b>{h.get('bolum') or ''}</b>\n<b>{i}. {kacis(h['baslik'])}</b>"
+            if kisa and h.get("ozet"):
+                parca += "\n" + kacis(kisalt(h["ozet"], 120))
+            parca += (f'\n<a href="{html.escape(h["link"], quote=True)}">'
+                      f'Kaynak: {kacis(h["kaynak"])}</a>')
+            govde.append(parca)
+        return (f"<b>{kacis(manset['baslik'])}</b>\n"
+                f"<blockquote expandable>{chr(10).join(govde)}</blockquote>")
+
+    metin = kur(True)
+    if len(metin) > 4000:
+        metin = kur(False)
+    return metin[:4096]
+
+
 def bulten_metni(secilen, ulke):
     tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
     n = datetime.now(tz)
     aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
-    giris, bolumler = bolum_listesi(secilen, ulke)
-    parcalar = [giris] + [b["metin"] for b in bolumler]
-    parcalar.append("<i>Papix News · her sabah 08:00</i>")
-    return "\n\n".join(parcalar)
+    return tek_mesaj(secilen, ulke)
 
 
 def main():
