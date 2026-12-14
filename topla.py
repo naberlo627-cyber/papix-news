@@ -67,9 +67,24 @@ def oku(kaynak, xml_bytes):
         ozet = temizle(alan.get("description") or alan.get("summary") or alan.get("content") or "")
         link = (alan.get("link") or "").strip()
         t = tarih(alan.get("pubDate") or alan.get("published") or alan.get("updated"))
+        ham = ET.tostring(el, encoding="unicode")
+        gorsel = ""
+        for pat in (r'<media:thumbnail[^>]+url="([^"]+)"',
+                    r'<media:content[^>]+url="([^"]+)"',
+                    r'<enclosure[^>]+type="image[^"]*"[^>]+url="([^"]+)"',
+                    r'<enclosure[^>]+url="([^"]+)"[^>]+type="image[^"]*"',
+                    r'<img[^>]+src="([^"]+)"'):
+            m = re.search(pat, ham)
+            if m:
+                gorsel = m.group(1).strip()
+                break
+        if gorsel.startswith("//"):
+            gorsel = "https:" + gorsel
+        if not gorsel.startswith("http"):
+            gorsel = ""
         if baslik and link:
             kayitlar.append({"baslik": baslik, "ozet": ozet, "link": link,
-                             "tarih": t, "kaynak": kaynak})
+                             "tarih": t, "kaynak": kaynak, "gorsel": gorsel})
     return kayitlar
 
 

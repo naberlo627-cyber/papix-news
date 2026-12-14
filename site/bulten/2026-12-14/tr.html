@@ -1,264 +1,528 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Papix News — 14 Aralık bülteni</title>
 <meta name="description" content="107 haber: Türkiye, dünya, ekonomi, spor, magazin, yapay zekâ.">
+<meta property="og:title" content="Papix News — 14 Aralık bülteni">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://papixnews.com.tr/bulten/2026-12-14/">
+<meta property="og:image" content="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f0e229a7be0d9c9faa023.jpg">
 <link rel="canonical" href="https://papixnews.com.tr/bulten/2026-12-14/">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--paper:#F7F4EC;--ink:#14110E;--muted:#6B6357;--accent:#E0431F;--line:rgba(20,17,14,.16)}
-body{background:var(--paper);color:var(--ink);line-height:1.5;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-background-image:radial-gradient(circle at 85% 0%,rgba(224,67,31,.07),transparent 45%)}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px 60px}
-header{border-bottom:1px solid var(--line);margin-bottom:34px}
-.bar{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);line-height:1.45;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;height:52px;max-width:680px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:-.01em;
+text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.date{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:30px 0 8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-.02em;margin-bottom:26px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tarih{font-size:12px;color:var(--muted)}
+.ust{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(27px,6.2vw,40px);
+line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
-h1 a:hover{color:var(--accent)}
-.manset{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:30px}
-.manset p{color:var(--muted);font-size:16px;margin-top:10px}
-h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px;
-padding-top:16px;border-top:1px solid var(--line)}
-.item{padding:12px 0;border-bottom:1px solid rgba(20,17,14,.08)}
-.item a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16.5px;line-height:1.35;display:block}
-.item a:hover{color:var(--accent)}
-.item p{color:var(--muted);font-size:14px;margin-top:5px}
-.src{font-size:12px;color:var(--muted);margin-top:4px;display:block}
-footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
+.kaynak{font-size:12px;color:var(--muted)}
+.gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
+margin:34px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
+.liste{display:flex;flex-direction:column}
+.haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
+text-decoration:none;color:inherit}
+.haber:last-child{border-bottom:0}
+.haber .metin{flex:1;min-width:0}
+.haber h3{font-size:16.5px;font-weight:600;line-height:1.32;letter-spacing:-.01em;margin-bottom:5px}
+.haber .alt{font-size:12px;color:var(--muted)}
+.haber img{width:88px;height:88px;border-radius:8px;object-fit:cover;flex:0 0 88px;background:#f2f2f7}
+.reklam{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
+.reklam p{font-size:13.5px;color:#3a3a3c}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
-</style></head><body><div class="wrap">
+@media (max-width:420px){.haber img{width:76px;height:76px;flex-basis:76px}}
+</style></head><body>
 <header><div class="bar"><a class="brand" href="https://papixnews.com.tr/"><span class="dot"></span>Papix <b>News</b></a>
-<span class="date">14 Aralık 2026</span></div></header>
-<div class="date">Manşet</div>
+<span class="tarih">Pazartesi, 14 Aralık</span></div></header>
+<div class="wrap">
+<div class="ust"><div class="etiket">Manşet</div>
 <h1><a href="https://www.hurriyet.com.tr/gundem/mesrubat-kamyonunda-131-kilo-uyusturucu-43413288">Meşrubat kamyonunda 131 kilo uyuşturucu</a></h1>
-<div class="manset"><p>İSTANBUL Emniyet Müdürlüğü Narkotik Suçlarla Mücadele Şube Müdürlüğü ve İstihbarat Şube Müdürlüğü ekiplerinin ortak yürüttüğü çalışmada, meşrubat dağıtımında kullanılan bir nakliye kamyonuyla uyuşturucu sevkıyatı yapıldığı ihbarı üzerine araç takibe alındı.</p>
-<span class="src">Kaynak: Hürriyet</span></div>
-<h2>TÜRKİYE</h2>
-<div class="item"><a href="https://www.sozcu.com.tr/miami-g-20-zirvesi-14-aralik-2026-p389609">Miami&#x27;de kritik G20 Zirvesi başladı! Cumhurbaşkanı Erdoğan konuşuyor</a>
-<p>ABD Başkanı Donald Trump&#x27;ın ev sahipliğinde Miami&#x27;de düzenlenen G20 Liderler Zirvesi başladı. Zirveye katılmak üzere ken...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/kutahya-da-isitici-faciasi-82-yasindaki-yatalak-kadin-hayatini-kaybetti-p389633">Kütahya’da ısıtıcı faciası: 82 yaşındaki yatalak kadın hayatını kaybetti</a>
-<p>Kütahya’nın Tavşanlı ilçesinde yalnız yaşayan 82 yaşındaki Makbule Şenol, elektrikli ısıtıcının kablosunun yanması sonuc...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/istanbul-15-16-17-aralik-hava-durumu-nasil-p389625">AKOM tarih verdi! İstanbul&#x27;a &#x27;yalancı bahar&#x27; geliyor: 13 dereceye çıkacak</a>
-<p>Balkanlardan gelen soğuk ve yağışlı hava Türkiye genelinde etkisini sürdürürken AKOM, İstanbul için yeni hava tahminini ...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/gundem/son-dakika-cumhurbaskani-erdogandan-g20-zirvesinde-onemli-aciklamalar-43414332">Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar</a>
-<p>Cumhurbaşkanı Recep Tayyip Erdoğan, G20 Zirvesi&#x27;nde dünya liderlerine hitap ediyor.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/barbie-kaymakam-tugce-orhan-derece-yapmis-torpil-iddialari-konusulunca-sinav-sonucunu-paylasti-p389573">&#x27;Barbie Kaymakam&#x27; Tuğçe Orhan derece yapmış... Torpil iddiaları konuşulunca sınav sonucunu paylaştı</a>
-<p>Kamuoyunda “Barbie Kaymakam” olarak tanınan ve Burdur Vali Yardımcısı olarak görev yapan Tuğçe Orhan, sosyal medyada gün...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/gundem/icisleri-bakanligindan-burdur-vali-yardimcisi-tugce-orhan-hakkindaki-iddialara-ilsikin-aciklama-43414306">İçişleri Bakanlığı&#x27;ndan Burdur Vali Yardımcısı Tuğçe Orhan hakkındaki iddialara ilşikin açıklama</a>
-<p>Burdur Vali Yardımcısı olarak görev yapan Tuğçe Orhan’a yönelik sosyal medyadaki iddialara yönelik İçişleri Bakanlığı&#x27;ndan açıklama geldi. Açıklamada, &quot;Kadın mülki idare amirlerimizin başarılarını gölgelemeye, mesleki itibarlarını zedelemeye ve toplum nezdinde itibarsızlaştırmaya yönelik hiçbir yaklaşımı kabul etmiyoruz. &quot; ifadelerine yer verildi.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/otomobille-carpisan-motosikletin-surucusu-asya-oldu-p389635">Otomobille çarpışan motosikletin sürücüsü Asya öldü</a>
-<p>Zonguldak’ta kırmızı ışık ihlali yaptığı belirtilen motosikletin otomobille çarpışması sonucu 17 yaşındaki Ecrin Asya El...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/miami-de-g-20-zirvesi-erdogan-trump-gorusmesinde-kritik-basliklar-ne-p389603">Erdoğan-Trump görüşmesinde kritik başlıklar: F-35, S-400 ve CAATSA</a>
-<p>Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile Miami&#x27;de düzenlenecek G20 Liderler Zirvesi kapsamında bir araya gelecek. Gö...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/murat-kurum-tbmm-butce-gorusmelerinde-konustu-p389623">Bakan Kurum açıkladı: Deprem bölgesinde indirimli ödeme için süre uzatılıyor</a>
-<p>Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, deprem bölgesindeki afetzedeler için indirimli ödeme süresini...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.bbc.com/turkce/articles/ckwy9z0r489yo?at_medium=RSS&amp;at_campaign=rss">Anthropic&#x27;in CEO&#x27;su: Yapay zeka modellerinin nasıl çalıştıklarını bilmiyoruz</a>
-<p>Yapay zeka şirketi Anthropic&#x27;in CEO&#x27;su Dario Amodei, hem kendi şirketinin hem de diğer teknoloji şirketlerinin yapay zeka modellerinin içinde neler olup bittiğini bilmediğini söyledi.</p><span class="src">Kaynak: BBC Türkçe</span></div>
-<h2>DÜNYA</h2>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/naza-belgeseli-6-2-milyon-izlenmeyi-asti-43413254">NAZA belgeseli 6.2 milyon izlenmeyi aştı</a>
-<p>The Guardian’ın hazırladığı, Yuval Abraham ve Rachel Szor’un yönettiği, yapımcılığını gazete ile Jonathan Glazer’ın üstlendiği “NAZA” belgeseli, 7 Aralık’ta YouTube ve gazete sitesinde ücretsiz gösterime girmesinin ardından 6,2 milyonu aşkın izlenmeye ulaştı.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/trumptan-irana-tehdit-saldiriya-gecebiliriz-p389363">Trump&#x27;tan İran&#x27;a saldırı sinyali: Petrol fiyatlarında kriz kapıda</a>
-<p>ABD Başkanı Donald Trump, İran&#x27;a yönelik askeri operasyonların yeniden başlatılabileceği mesajını verdi ancak kesin bir ...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/uzerinde-kiz-cocugu-ve-balon-bulunan-trafik-tabelasini-gorenler-sasiriyor-iste-anlami-p389368">Üzerinde kız çocuğu ve balon bulunan trafik tabelasını görenler şaşırıyor: İşte anlamı</a>
-<p>Polonya karayollarında sürücülerin karşısına çıkan ve halk arasında &quot;Agatka&quot; olarak adlandırılan parlak sarı renkli T-27...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/israil-iki-cephe-netanyahu-destekcileri-ve-karsitlari-sokakta-43413252">İsrail iki cephe! Netanyahu destekçileri ve karşıtları sokakta</a>
-<p>İsrail’de eski Başbakan Binyamin Netanyahu’nun iktidarı kaybetmesinin ardından siyasi mücadele sokaklara taşındı. Netanyahu’nun çağrısıyla cumartesi akşamı Tel Aviv’de düzenlenen hükümet karşıtı gösteride yüzlerce kişi Ayalon Otoyolu’nu yaklaşık beş saat boyunca trafiğe kapattı.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/dunyanin-en-kucuk-yetimi-oldurulen-annesinin-karninda-yaralandi-43413253">Dünyanın en küçük yetimi! Öldürülen annesinin karnında yaralandı</a>
-<p>Gazze’nin Han Yunus kentinde İsrail saldırısında 9 aylık hamile annesi ile babasını kaybeden Abdurrahman bebek, doktorların acil sezaryen müdahalesiyle hayata tutundu. Birleşmiş Milletler’den Hürriyet’e yapılan açıklamada annesinin karnını delen şarapnel parçalarıyla sırtından yaralanan Abdurrahman bebeğin durumunun stabil olduğu aktarıldı.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/irakta-diyalog-masasindan-uzlasi-cikmadi-43413257">Irak’ta diyalog masasından uzlaşı çıkmadı</a>
-<p>Irak’ta merkezi hükümet ile Irak Kürt Bölgesel Yönetimi (IKBY) arasındaki sınır kapıları ve petrol sahalarının Bağdat’a devri krizinin çözümü için düzenlenen ikinci ulusal diyalog toplantısından da uzlaşı çıkmadı.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/microsoft-taki-acik-abd-yi-vurdu-nasa-dahil-80-kuruma-yapay-zeka-saldirisi-p389637">Microsoft’taki açık ABD’yi vurdu: NASA dahil 80 kuruma yapay zeka saldırısı</a>
-<p>Microsoft’un dünya genelinde yaygın kullanılan Internet Information Services (IIS) yazılımında ortaya çıkan güvenlik açı...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/bbc-icin-netflix-kullanicilarindan-ek-ucret-alinmayacak-p389359">BBC için Netflix kullanıcılarından ek ücret alınmayacak</a>
-<p>İngiltere Başbakanı Andy Burnham, BBC&#x27;nin finansmanı için televizyon lisans ücreti uygulamasının süreceğini, Netflix gib...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/cumhurbaskani-erdogan-endonezyali-mevkidasi-subianto-ile-bir-araya-geldi-43413350">Cumhurbaşkanı Erdoğan, Endonezyalı mevkidaşı Subianto ile bir araya geldi</a>
-<p>Cumhurbaşkanı Recep Tayyip Erdoğan, 21. G20 Liderler Zirvesi&#x27;ne katılmak üzere geldiği ABD’de Endonezya Cumhurbaşkanı Prabowo Subianto ile görüştü.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/dunya/avrupa-parlamentosu-komiteleri-made-in-eu-duzenlemesini-kabul-etti-1755519">Avrupa Parlamentosu komiteleri, &#x27;&#x27;Made In EU&#x27;&#x27; düzenlemesini kabul etti</a>
-<p>Avrupa Parlamentosunun üç komitesi, elektrikli otomobillerin ve çeşitli sanayi ürünlerinin kamu alımları ile teşviklerden yararlanabilmesi için Avrupa&#x27;da üretim şartı getiren yasa tasarısını onayladı.</p><span class="src">Kaynak: NTV Dünya</span></div>
-<h2>EKONOMİ</h2>
-<div class="item"><a href="https://www.bloomberght.com/anthropic-in-tehlikeli-yapay-zeka-modeli-var-mi-ceo-su-yanitladi-3797564">Anthropic&#x27;in tehlikeli yapay zeka modeli var mı?: CEO&#x27;su yanıtladı</a>
-<p>Anthropic PBC CEO&#x27;su Dario Amodei, giderek güçlenen yapay zeka sistemlerinin yarattığı riskleri değerlendirmeye devam ettiklerini ancak şirketin elinde piyasaya sürülemeyecek kadar tehlikeli veya öngörülemez kabul edilen hiçbir model bulunmadığını bildirdi.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/erdogan-turkiye-ekonomisi-25-ceyrektir-buyumesini-surduruyor-3797687">Erdoğan: Türkiye ekonomisi 25 çeyrektir büyümesini sürdürüyor</a>
-<p>Cumhurbaşkanı Recep Tayyip Erdoğan, G20&#x27;de Türkiye ekonomisinin küresel belirsizliklere rağmen son 25 çeyrektir büyüdüğünü söyledi. Erdoğan, büyümenin açık, adil ve kurallara dayalı bir ticaret düzeniyle sürdürülebileceğini vurguladı.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/avrupa-da-dogalgaz-fiyatlari-70-euronun-altina-dustu-3797674">Avrupa&#x27;da doğalgaz fiyatları 70 euronun altına düştü</a>
-<p>Avrupa&#x27;da doğalgaz fiyatları, ABD&#x27;den gelen rekor LNG sevkiyatları, ılıman hava tahminleri ve Asya&#x27;daki zayıf talebin etkisiyle yüzde 6,55 gerileyerek megavatsaat başına 69,78 euroya indi. Fiyatlar, Eylül sonundan bu yana ilk kez 70 euronun altına düştü.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/otomotiv-uretimi-kasim-da-geriledi-3797563">Otomotiv üretimi Kasım&#x27;da geriledi</a>
-<p>Otomotiv Sanayii Derneği&#x27;nin (OSD) verilerine göre Kasım ayında otomotiv üretimi yüzde 1 düşüşle 118 bin 735 seviyesine geriledi.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/si-den-g20-de-korumaciliktan-kacinma-cagrisi-3797671">Şi&#x27;den G20&#x27;de korumacılıktan kaçınma çağrısı</a>
-<p>Çin Devlet Başkanı Şi Cinping, G20 Zirvesi&#x27;nde küresel büyüme için korumacılıktan kaçınılması ve ticaret zincirlerinin istikrarının korunması çağrısında bulundu. Şi, ticaret dengesizliklerinin kısıtlamalarla değil, işbirliğinin genişletilmesiyle çözülmesi gerektiğini vurguladı.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/kripto-saldirilarinda-9-milyar-dolarlik-rekor-kayip-3797670">Kripto saldırılarında 9 milyar dolarlık rekor kayıp</a>
-<p>TRM Labs&#x27;in raporuna göre, kripto para saldırılarında çalınan varlıkların değeri 2026&#x27;da yıllık yüzde 210 artışla yaklaşık 9 milyar dolara ulaşarak rekor kırdı. Ekim&#x27;de Binance&#x27;e yönelik 6,36 milyar dolarlık saldırı, toplam kaybın yaklaşık yüzde 70&#x27;ini oluşturdu.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.dunya.com/gundem/cumhurbaskani-erdogandan-g20de-avrupaya-mesaj-turkiyesiz-rekabet-gucu-azalir-haberi-850995">Cumhurbaşkanı Erdoğan&#x27;dan G20&#x27;de Avrupa&#x27;ya mesaj: Türkiyesiz rekabet gücü azalır</a>
-<p></p><span class="src">Kaynak: Dünya</span></div>
-<div class="item"><a href="https://www.bloomberght.com/yeni-euro-banknotlarinin-tasarimi-belli-oldu-3797676">Yeni euro banknotlarının tasarımı belli oldu</a>
-<p>Avrupa Merkez Bankası (AMB), yeni euro banknotları için nehirler ve kuşlar temalı tasarımı seçti. Yeni banknotların 2030&#x27;ların başında dolaşıma girmesi beklenirken, mevcut banknotlar geçerliliğini koruyacak.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/dogan-holding-hepiyi-sigorta-paylarinin-65-01-ini-satacak-3797673">Doğan Holding, Hepiyi Sigorta paylarını satıyor</a>
-<p>Doğan Holding&#x27;in bağlı ortaklığı Öncü Girişim, Hepiyi Sigorta&#x27;nın yüzde 65,01&#x27;lik payını UNIQA&#x27;ya 682,6 milyon dolara satmak üzere sözleşme imzaladı. Satış, gerekli izinlerin alınması ve kapanış koşullarının tamamlanmasının ardından sonuçlandırılacak.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<div class="item"><a href="https://www.bloomberght.com/abd-de-2-milyon-cocuga-spacex-hisse-bagisi-3797661">ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı</a>
-<p>SpaceX Başkanı Gwynne Shotwell ve eşi Robert Shotwell&#x27;in bağışladığı SpaceX hisseleri, ABD&#x27;de yaklaşık 2 milyon çocuğun Trump Hesapları&#x27;na yatırıldı. Bağış, ortalama hane halkı gelirinin altında gelire sahip bölgelerde yaşayan 11-17 yaşlarındaki çocukları kapsıyor.</p><span class="src">Kaynak: Bloomberg HT</span></div>
-<h2>YAPAY ZEKÂ</h2>
-<div class="item"><a href="https://shiftdelete.net/openai-abc-varsayimi-ispat-yapay-zeka">OpenAI, abc varsayımını kanıtladığını açıkladı</a>
-<p>OpenAI, henüz duyurulmamış bir yapay zeka modelinin sayı teorisinin en ünlü açık problemlerinden abc varsayımını kanıtladığını söylüyor. Bilgisayar kontrollerinin çoğu geçti ama matematikçilerin onayı henüz yok.</p><span class="src">Kaynak: ShiftDelete</span></div>
-<div class="item"><a href="https://shiftdelete.net/whatsapp-yapay-zeka-asistan-yasagi-instinct-turkiye-haric">WhatsApp yapay zeka yasağı Türkiye&#x27;yi kapsıyor mu?</a>
-<p>Meta, rakip yapay zeka asistanlarının WhatsApp erişimini daraltıyor. Instinct ABD dahil çoğu ülkede kapanırken Rekabet Kurulu kararı sayesinde Türkiye&#x27;de çalışmaya devam ediyor.</p><span class="src">Kaynak: ShiftDelete</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/apple-watchos-27-3-guncellemesini-yayinladi--214197">watchOS 27.3, yapay zeka yenilikleriyle yayınlandı</a>
-<p>Apple, Apple Watch kullanıcıları için yılın son büyük güncellemesini yayınladı. watchOS 27.3, Türkçe Siri AI ve yeni yapay zeka özellikleri, saat kadranı değişiklikleri ve daha fazlasını içeriyor.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/suno-nun-rakibi-ace-music-v1-artik-yerel-olarak-da-calisabiliyor--214178">Müzik üretiminde Suno&#x27;yu geride bırakan ACE Music v1, artık yerel olarak çalıştırılabiliyor</a>
-<p>Yapay zekâ ile müzik üretimini bilgisayarlara taşıyan ACE Music v1 Flash yayımlandı. Model, yalnızca 8 GB ekran kartı belleğiyle tam uzunlukta şarkılar oluşturabiliyor.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/ios-27-3-guncellemesi-yayinlandi-turkce-siri-ai-geldi--214196">iOS 27.3 yayınlandı: Türkçe Siri AI sonunda geldi</a>
-<p>Apple, iPhone&#x27;lar için iOS 27.3&#x27;ü yayınladı. Bu güncelleme, yeniden tasarlanmış Sağlık uygulaması, Türkçe Siri AI, yeni Safari özellikleri ve iPhone Duo için önemli iyileştirmeler getiriyor.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability">Apple’s iOS 27.3 update expands Siri AI</a>
-<p>Apple has just released iOS 27.3, introducing expanded capabilities for Siri AI alongside additional updates to the Safari, Health, and Apple TV apps on iPhones. It&#x27;s another big software update since Apple launched its long-awaited Siri AI overhaul with iOS 27 in September, with Bloomberg reporting that even bigger multitasking-focused updates are expected for iOS […]</p><span class="src">Kaynak: The Verge</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/google-antigravity-ssd-lerin-omrunu-tuketiyor-olabilir--214182">Google&#x27;ın yapay zeka aracı Antigravity, SSD&#x27;lerin ömrünü tüketiyor olabilir</a>
-<p>Google&#x27;ın yapay zeka destekli kodlama aracı Antigravity&#x27;nin SSD&#x27;lerde aşırı disk etkinliğine neden olduğu öne sürüldü. Bir geliştirici, uygulamanın 210 TB&#x27;ya varan yazma işlemi yaptığını belirtti.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/happywan-wan-4-0-ai-ile-video-uretiminde-citayi-yukseltti--214180">HappyWan (Wan 4.0), AI ile video üretiminde çıtayı yükseltti: Tek seferde 45 saniye</a>
-<p>Alibaba&#x27;nın yeni modeli HappyWan, yapay zekâ ile video üretiminde çıtayı yükseltti. Model, 45 saniyelik videoları tek seferde oluşturabiliyor ve 70 farklı referansı aynı videoda kullanabiliyor.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use">OpenAI claims ChatGPT will use your computer faster than you can with Skydive</a>
-<p>OpenAI is rolling out a big upgrade to ChatGPT&#x27;s macOS desktop app, saying it can now control your computer to get things done &quot;in a fraction of the time it would take a human.&quot; It&#x27;s calling the speedier interface Skydive, and it operates using OpenAI&#x27;s new GPT-6.1 Terra model, allowing it to click through apps, […]</p><span class="src">Kaynak: The Verge</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/yapay-zeka-icin-kac-gb-ram-gerekir--214082">Yapay zeka için kaç GB RAM gerekir? En iyi Laptop önerileri</a>
-<p>Yapay zeka için kaç GB RAM gerekir? Yerel yapay zeka modelleri, AI uygulamaları ve içerik üretimi için gereken RAM, VRAM ve işlemci özelliklerini inceliyoruz. İşte yapay zeka için laptop tavsiyeleri.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<h2>SPOR</h2>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/eczacibasi-peron-istanbul-0-3-vakifbank-mac-ozeti-fivb-kadinlar-dunya-kulupler-sampiyonasi-finali-43413376">Eczacıbaşı Peron İstanbul 0-3 VakıfBank maç özeti (FIVB Kadınlar Dünya Kulüpler Şampiyonası finali)</a>
-<p>FIVB Kadınlar Dünya Kulüpler Şampiyonası finalinde Vakıfbank, Eczacıbaşı&#x27;nı mağlup ederek şampiyon oldu.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/kerem-akturkoglu-galibiyet-sevincine-katilmadi-43413349">Kerem Aktürkoğlu galibiyet sevincine katılmadı!</a>
-<p>Taraftarlar milli futbolcuyu oyuna girerken alkışladı.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/avrupanin-en-golcu-stoperi-milan-skriniar-43413234">Avrupa&#x27;nın en golcü stoperi Milan Skriniar!</a>
-<p>Bu sezon 4 kez ağları sarsan Milan Skriniar, &#x27;plana sadık kaldık, çalıştıklarımızı yaptık&#x27; dedi.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/barcelona-baskani-joan-laportadan-vlahovic-aciklamasi-43413232">Barcelona Başkanı Joan Laporta&#x27;dan Vlahovic açıklaması!</a>
-<p>Barcelona Başkanı Joan Laporta, transfer iddialarıyla gündeme gelen Dusan Vlahovic hakkında konuştu.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/besiktas-kritik-virajda-43413201">Beşiktaş kritik virajda!</a>
-<p>Kartal, 15. haftanın kapanış maçında, küme düşme hattındaki Gaziantep FK&#x27;ye konuk olacak. Haftaya 29 puanla üçüncü sırada giren Beşiktaş, hem zirveyi hem de alt sıraları yakından ilgilendiren karşılaşmaya, sakat olan Ndidi, Agbadou ve Trossard’dan yoksun çıkacak. Sakatlıktan yeni çıkan Vlahovic, kulübede görev bekleyecek.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/volkan-demirel-5-6-transferle-lige-tutunabiliriz-43414337">Volkan Demirel: &#x27;5-6 transferle lige tutunabiliriz!&#x27;</a>
-<p>Gaziantep FK Teknik Direktörü Volkan Demirel, Beşiktaş karşılaşmasının ardından mağlubiyeti değerlendirdi.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/hyeon-gyu-ohtan-tarihe-gecen-cikis-cenk-tosundan-sonra-bir-ilk-43414266">Hyeon-gyu Oh&#x27;tan tarihe geçen çıkış! Cenk Tosun&#x27;dan sonra bir ilk</a>
-<p>Beşiktaş&#x27;ın Gaziantep FK&#x27;yı 3-1 mağlup ettiği karşılaşmaya Hyeon-gyu Oh damga vurdu. Oyuna sonradan dahil olan Güney Koreli golcü, 4 dakika içinde attığı iki golle galibiyeti getirdi ve Cenk Tosun&#x27;un ardından bir ilki başardı.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/vincenzo-italiano-boyle-devam-etmemiz-gerekiyor-dogru-yoldayiz-43414340">Vincenzo Italiano: &#x27;Böyle devam etmemiz gerekiyor, doğru yoldayız&#x27;</a>
-<p>Beşiktaş Teknik Direktörü Vincenzo Italiano, Gaziantep FK&#x27;yı 3-1 mağlup ettikleri maçın ardından konuştu.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/pubg-mobile-dunya-sampiyonasi-espor-muzik-ve-eglence-dunyasini-istanbulda-bulusturdu-43414265">PUBG Mobile Dünya Şampiyonası espor, müzik ve eğlence dünyasını İstanbul’da buluşturdu</a>
-<p>Toplam 3 milyon dolarlık ödül havuzuna sahip 2026 PUBG MOBILE Dünya Şampiyonası (PMGC), 11-13 Aralık tarihlerinde dünyanın en iyi 16 takımını, uluslararası sanatçıları ve içerik üreticilerini İstanbul’da bir araya getirdi. Karşılaşmalar 20’den fazla dilde canlı olarak yayımlanırken Türkiye’nin 11 şehrinde düzenlenen izleme etkinliklerine binlerce oyunsever katıldı. Dünyanın dört bir yanından espor tutkunlarını İstanbul’da buluşturan şampiyonayı her gün 10 binin üzerinde, üç gün boyunca ise toplam 31.800 kişi yerinde takip etti.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/sporarena/manchester-citynin-kural-ihlali-davasinda-temyiz-sureci-basliyor-43414078">Manchester City&#x27;nin kural ihlali davasında temyiz süreci başlıyor</a>
-<p>İngiltere Premier Lig ekibi Manchester City&#x27;nin, mali kuralları ihlal etmekten suçlu bulan bağımsız komisyon kararına yaptığı temyiz başvurusunun duruşmaları başkent Londra&#x27;da bugün başlıyor.</p><span class="src">Kaynak: Hürriyet Spor</span></div>
-<h2>DÜNYA SPORU</h2>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/vakifbank-5inci-kez-dunya-sampiyonu-1755386">Vakıfbank 5&#x27;inci kez Dünya Şampiyonu</a>
-<p>Voleybol Kadınlar Dünya Kulüpler Şampiyonası&#x27;ndaki Türk finalinde Eczacıbaşı Peron İstanbul&#x27;u 3-0 mağlup eden VakıfBank, 5&#x27;inci defa ipi göğüsledi.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/trabzonspordan-hakem-tepkisi-1-0dan-sonra-ilginc-kararlar-verdi-canimiz-yandi-1755365">Trabzonspor’dan hakem tepkisi. “1-0’dan sonra ilginç kararlar verdi. Canımız yandı”</a>
-<p>Abdullah Buğra Taşkınsoy’un yönetimini eleştiren Trabzonsporlu futbolcular, yenilgiye rağmen de lig yarışında iddialarının sürdüğünü vurguladılar.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/galeri-golculer-konustu-oh-taraftar-icin-oynadim-vlahovic-besiktasta-mutluyum-yazilanlar-onemsiz-1755518">Golcüler konuştu. Oh: “Taraftar için oynadım, Vlahovic: “Beşiktaş’ta mutluyum. Yazılanlar önemsiz”</a>
-<p>Beşiktaş’a 3 puanı getiren golleri atan Hyeon-Gyu Oh ve Dusan Vlahovic maçın ardından açıklamalar yaptı.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/galeri-reis-yenilgiyi-onemsemedi-elbette-canimiz-yanacak-ama-ayaga-kalkabilmek-icin-onumuzde-maclar-var-1755372">Reis yenilgiyi önemsemedi. &quot;Elbette canımız yanacak ama ayağa kalkabilmek için önümüzde maçlar var.&quot;</a>
-<p>Trabzonspor Teknik Direktörü Thomas Reis, &quot;Ceza sahası içinde Fenerbahçe&#x27;ye direnemedik, kolay goller yedik. Başarılı giden serimiz bozuldu, şimdi yenisine başlama zamanı&quot; dedi.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/galeri-manchester-citynin-avukati-kulubu-kurtaracagindan-emin-panige-gerek-yok-1755512">Manchester City’nin avukatı kulübü kurtaracağından emin. “Paniğe gerek yok”</a>
-<p>Premier Lig’de Manchester City davasında temyiz süreci bugun başlarken, kulübün avukatı Lord Pannick KC, suçlamaları kulüp lehine bozacağından emin olduğunu vurguladı.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/galeri-muriqiden-taraftara-penalti-gol-kacirabilirim-ama-fenerbahce-icin-mucadeleden-kacmam-1755370">Muriqi’den taraftara. “Penaltı, gol kaçırabilirim ama Fenerbahçe için mücadeleden kaçmam”</a>
-<p>Fenerbahçeli taraftarların tepkisini anladığını söyleyen Vedat Muriqi, &quot;İmza atarken de söyledim. Gol kaçırabilirim ama Fenerbahçe için mücadeleden asla vazgeçmem&quot; diye konuştu.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/fenerbahcenin-ingiliz-anahtarlari-mason-greenwoodarchie-brown-1755364">Fenerbahçe’nin İngiliz anahtarları: Mason Greenwood&amp;Archie Brown</a>
-<p>Fenerbahçe&#x27;nin iki İngiliz yıldızı Mason Greenwood ve Archie Brown, sarı-lacivertli formayla 2026-2027 sezonunda hücum hattına yaptıkları skor katkısıyla dikkat çekiyor.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/galeri-eski-fenerbahceli-futbolcunun-basina-gelmisti-unlu-kaleciyi-de-rehin-alip-ellerini-bagladilar-1755498">Eski Fenerbahçeli futbolcunun başına gelmişti, ünlü kaleciyi de rehin alıp ellerini bağladılar</a>
-<p>Dünya futbolunda heyecan tüm hızıyla sürerken, futbolcuların özel yaşamında başına gelen olaylar da artarak devam ediyor.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/galeri-fenerbahceden-ayrilmisti-anderson-talisca-sov-yapiyor-1755481">Fenerbahçe&#x27;den ayrılmıştı, Anderson Talisca şov yapıyor</a>
-<p>Yaz transfer döneminde yabancı sınırı nedeniyle Fenerbahçe&#x27;den gönderilen Anderson Talisca, Al-Jazira&#x27;da gollerine devam ediyor.</p><span class="src">Kaynak: NTV Spor</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/sporskor/fenerbahce-tarfin-hapoel-tel-aviv-maci-ne-zaman-saat-kacta-ve-hangi-kanalda-basketbol-avrupa-ligi-1755475">Fenerbahçe Tarfin-Hapoel Tel Aviv maçı ne zaman, saat kaçta ve hangi kanalda? Basketbol Avrupa Ligi</a>
-<p>Euroleague&#x27;de heyecan 5. çift maç haftasıyla sürüyor. Türkiye&#x27;yi Euroleague&#x27;de temsil eden Fenerbahçe Tarfin, bu hafta İsrail ekibi Hapoel Tel Aviv ile karşı karşıya gelecek. Peki, Fenerbahçe Tarfin-Hapoel Tel Aviv maçı ne zaman, saat kaçta ve hangi kanalda?</p><span class="src">Kaynak: NTV Spor</span></div>
-<h2>MAGAZİN</h2>
-<div class="item"><a href="https://www.sozcu.com.tr/daha-17-dizisinin-sevilen-oyuncusu-helin-elveren-in-yeni-projesi-belli-oldu-p389541">Daha 17 dizisinin sevilen oyuncusu Helin Elveren&#x27;in yeni projesi belli oldu</a>
-<p>Kanal D ekranlarında yayınlanan Daha 17 dizisiyle dikkat çeken Helin Elveren, yeni projesiyle beyazperdeye hazırlanıyor....</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/selami-sahin-in-uc-konseri-birden-iptal-edildi-p389202">Selami Şahin&#x27;in üç konseri birden iptal edildi: Sağlık durumuyla ilgili açıklama yapıldı</a>
-<p>Usta sanatçı Selami Şahin&#x27;in aralık ayında gerçekleştirmesi planlanan üç konseri iptal edildi. Bülent Ersoy&#x27;la aynı sahn...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/yesilcam-a-damgasini-vuran-oyuncu-hulya-kocyigit-e-surpriz-dogum-gunu-torunlarindan-sevgi-gosterisi-p389496">Yeşilçam&#x27;a damgasını vuran oyuncu Hülya Koçyiğit&#x27;e sürpriz doğum günü: Torunlarından sevgi gösterisi</a>
-<p>Yeşilçam&#x27;ın usta oyuncusu Hülya Koçyiğit, 79&#x27;uncu yaşını ailesiyle birlikte kutladı. Torunu Neslişah Alkoçlar ve küçük t...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/kurtlar-vadisi-nin-sevilen-oyuncusunun-tiktok-takipcilerinden-istegi-sasirtti-p389485">Kurtlar Vadisi&#x27;nin sevilen oyuncusunun Tiktok takipçilerinden isteği şaşırttı</a>
-<p>Kurtlar Vadisi’nde “Nevzat” karakterini canlandıran 53 yaşındaki Nevzat Yakışırboy, TikTok’ta canlı yayınlar yapmaya baş...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/sevilen-oyuncu-tuzlu-kahve-ye-veda-etti-beklenmedik-ayrilik-p389392">Sevilen oyuncu Tuzlu Kahve&#x27;ye veda etti: Ayrılığı bu sözlerle duyurdular</a>
-<p>Eda Ece, Şevval Sam, Binnur Kaya ve Nebahat Çehre&#x27;nin başrollerini paylaştığı Tuzlu Kahve dizisinde beklenmedik bir geli...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/uzak-sehir-den-ayrilan-oyuncunun-yeni-dizisi-belli-oldu-p389139">Uzak Şehir&#x27;den ayrılan oyuncunun yeni dizisi belli oldu</a>
-<p>Uzak Şehir&#x27;de Meryem&#x27;in belalı eşini canlandıran oyuncunun yeni dizisi belli oldu. Reyting rekortmeni dizide Feyyaz kara...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/vahide-percin-in-yeni-dizisinde-taslar-yerinden-oynadi-centilmen-dizisinin-adi-bile-degisti-p389146">Vahide Perçin&#x27;in yeni dizisinde taşlar yerinden oynadı: Centilmen dizisinin adı bile değişti</a>
-<p>MF Yapım&#x27;ın merakla beklenen yeni dizisinde isim değişikliğine gidildi. Kod adı “Centilmen” olan projenin hem adı hem de...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/oktay-kaynarca-nin-yeni-dizisinde-planlar-degisti-bu-hafta-baslamasi-bekleniyordu-ertelendi-p389151">Oktay Kaynarca&#x27;nın yeni dizisinde planlar değişti: Bu hafta başlaması bekleniyordu, ertelendi</a>
-<p>Oktay Kaynarca, Fahriye Evcen ve Caner Cindoruk&#x27;u buluşturan Hamal dizisinin yayın tarihiyle ilgili yeni bir iddia günde...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/unlu-isimler-tek-tek-takipten-cikti-enis-arikan-sessizligini-bozdu-p389210">Ünlü isimler tek tek takipten çıktı: Enis Arıkan sessizliğini bozdu</a>
-<p>GQ Türkiye ödül töreninde yaşanan mikrofon krizi, Enis Arıkan için de beklenmedik bir tartışmaya dönüştü. Mabel Matiz&#x27;in...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<h2>EĞİTİM &amp; SAĞLIK</h2>
-<div class="item"><a href="https://www.ntv.com.tr/saglik/galeri-iyilestim-derken-yeniden-hasta-olabilirsiniz-3-nedeni-var-1755477">İyileştim derken yeniden hasta olabilirsiniz. 3 nedeni var</a>
-<p>Havaların soğumasıyla birlikte hastalıklar da arttı. Uzmanlara göre İlk hastalığın belirtileri tamamen geçmeden vücutta ikinci bir enfeksiyon başlayabilir.</p><span class="src">Kaynak: NTV Sağlık</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/saglik/galeri-c-vitamini-deposu-tezgaha-cikti-satislar-yukseldi-kendi-kucuk-ama-faydasi-buyuk-1755437">C vitamini deposu tezgaha çıktı, satışlar yükseldi. Kendi küçük ama faydası büyük</a>
-<p>Pazar tezgahında yerini alan C vitamini deposu kamkat meyvesi, farklı aroması ve kabuğuyla birlikte tüketilebilmesi nedeniyle vatandaşların ilgisini çekiyor.</p><span class="src">Kaynak: NTV Sağlık</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/egitim/ogretmen-adaylarinin-akademi-basvurusu-icin-15-aralik-son-gun-43413832">Öğretmen adaylarının Akademi başvurusu için 15 Aralık son gün</a>
-<p>Milli Eğitim Akademisinde hazırlık eğitimine alınacak 15 bin öğretmen adayı için başvurular 15 Aralık’ta sona erecek.</p><span class="src">Kaynak: Hürriyet Eğitim</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/yerel-haberler/izmir/dunya-egitimine-damgasini-vurdu-43413867">Dünya eğitimine damgasını vurdu</a>
-<p>Bergama’da yaşayan 16 yaşındaki Taha Arben Vurgun, geliştirdiği erişilebilir eğitim projesiyle 14 ülkede 9 bin 200’den fazla çocuğun hayatına dokunarak uluslararası eğitim sahnesinde Türkiye’nin adını duyurdu.</p><span class="src">Kaynak: Hürriyet Eğitim</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/egitim/ingilizce-ogrenmenin-psikolojisi-43413408">İngilizce öğrenmenin psikolojisi</a>
-<p>İngilizce öğrenirken öğrenciler yapay zekâ araçlarını hangi amaçlarla kullanıyor? Yapay zekâyı daha etkin kullanan öğrenciler İngilizce öğrenme süreçlerinde daha özerk mi? Uluslararası System dergisinde yayımlanan araştırmamız, bu sorulara yanıt arayarak yabancı dil olarak İngilizce öğrenen Türk öğrencilerin yapay zekâ ile etkileşimlerini dört farklı profilde ortaya koydu. Araştırma kapsamında ayrıca öğrencilerin İngilizce konuşma ve yazma becerilerinde yapay zekâ kullanım amaçlarını ölçen yeni bir ölçek geliştirildi.</p><span class="src">Kaynak: Hürriyet Eğitim</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/saglik/galeri-uzmani-saatte-en-az-5-kez-dis-ortam-havasiyla-degismelidiyerek-uyardiviruslere-davetiye-cikariyor-1755280">Uzmanı &quot;Saatte en az 5 kez dış ortam havasıyla değişmeli&quot;diyerek uyardı.Virüslere davetiye çıkarıyor</a>
-<p>Kış mevsiminin gelmesiyle birlikte soğuk havadan korunmak amacıyla kapı ve pencerelerin kapatılması, kapalı alanlarda grip, COVID-19 ve diğer solunum yolu virüslerinin bulaşma riskini artırıyor.</p><span class="src">Kaynak: NTV Sağlık</span></div>
-<div class="item"><a href="https://www.ntv.com.tr/saglik/galeri-ilac-icmek-istemeyen-solugu-orada-aliyorbir-bardak-veriyoruz-iyilestiriyoruz-1755288">İlaç içmek istemeyen soluğu orada alıyor.&quot;Bir bardak veriyoruz, iyileştiriyoruz&quot;</a>
-<p>Kocaeli&#x27;de kış aylarının gelmesi ve salgın hastalıkların artmasıyla birlikte vatandaşlar, çözümü doğal yollarda aramaya başladı.</p><span class="src">Kaynak: NTV Sağlık</span></div>
-<h2>KALAN EN İYİ HABERLER</h2>
-<div class="item"><a href="https://www.hurriyet.com.tr/kelebek/magazin/torunlarinin-cocuklarini-gordu-efsane-oyuncu-101inci-yasini-kutladi-43413378">Torunlarının çocuklarını gördü… Efsane oyuncu 101’inci yaşını kutladı!</a>
-<p>Sinemanın ve televizyon ekranlarının yıldız ismi dün 101. yaş gününü kutladı. Efsane oyuncunun doğum günü pozunu genç eşi sosyal medya hesabından paylaştı…</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/cinde-deprem-felaketi-en-az-39-kisi-hayatini-kaybetti-43413359">Çin&#x27;de deprem felaketi! En az 62 kişi hayatını kaybetti</a>
-<p>Çin&#x27;in kuzeybatısında meydana gelen 5.8 büyüklüğündeki depremde en az 62 kişi yaşamını yitirirken 90 kişi yaralandı. Kar yağışının etkili olduğu dağlık bölgelerde ekipler, yıkılan binaların enkazında mahsur kalan 41 kişiyi kurtarmak için çalışmalarını sürdürüyor.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/kelebek/hayat/derin-besikcioglu-kaan-abi-cocuklugumu-bilir-43413372">Derin Beşikçioğlu: Kaan Abi çocukluğumu bilir</a>
-<p>Derin Beşikçioğlu ilk kez tek kişilik bir oyunla izleyici karşısına çıktı.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/kelebek/hayat/zehra-cilingiroglundan-nisan-aciklamasi-43413366">Zehra Çilingiroğlu&#x27;ndan nişan açıklaması</a>
-<p>Zehra Çilingiroğlu ve Mürsel Kaya önceki akşam Yeniköy’de bir mekândan çıkarken görüntülendi.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://shiftdelete.net/github-saldirisi-son-rapor-4300-depo-ghes-imza-anahtari">GitHub saldırısında çalınan depo sayısı arttı</a>
-<p>Saldırının kaynağı, bir çalışanın bilgisayarında otomatik güncellenen zararlı bir VS Code eklentisi oldu. GHES yöneticilerinin imza anahtarını yenilemesi gerekiyor.</p><span class="src">Kaynak: ShiftDelete</span></div>
-<div class="item"><a href="https://www.milliyet.com.tr/ekonomi/deprem-konutlarinda-yuzde-74-indirim-icin-sure-uzatiliyor-7721129">Deprem konutlarında yüzde 74 indirim için süre uzatılıyor</a>
-<p>AYŞEGÜL KAHVECİOĞLU / Ankara - Bakan Şimşek, bakanlığının 2027 bütçe görüşmelerinde deprem bölgesinde inşa edilen afet konutları ve iş yerleri için uygulanan yüksek oranlı peşin ödeme indirimiyle ilgili dikkat çeken bir açıklama yaptı. Milletvekillerinden gelen, hak sahiplerinin yararlandığı yüzde 74’lük konut ve yüzde 48’lik iş yeri indiriminin süresinin uzatılması talebine yanıt veren Şimşek, “Süre uzatımını düşünüyoruz” dedi. Peşin ödeme Uygulama kapsamında deprem bölgesindeki hak sahiplerine konut borçlarını peşin ödemeleri halinde yüzde 74 indirim sağlanıyor. İş yerlerinde ise indirim oranı yüzde 48 olarak uygulanıyor. Örneğin borçlandırma tutarı 1 milyon 861 bin TL olarak hesaplanan bir konutta, yüzde 74 indirim sonrasında hak sahibinin ödeyeceği tutar yaklaşık 484 bin TL oluyor. Taksitli ödeme seçeneğinde ise konut teslim tarihinden itibaren 2 yıl ödemesiz, ardından 18 yıl vadeli faizsiz ödeme imkânı bulunuyor.</p><span class="src">Kaynak: Milliyet Magazin</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/g20de-erdogana-ayrilan-yer-dunya-basininda-yanki-uyandirdi-o-karenin-ardindaki-diplomatik-sembolizm-43414293">G20&#x27;de Erdoğan&#x27;a ayrılan yer dünya basınında yankı uyandırdı! &#x27;O&#x27; karenin ardındaki diplomatik sembolizm</a>
-<p>G20 Liderler Zirvesi&#x27;nde aile fotoğrafı çekimi sırasında Cumhurbaşkanı Recep Tayyip Erdoğan&#x27;ın ABD Başkanı Donald Trump ve Çin Devlet Başkanı Şi Cinping ile yan yana yer alması dünya basınının gündemine oturdu. Dış basın, Erdoğan&#x27;ın Trump ve Şi ile pozlarını manşetlerine taşırken zirvedeki oturma düzeninin diplomatik anlamına dikkat çekti.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/kelebek/televizyon/filistine-destek-43413374">Filistin’e destek</a>
-<p>TRT 1’de yayınlanan “Gönül Dağı” dizisinin oyuncuları, Filistin’de yaşanan drama dikkat çekmek amacıyla özel bir video hazırladı.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/kelebek/hayat/aglatan-surpriz-43413360">Ağlatan sürpriz</a>
-<p>D-Smart’ta yayınlanan “Alp’in Sahası” programına konuk olan Pascal Nouma çocuklarından gelen sürpriz videoyla duygusal anlar yaşadı.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://shiftdelete.net/azure-kesintisi-depolama-indigo-ucus-iptal">Microsoft Azure kesintisi havayolu seferlerini de vurdu</a>
-<p>Microsoft Azure&#x27;daki depolama kesintisi dokuz saati aştı. Sanal makineler ve veritabanları etkilenirken Hindistan&#x27;da IndiGo bazı seferlerini iptal etti.</p><span class="src">Kaynak: ShiftDelete</span></div>
-<h2>EN EĞLENCELİ</h2>
-<div class="item"><a href="https://www.sozcu.com.tr/16-seritli-kopru-icin-nehrin-uzerine-1900-tonluk-yuruyus-yolu-kurdular-p389626">16 şeritli köprü için nehrin üzerine 1900 tonluk yürüyüş yolu kurdular</a>
-<p>Çin&#x27;de tamamlandığında beş dünya rekoruna imza atması beklenen 16 şeritli Shiziyang Köprüsü&#x27;nün inşaatında önemli bir aş...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/cin-fuzyon-reaktorunu-5-5-saat-calistirarak-dunya-rekoru-kirdi--214188">Çin, füzyon reaktörünü 5,5 saat çalıştırarak dünya rekoru kırdı</a>
-<p>Çin&#x27;de geliştirilen HH70 tokamak füzyon reaktörü, plazmayı 5,5 saat boyunca kararlı tutarak dünya rekoru kırdı. Böylece Japonya&#x27;nın 23 yıllık rekoru geride bırakıldı.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/avengers-doomsday-ve-dune-3-birlikte-rekora-kosuyor--214190">Avengers: Doomsday ve Dune 3 birlikte rekora koşuyor: İki günde 1 milyar dolar!</a>
-<p>Barbenheimer&#x27;dan sonra Dunesday de sinema salonlarını rekora taşıyacak gibi duruyor. Aynı gün vizyona girecek olan Avengers: Doomsday ve Dune 3&#x27;e yönelik ilk tahminler oldukça umut verici.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.milliyet.com.tr/gundem/bakan-yumaklidan-kirsal-kalkinma-yatirim-programi-aciklamasi-2027de-5-kategoride-yeni-vizyon-7721737">Bakan Yumaklı&#x27;dan &#x27;Kırsal Kalkınma Yatırım Programı&#x27; açıklaması: 2027&#x27;de 5 kategoride yeni vizyon!</a>
-<p>Tarım ve Orman Bakanı İbrahim Yumaklı, TBMM Genel Kurulu&#x27;nda Tarım ve Orman Bakanlığının 2027 yılı bütçesinin sunumunu yaptı. Tarım sektörünün küresel ölçekte birbiriyle bağlantılı şoklar, gerilimler ve iklim şartlarının etkisiyle kırılgan bir hale geldiğini ifade eden Yumaklı, bu nedenle kurumsal kapasitelerini ve tüm imkanlarını, verimli ve kaliteli bir üretimin sürekliliğini sağlamak, doğal kaynakları korumak ve krizlere dayanıklı bir gıda sistemi oluşturmak için kullandıklarını söyledi. Türkiye&#x27;nin tarımsal hasılada Avrupa&#x27;da birinci, dünyada 7. sırada yer alarak güçlü konumunu sürdürdüğünü ifade eden Yumaklı, &quot;Tarımsal hasılamızı 2002&#x27;den bu yana 2,7 kat artırarak, bu yıl 90 milyar doların üzerine çıkaracağız.&quot; diye konuştu. Bakan Yumaklı, ihracatın 2026 yılında 33 milyar dolarla yeni bir rekor kırmasını beklediklerini vurgulayarak, &quot;Son 24 yılda tarım ve gıda ürünlerinde dış ticaret fazlamız 118,4 milyar dolardır. 185 ülkeye 2 bin 226 çeşit ürün ihraç ediyoruz. Bugün gururla ifade etmek isterim ki ülkemiz, tarım ve gıda ürünlerinde net ihracatçı bir ülke konumundadır.&quot; ifadelerini kullandı. İlginizi Çekebilir Üretim planlamasını hayata geçirdikleri son 3 yıl içinde kayıtlı çiftçi sayısının 2,4 milyona, ÇKS&#x27;ye kayıtlı alanın 174 milyon dekara, kayıtlılık oranının da yüzde 73&#x27;e çıktığını belirten Yumaklı, desteklerden yararlanan kadın ve genç üretici sayısını da önemli oranda artırdıklarını aktardı. Bu yıl iklim koşulları, planlı üretim ve sağladıkları desteklerin de katkısıyla verimli bir sezon geçirdiklerinin altını çizen Yumaklı, &quot;Yıl sonu itibarıyla tarla bitkilerinde 78,6 milyon ton, meyvede 31,5 milyon ton, sebzede 33 milyon ton olmak üzere toplam 143,1 milyon tonla tarihimizin en yüksek üretimini bekliyoruz.&quot; şeklinde konuştu. Üretim planlamasını, hayvancılık politikalarının da temel unsuru olarak ele aldıklarını, kırmızı et, süt ve beyaz eti, stratejik ürünler olarak planlamaya dahil ettiklerini bildiren Bakan Yumaklı, üretim planlamasının başlangıcı olan 2024 yılından bu yana ülke genelinde büyükbaş varlığını 17,8 milyona, küçükbaş varlığını 60,8 milyona ulaştırdıklarını kaydetti. &quot;BUGÜNE KADAR 102 BİN PROJEYE 271,4 MİLYAR LİRA DESTEK VERDİK&quot; Bakan Yumaklı, kırsalda refahı ve istihdamı artırmak için yatırım programı ve finansman araçlarını sonuç odaklı bir yaklaşımla kullandıklarını dile getirerek, &quot;20 yıldır kesintisiz devam eden tüm kırsal kalkınma programlarımızda bugüne kadar 102 bin projeye günümüz fiyatlarıyla 271,4 milyar lira destek verdik. Bu yatırımların istihdam karşılığı 290 bindir.&quot; diye konuştu. Kırsal kalkınma yatırım programı kapsamında bu yıl 12,7 milyar liralık yeni bir destek paketi açıkladıklarını ve 5 bin 239 projeye, yüzde 50 ila yüzde 70 oranında destek verdiklerini belirten Yumaklı, sözlerini şöyle sürdürdü: &quot;Kırsal Kalkınma Yatırım Programı&#x27;nı 2027 yılı için yeni bir vizyonla kurguladık. Önümüzdeki yıldan itibaren 5 kategori olarak uygulayacağız: aile işletmeleri, genç girişimcilik, teknoloji ve inovasyon, su verimliliği ve büyük ölçekli yatırımlar. Buradaki bütçe dağılımı yüzde 30&#x27;u aile işletmeleri, yüzde 20&#x27;si genç girişimciler, yüzde 50&#x27;si işletme modernizasyonu, teknoloji yatırımları ve diğerleri olacak.&quot; Kırsal kalkınmada ikinci ana programları olan IPARD ile üretimden işlemeye, depolamadan pazarlamaya uzanan değer zincirinin tamamını desteklemeye gayret ettiklerini anlatan Yumaklı, &quot;2024 yılında başlattığımız IPARD 3 programında şu ana kadar açıklanan 514 milyon avroluk hibe çağrısı oldu. İnşallah yıl bitmeden 52 milyon avroluk yeni bir paketi daha ilana çıkacağız.&quot; dedi. Finansman yükünün ortalama yüzde 70&#x27;ini devletin karşıladığı sübvansiyonlu kredilere devam ettiklerini aktaran Yumaklı, &quot;Bu yıl şu ana kadar 917 bin 364 üreticimize 764 milyar lira sübvansiyonlu kredi kullandırdık. Bunun yüzde 29&#x27;u genç ve kadınlar. Kredilerin sübvansiyon maliyeti için 2026 yılında ayırdığımız 270 milyar lirayı, 2027 yılında 325 milyar liraya yükselttik.&quot; ifadelerini kullandı. Yumaklı, su ve sulama altyapısının geliştirilmesi için son 24 yılda 4,9 trilyon liralık yatırım yaptıklarını söyledi. Bakan Yumaklı, gelecek yıl 11 organize tarım bölgesinde daha üretime geçmeyi planladıklarını, ayrıca tarımsal araştırma ve geliştirmeye, gen kaynaklarının korunmasına, iklime dayanıklı çeşitlere ve teknoloji yatırımlarına da hız verdiklerini, verimliliği artıracak yeni teknolojilerin geliştirilmesini ve üretim süreçlerine entegrasyonunu önemsediklerini dile getirdi. Üreticinin emeğini korumak için KİT&#x27;ler aracılığıyla ürün alım ve piyasa düzenleme faaliyetlerini sürdürdüklerini anlatan Yumaklı, TMO aracılığıyla bu yıl 12,7 milyon tonla rekor ürün alımına ulaştıklarını, ÇAYKUR&#x27;un üreticiden 741 bin ton yaş çay alımı yaptığını, TÜRKŞEKER&#x27;in de 14 fabrikasında yaklaşık 936 bin ton şeker ürettiğini bildirdi. Üreticileri risklere karşı koruyan TARSİM&#x27;de poliçe prim bedelinin yüzde 70&#x27;ine kadarını devletin üstlendiğini kaydeden Yumaklı, &quot;Halihazırda 9 meyvenin dahil olduğu temel sigorta paketine 2027 yılında 16 ürün daha ekliyoruz. Tekirdağ&#x27;da başladığımız Parsel Bazlı Verim Sigortasını, gelecek yıl Kayseri ve Şanlıurfa&#x27;da, akabinde tüm illerimizde uygulayacağız.&quot; şeklinde konuştu. &quot;GÜVENİLİR GIDA BİZİM KIRMIZI ÇİZGİMİZ&quot; Tarım ve Orman Bakanı Yumaklı, &quot;Güvenilir gıda bizim kırmızı çizgimizdir&quot; anlayışıyla gıda zincirinin her halkasında denetimleri sürdürdüklerini belirterek, şunları kaydetti: &quot;Her yıl 1,3 milyonun üzerinde gıda kontrolü gerçekleştiriyoruz. Gıda Kodeksinde yaptığımız düzenlemelerle etiketlerde şeffaflığı artırdık ve yanıltıcı görsellerin kullanımını yasakladık. Son dönemde, denetim süreçlerimizi dijital uygulamalarla daha da güçlendirdik. Güvenilir Gıda mobil uygulamasıyla vatandaşlarımız karşılaştıkları uygunsuzlukları artık bize hızla ulaştırıyor. Özellikle pestisit kullanımının azaltılması için hangi üründe, ne kadarlık alanda, ne kadar dozda zirai ilaç kullanılacağını belirleyen B-Reçete sistemini geliştirdik.&quot; Ormanların korunması ve geliştirilmesi için çalışmaları kararlılıkla sürdürdüklerini vurgulayan Yumaklı, bu yıl yaklaşık 600 milyon fidanı ve tohumu toprakla buluşturduklarını söyledi. Yumaklı, Türkiye&#x27;nin ağaçlandırmada Avrupa&#x27;da ilk sırada yer aldığına, dünyada ise 3. sıraya yükseldiğine dikkati çekti. Yumaklı, orman yangınlarına ilişkin şu bilgileri paylaştı: &quot;Bu yıl yangınları önlemede ilk kez yapay zeka destekli risk tahmin sistemini kullandık. Çok da etkili oldu. Ormanlarımızı 14 insansız hava aracı ve 776 kuleden 24 saat gözetliyoruz. Orman yolu uzunluğumuz 248 bin kilometreye çıktı. 4 bin 852 yangın havuzu inşa ettik. Ama bunlar sadece yangın zamanında değil onun dışında ekosistemin faydalanması için hazır duruyor. Orman kahramanı sayımız 28 bine, gönüllü sayımız 142 bine ulaştı.&quot; Bu yıl 2021-2025 yıllarının ortalamasına göre orman yangını sayısının yüzde 27, yanan alan miktarının da yüzde 56 azaldığını belirten Yumaklı, yanan orman alanlarını, takip eden yıl sonuna kadar rehabilite ettiklerini, &quot;yangının külünü, bir yıl dolmadan yeşile çevirdiklerini&quot; belirtti. Yumaklı, &quot;Bir milletvekilimiz &#x27;Yanan ormanlar imara açılıyor&#x27; dedi. Buradan açıkça tekrar ediyorum: Bu Anayasal bir konudur. Yangınla veya herhangi bir şekilde zarar görmüş hiçbir orman alanı tekrar herhangi başka bir konuda kullanıma konu olamaz, yeşillendirilmek, ağaçlandırılmak zorundadır.&quot; diye konuştu. Tarım ve Orman Bakanlığının 2027 yılı bütçe teklifinin 760 milyar 597 milyon lira olduğunu aktaran Yumaklı, &quot;Bu kaynakla daha güçlü üretim, daha güvenilir gıda, daha iyi bir çevre hedefiyle tarım, orman, su ve balıkçılık sektörümüzü geleceğe taşıyacağız.&quot; değerlendirmesinde bulundu. Bakan Kurum’dan, ‘Nerede bu toki konutları?’ diyen milletvekiline sert yanıt: Geleceksin sahaya bakacaksın &#x27;Barbie Kaymakam&#x27; olarak tanınıyordu: Vali Yardımcısı Tuğçe Orhan&#x27;dan torpil iddialarına belgeli yanıt</p><span class="src">Kaynak: Milliyet Magazin</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/masterchef-yarismacisi-siyasete-atildi-iste-katildigi-parti-p389584">MasterChef yarışmacısı siyasete atıldı: İşte etkinliğine katıldığı parti</a>
-<p>MasterChef yarışmacılarından Gamze Tosun siyasete atıldı. Tosun, sosyal medya hesabından MHP etkinliğine katıldığı anlar...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/euro-ncap-tarihine-gecti-mercedes-benz-vle-den-rekor-sonuc--214185">Euro NCAP tarihine geçti: Mercedes-Benz VLE&#x27;den rekor sonuç</a>
-<p>Mercedes-Benz&#x27;in elektrikli minivanı VLE, Euro NCAP&#x27;in 2026 güvenlik testlerinde çarpışma önleme performansıyla tüm zamanların rekorunu kırdı. Araç beş yıldızlı güvenlik derecesi elde etti.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/42-saat-icinde-internet-kapanacak-dedi-saatler-sonra-kuresel-kesintiler-basladi-p389532">&#x27;42 saat içinde internet kapanacak&#x27; dedi: Saatler sonra küresel kesintiler başladı</a>
-<p>X platformundaki bir mizah hesabından yapılan paylaşımın hemen ardından Microsoft, Meta ve çeşitli bankacılık sistemleri...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/survivor-2027-yarismacilari-belli-oldu-acun-ilicali-kadrodaki-8-ismi-acikladi-p389563">Survivor 2027 yarışmacıları belli oldu: Acun Ilıcalı kadrodaki 8 ismi açıkladı</a>
-<p>Survivor 2027 için geri sayım sürerken Acun Ilıcalı&#x27;dan yeni sezonla ilgili dikkat çeken açıklama geldi. Seyirci oylamas...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/kelebek/hayat/asenadan-romantik-paylasim-kocamla-keyfimiz-yerinde-43413449">Asena&#x27;dan romantik paylaşım! &#x27;Kocamla keyfimiz yerinde&#x27;</a>
-<p>Oryantal Asena, sevgilisi Kani Kudu ile birlikte çekilen eğlenceli videosunu sosyal medya hesabından paylaştı. Sevgilisine “kocam” diye seslenen Asena’nın mutluluk dolu sözleri dikkat çekti.</p><span class="src">Kaynak: Hürriyet</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/baba-yadigari-35-yillik-yelegi-giydi-ibrahim-tatlises-ten-ido-ya-duygulandiran-mesaj-p389453">Baba yadigarı 35 yıllık yeleği giydi: İbrahim Tatlıses&#x27;ten İdo&#x27;ya duygulandıran mesaj</a>
-<p>İdo Tatlıses, Kıbrıs konserinde babası İbrahim Tatlıses&#x27;in yaklaşık 35 yıl önce giydiği yelekle sahneye çıktı. Baba yadi...</p><span class="src">Kaynak: Sözcü Magazin</span></div>
-<h2>EN İLGİNÇ</h2>
-<div class="item"><a href="https://www.milliyet.com.tr/ekonomi/emekli-zammina-refah-payi-eklenmeli-7721132">‘Emekli zammına refah payı eklenmeli’</a>
-<p>Akçay, TBMM Genel Kurulu’nda Hazine ve Maliye Bakanlığı’nın 2027 bütçe görüşmelerinde yaptığı konuşmada, ekonomiye ilişkin değerlendirmelerde bulundu. Akçay, “Makroekonomik göstergelerdeki olumlu seyre karşı vatandaşlarımızın mutfağındaki yangını ve fahiş fiyat artışlarını göz ardı edemeyiz. Emeklilerimizin aylıklarındaki artışlar, emeklilerin geçim şartlarını yansıtan ayrı bir endekse göre hesaplanmalı ve bu artışlara refah payı eklenmelidir” dedi. Vatandaşların sofrasını, gıdasını, temel ihtiyaçlarını tehdit eden en önemli meselenin yüksek enflasyon ve yüksek faiz olduğunu söyleyen Akçay, “Bu durumdan en çok etkilenen başta emeklilerimiz ve dar gelirli vatandaşlarımızdır” diye konuştu. Yeniden yapılandırma Akçay, şunları söyledi: “3 Aralık’ta Resmi Gazete’de yayınlanan tazminat genel tebliği ile vergi dairesine olan borçlara yıllık yüzde 18 tecil faizi ve 72 aya varan taksit imkânı getirildi. Ayrıca 27 Kasım’da kamu alacaklarında aylık gecikme zammı yüzde 3,7’den yüzde 3,2’ye düşürüldü. Bu uygulama vatandaşı rahatlatmaya yönelik olsa da yeterli değildir. Taksitlendirmede gecikme cezaları taksitlendirilecek tutara dahil edilmektedir. Düşük faiz oranında tecil yerine düşük faizle yeniden yapılandırma yapılmalıdır. Ayrıca küçük esnafımızın BAĞKUR primi bin 200’e düşürülmelidir.” / AYŞEGÜL KAHVECİOĞLU Ankara</p><span class="src">Kaynak: Milliyet Magazin</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/sarhoslugu-bitiren-hap-43413262">Sarhoşluğu bitiren hap</a>
-<p>Çinli bilim insanları, alkolü henüz kana karışmadan parçalayarak sarhoşluğun etkilerini ve aşırı alkol tüketiminin vücutta yol açtığı hasarı azaltabilecek bir kapsül geliştirdi. İnsanlar üzerinde henüz denenmedi.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/sasirtan-isbirligi-43413265">Şaşırtan işbirliği</a>
-<p>İsrail’in Ramat Gan kentindeki hayvanat bahçesinde iki goril kardeşin, bir ağacın dalına erişmek için işbirliği yaptığı anlar bilim dünyasında heyecan yarattı.</p><span class="src">Kaynak: Hürriyet Dünya</span></div>
-<div class="item"><a href="https://shiftdelete.net/android-18-av2-video-codec-destegi">Android 18&#x27;e AV2 video desteği gelebilir</a>
-<p>Android 18 Beta 1&#x27;de AV2 video formatına ait kapalı kodlar bulundu. AV1&#x27;in halefi olan format, aynı veriyle daha net görüntü sunarak mobil yayınlardaki bulanıklığı azaltabilir.</p><span class="src">Kaynak: ShiftDelete</span></div>
-<div class="item"><a href="https://www.milliyet.com.tr/dunya/g20de-dikkat-ceken-anlar-cumhurbaskani-erdogandan-aliyev-ve-pasinyana-muhabbetiniz-iyi-7721738">G20&#x27;de dikkat çeken anlar! Cumhurbaşkanı Erdoğan&#x27;dan Aliyev ve Paşinyan&#x27;a: Muhabbetiniz iyi</a>
-<p>ABD&#x27;nin Florida eyaletine bağlı Miami kentinde 14-15 Aralık tarihlerinde düzenlenen 21. G20 Liderler Zirvesi, genel kurul oturumlarının yanı sıra liderlerin ikili ve çoklu temaslarına da sahne oldu. İlginizi Çekebilir Zirvenin düzenlendiği salonda Cumhurbaşkanı Recep Tayyip Erdoğan, Azerbaycan Cumhurbaşkanı İlham Aliyev ve Ermenistan Başbakanı Nikol Paşinyan bir araya geldi. Birbirlerini tebessümle selamlayan liderler, bir süre ayaküstü sohbet etti. Üç liderin tokalaştığı ve neşeli tavırlar sergilediği anlar kameralara yansıdı. ERDOĞAN: MUHABBETİNİZ İYİ Kafkasya&#x27;da barış ve normalleşme sürecinin gündemde olduğu dönemde gerçekleşen buluşmada liderlerin samimi tavırları dikkat çekti. Ermenistan Başbakanı Nikol Paşinyan ile Azerbaycan Cumhurbaşkanı İlham Aliyev&#x27;in sohbetine katılan Cumhurbaşkanı Erdoğan, &quot;Muhabbetiniz iyi.&quot; diyerek esprili bir yorumda bulundu. Erdoğan&#x27;ın sözlerine gülümseyerek karşılık veren Aliyev ise &quot;Arkadaş olduk.&quot; ifadelerini kullandı. Üç lider arasındaki samimi diyalog, G20 Liderler Zirvesi&#x27;nde dikkat çeken görüntüler arasında yer aldı. G20 Liderler Zirvesi başladı! Dikkat çeken kare: Zirvenin başrolünde Erdoğan,Trump ve Şi var G20&#x27;de korkutan uyarı! Finlandiya Cumhurbaşkanı süre verdi: Yapay zeka felaketi...</p><span class="src">Kaynak: Milliyet Magazin</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/microsoft-taki-acik-abd-nin-hassas-kurumlarini-vurdu--214181">Microsoft açığı yapay zekaya davetiye çıkardı: ABD’nin hassas kurumlarına sızıldı</a>
-<p>NASA, ABD Enerji Bakanlığı ve Patent Ofisi dahil yaklaşık 80 kamu kurumu, Microsoft IIS yazılımındaki güvenlik açığından yararlanan yapay zeka destekli siber saldırıların hedefi oldu.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/naim-suleymanoglu-nu-turkiye-ye-getirmisti-evinde-olu-bulundu-p389558">Naim Süleymanoğlu&#x27;nu Türkiye&#x27;ye getirmişti, evinde ölü bulundu</a>
-<p>Naim Süleymanoğlu&#x27;nun 1986 yılında Avustralya&#x27;dan Türkiye&#x27;ye getirilme sürecinde önemli rol oynayan ve Cep Herkülü&#x27;nün ö...</p><span class="src">Kaynak: Sözcü</span></div>
-<div class="item"><a href="https://www.donanimhaber.com/insansi-robot-yapay-zeka-sayesinde-315-kilogramlik-araci-itti--214187">Yeni yapay zekâ, robotların normalde kaldıramayacağı ağırlıkları kaldırmasını sağlıyor</a>
-<p>Araştırmacılar, insansı robotların donanımsal sınırlarını daha verimli kullanmasını sağlayan MuscleMan adlı bir yapay zekâ geliştirdi. Sistem, robotların sınırları zorlamasını sağlıyor.</p><span class="src">Kaynak: DonanımHaber</span></div>
-<div class="item"><a href="https://www.sozcu.com.tr/ispanyollarin-uzun-omur-corbasi-ortaya-cikti-turkiye-de-her-evde-pisiyor-p389583">İspanyolların uzun ömür çorbası ortaya çıktı: Türkiye&#x27;de her evde pişiyor</a>
-<p>İspanya’nın 100 yaşını aşan nüfusuyla ünlü bölgesinde yapılan bilimsel araştırma, uzun ömrün sırrı olan geleneksel çorba...</p><span class="src">Kaynak: Sözcü Dünya</span></div>
-<div class="item"><a href="https://www.hurriyet.com.tr/dunya/israilin-kuresel-casusluk-aginda-abd-izi-gizli-ortaklik-desifre-oldu-43414004">İsrail&#x27;in küresel casusluk ağında ABD izi! Gizli ortaklık deşifre oldu</a>
-<p>İsrail merkezli casus yazılım şirketi Intellexa&#x27;nın dünya genelinde gazetecileri ve muhalif siyasetçileri hedef alan faaliyetlerinin arkasındaki uluslararası tedarik ağı deşifre oldu. Haaretz gazetesinin araştırması, ABD&#x27;li bir şirketin sağladığı teknolojinin Washington&#x27;un yaptırımlarına rağmen casusluk faaliyetlerinde kullanılmaya devam ettiğini ortaya koydu.</p><span class="src">Kaynak: Hürriyet</span></div>
-<footer>Papix News · her sabah 08:00 · <a href="https://papixnews.com.tr/">papixnews</a></footer>
+<p>İSTANBUL Emniyet Müdürlüğü Narkotik Suçlarla Mücadele Şube Müdürlüğü ve İstihbarat Şube Müdürlüğü ekiplerinin ortak yürüttüğü çalışmada, meşrubat dağıtımında kullanılan bir nakliye kamyonuyla uyuşturucu sevkıyatı yapıldığı ihbarı üzerine araç takibe alındı.</p>
+<span class="kaynak">Hürriyet</span>
+<img class="gorsel" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f0e229a7be0d9c9faa023.jpg" alt="Meşrubat kamyonunda 131 kilo uyuşturucu" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+<h2>TÜRKİYE</h2><div class="liste">
+<a class="haber" href="https://www.sozcu.com.tr/g20-zirvesinde-gazeteciler-isyan-etti-3-dolara-trump-suyu-satiliyor-p389643">
+<div class="metin"><h3>G20 zirvesinde gazeteciler isyan etti! 3 dolara &#x27;Trump Suyu&#x27; satılıyor</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/miami-g-20-zirvesi-14-aralik-2026-p389609">
+<div class="metin"><h3>Miami&#x27;de kritik G20 Zirvesi başladı! Cumhurbaşkanı Erdoğan konuşuyor</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/kutahya-da-isitici-faciasi-82-yasindaki-yatalak-kadin-hayatini-kaybetti-p389633">
+<div class="metin"><h3>Kütahya’da ısıtıcı faciası: 82 yaşındaki yatalak kadın hayatını kaybetti</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/istanbul-15-16-17-aralik-hava-durumu-nasil-p389625">
+<div class="metin"><h3>AKOM tarih verdi! İstanbul&#x27;a &#x27;yalancı bahar&#x27; geliyor: 13 dereceye çıkacak</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/gundem/son-dakika-cumhurbaskani-erdogandan-g20-zirvesinde-onemli-aciklamalar-43414332">
+<div class="metin"><h3>Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b20437a9a7be0d9c9faa9e1.jpg" alt="Son dakika... Cumhurbaşkanı Erdoğan&#x27;dan G20 Zirvesi&#x27;nde önemli açıklamalar" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.sozcu.com.tr/barbie-kaymakam-tugce-orhan-derece-yapmis-torpil-iddialari-konusulunca-sinav-sonucunu-paylasti-p389573">
+<div class="metin"><h3>&#x27;Barbie Kaymakam&#x27; Tuğçe Orhan derece yapmış... Torpil iddiaları konuşulunca sınav sonucunu paylaştı</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/gundem/icisleri-bakanligindan-burdur-vali-yardimcisi-tugce-orhan-hakkindaki-iddialara-ilsikin-aciklama-43414306">
+<div class="metin"><h3>İçişleri Bakanlığı&#x27;ndan Burdur Vali Yardımcısı Tuğçe Orhan hakkındaki iddialara ilşikin açıklama</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b20398b9a7be0d9c9faa9b4.jpg" alt="İçişleri Bakanlığı&#x27;ndan Burdur Vali Yardımcısı Tuğçe Orhan hakkındaki iddialara ilşikin açıklama" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/otomobille-carpisan-motosikletin-surucusu-asya-oldu-p389635">
+<div class="metin"><h3>Otomobille çarpışan motosikletin sürücüsü Asya öldü</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/miami-de-g-20-zirvesi-erdogan-trump-gorusmesinde-kritik-basliklar-ne-p389603">
+<div class="metin"><h3>Erdoğan-Trump görüşmesinde kritik başlıklar: F-35, S-400 ve CAATSA</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/murat-kurum-tbmm-butce-gorusmelerinde-konustu-p389623">
+<div class="metin"><h3>Bakan Kurum açıkladı: Deprem bölgesinde indirimli ödeme için süre uzatılıyor</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+</div>
+<h2>DÜNYA</h2><div class="liste">
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/naza-belgeseli-6-2-milyon-izlenmeyi-asti-43413254">
+<div class="metin"><h3>NAZA belgeseli 6.2 milyon izlenmeyi aştı</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f02d19a7be0d9c9fa9f4d.jpg" alt="NAZA belgeseli 6.2 milyon izlenmeyi aştı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/trumptan-irana-tehdit-saldiriya-gecebiliriz-p389363">
+<div class="metin"><h3>Trump&#x27;tan İran&#x27;a saldırı sinyali: Petrol fiyatlarında kriz kapıda</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/uzerinde-kiz-cocugu-ve-balon-bulunan-trafik-tabelasini-gorenler-sasiriyor-iste-anlami-p389368">
+<div class="metin"><h3>Üzerinde kız çocuğu ve balon bulunan trafik tabelasını görenler şaşırıyor: İşte anlamı</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/israil-iki-cephe-netanyahu-destekcileri-ve-karsitlari-sokakta-43413252">
+<div class="metin"><h3>İsrail iki cephe! Netanyahu destekçileri ve karşıtları sokakta</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f025a9a7be0d9c9fa9f3e.jpg" alt="İsrail iki cephe! Netanyahu destekçileri ve karşıtları sokakta" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/dunyanin-en-kucuk-yetimi-oldurulen-annesinin-karninda-yaralandi-43413253">
+<div class="metin"><h3>Dünyanın en küçük yetimi! Öldürülen annesinin karnında yaralandı</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f029c9a7be0d9c9fa9f45.jpg" alt="Dünyanın en küçük yetimi! Öldürülen annesinin karnında yaralandı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/irakta-diyalog-masasindan-uzlasi-cikmadi-43413257">
+<div class="metin"><h3>Irak’ta diyalog masasından uzlaşı çıkmadı</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f03719a7be0d9c9fa9f60.jpg" alt="Irak’ta diyalog masasından uzlaşı çıkmadı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/microsoft-taki-acik-abd-yi-vurdu-nasa-dahil-80-kuruma-yapay-zeka-saldirisi-p389637">
+<div class="metin"><h3>Microsoft’taki açık ABD’yi vurdu: NASA dahil 80 kuruma yapay zeka saldırısı</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/bbc-icin-netflix-kullanicilarindan-ek-ucret-alinmayacak-p389359">
+<div class="metin"><h3>BBC için Netflix kullanıcılarından ek ücret alınmayacak</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/cumhurbaskani-erdogan-endonezyali-mevkidasi-subianto-ile-bir-araya-geldi-43413350">
+<div class="metin"><h3>Cumhurbaşkanı Erdoğan, Endonezyalı mevkidaşı Subianto ile bir araya geldi</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f3e160b0ee21195c6aef3.jpg" alt="Cumhurbaşkanı Erdoğan, Endonezyalı mevkidaşı Subianto ile bir araya geldi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.ntv.com.tr/dunya/avrupa-parlamentosu-komiteleri-made-in-eu-duzenlemesini-kabul-etti-1755519">
+<div class="metin"><h3>Avrupa Parlamentosu komiteleri, &#x27;&#x27;Made In EU&#x27;&#x27; düzenlemesini kabul etti</h3>
+<span class="alt">NTV Dünya</span></div>
+</a>
+</div>
+<h2>EKONOMİ</h2><div class="liste">
+<a class="haber" href="https://www.bloomberght.com/anthropic-in-tehlikeli-yapay-zeka-modeli-var-mi-ceo-su-yanitladi-3797564">
+<div class="metin"><h3>Anthropic&#x27;in tehlikeli yapay zeka modeli var mı?: CEO&#x27;su yanıtladı</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797224409/3797564/jpg/1280x720" alt="Anthropic&#x27;in tehlikeli yapay zeka modeli var mı?: CEO&#x27;su yanıtladı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/erdogan-turkiye-ekonomisi-25-ceyrektir-buyumesini-surduruyor-3797687">
+<div class="metin"><h3>Erdoğan: Türkiye ekonomisi 25 çeyrektir büyümesini sürdürüyor</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797277803/3797687/jpg/1280x720" alt="Erdoğan: Türkiye ekonomisi 25 çeyrektir büyümesini sürdürüyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/avrupa-da-dogalgaz-fiyatlari-70-euronun-altina-dustu-3797674">
+<div class="metin"><h3>Avrupa&#x27;da doğalgaz fiyatları 70 euronun altına düştü</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797275456/3797674/jpg/1280x720" alt="Avrupa&#x27;da doğalgaz fiyatları 70 euronun altına düştü" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/otomotiv-uretimi-kasim-da-geriledi-3797563">
+<div class="metin"><h3>Otomotiv üretimi Kasım&#x27;da geriledi</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797223884/3797563/jpg/1280x720" alt="Otomotiv üretimi Kasım&#x27;da geriledi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/si-den-g20-de-korumaciliktan-kacinma-cagrisi-3797671">
+<div class="metin"><h3>Şi&#x27;den G20&#x27;de korumacılıktan kaçınma çağrısı</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797271550/3797671/jpg/1280x720" alt="Şi&#x27;den G20&#x27;de korumacılıktan kaçınma çağrısı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.bloomberght.com/kripto-saldirilarinda-9-milyar-dolarlik-rekor-kayip-3797670">
+<div class="metin"><h3>Kripto saldırılarında 9 milyar dolarlık rekor kayıp</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797270122/3797670/jpg/1280x720" alt="Kripto saldırılarında 9 milyar dolarlık rekor kayıp" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.dunya.com/gundem/cumhurbaskani-erdogandan-g20de-avrupaya-mesaj-turkiyesiz-rekabet-gucu-azalir-haberi-850995">
+<div class="metin"><h3>Cumhurbaşkanı Erdoğan&#x27;dan G20&#x27;de Avrupa&#x27;ya mesaj: Türkiyesiz rekabet gücü azalır</h3>
+<span class="alt">Dünya</span></div>
+<img class="" src="https://image.dunya.com/rcman/Cw1280h720q95gc/storage/files/images/2026/12/14/ert-z2aj_cover.jpg" alt="Cumhurbaşkanı Erdoğan&#x27;dan G20&#x27;de Avrupa&#x27;ya mesaj: Türkiyesiz rekabet gücü azalır" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/yeni-euro-banknotlarinin-tasarimi-belli-oldu-3797676">
+<div class="metin"><h3>Yeni euro banknotlarının tasarımı belli oldu</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797276533/3797676/jpg/1280x720" alt="Yeni euro banknotlarının tasarımı belli oldu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/dogan-holding-hepiyi-sigorta-paylarinin-65-01-ini-satacak-3797673">
+<div class="metin"><h3>Doğan Holding, Hepiyi Sigorta paylarını satıyor</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797273988/3797673/jpg/1280x720" alt="Doğan Holding, Hepiyi Sigorta paylarını satıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.bloomberght.com/abd-de-2-milyon-cocuga-spacex-hisse-bagisi-3797661">
+<div class="metin"><h3>ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı</h3>
+<span class="alt">Bloomberg HT</span></div>
+<img class="" src="https://geoim.bloomberght.com/l/2026/12/14/ver1797265910/3797661/jpg/1280x720" alt="ABD&#x27;de 2 milyon çocuğa SpaceX hisse bağışı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div>
+<h2>YAPAY ZEKÂ</h2><div class="liste">
+<a class="haber" href="https://shiftdelete.net/openai-abc-varsayimi-ispat-yapay-zeka">
+<div class="metin"><h3>OpenAI, abc varsayımını kanıtladığını açıkladı</h3>
+<span class="alt">ShiftDelete</span></div>
+</a>
+<a class="haber" href="https://shiftdelete.net/whatsapp-yapay-zeka-asistan-yasagi-instinct-turkiye-haric">
+<div class="metin"><h3>WhatsApp yapay zeka yasağı Türkiye&#x27;yi kapsıyor mu?</h3>
+<span class="alt">ShiftDelete</span></div>
+</a>
+<a class="haber" href="https://www.donanimhaber.com/apple-watchos-27-3-guncellemesini-yayinladi--214197">
+<div class="metin"><h3>watchOS 27.3, yapay zeka yenilikleriyle yayınlandı</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214197/1200x675apple-watchos-27-3-guncellemesini-yayinladi.jpg" alt="watchOS 27.3, yapay zeka yenilikleriyle yayınlandı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.donanimhaber.com/suno-nun-rakibi-ace-music-v1-artik-yerel-olarak-da-calisabiliyor--214178">
+<div class="metin"><h3>Müzik üretiminde Suno&#x27;yu geride bırakan ACE Music v1, artık yerel olarak çalıştırılabiliyor</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214178/1200x675suno-nun-rakibi-ace-music-v1-artik-yerel-olarak-da-calisabiliyor.jpg" alt="Müzik üretiminde Suno&#x27;yu geride bırakan ACE Music v1, artık yerel olarak çalıştırılabiliyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.donanimhaber.com/ios-27-3-guncellemesi-yayinlandi-turkce-siri-ai-geldi--214196">
+<div class="metin"><h3>iOS 27.3 yayınlandı: Türkçe Siri AI sonunda geldi</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214196/1200x675ios-27-3-guncellemesi-yayinlandi-turkce-siri-ai-geldi.jpg" alt="iOS 27.3 yayınlandı: Türkçe Siri AI sonunda geldi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability">
+<div class="metin"><h3>Apple’s iOS 27.3 update expands Siri AI</h3>
+<span class="alt">The Verge</span></div>
+</a>
+<a class="haber" href="https://www.donanimhaber.com/google-antigravity-ssd-lerin-omrunu-tuketiyor-olabilir--214182">
+<div class="metin"><h3>Google&#x27;ın yapay zeka aracı Antigravity, SSD&#x27;lerin ömrünü tüketiyor olabilir</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214182/1200x675google-antigravity-ssd-lerin-omrunu-tuketiyor-olabilir.jpg" alt="Google&#x27;ın yapay zeka aracı Antigravity, SSD&#x27;lerin ömrünü tüketiyor olabilir" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.donanimhaber.com/happywan-wan-4-0-ai-ile-video-uretiminde-citayi-yukseltti--214180">
+<div class="metin"><h3>HappyWan (Wan 4.0), AI ile video üretiminde çıtayı yükseltti: Tek seferde 45 saniye</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214180/1200x675happywan-wan-4-0-ai-ile-video-uretiminde-citayi-yukseltti.jpg" alt="HappyWan (Wan 4.0), AI ile video üretiminde çıtayı yükseltti: Tek seferde 45 saniye" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use">
+<div class="metin"><h3>OpenAI claims ChatGPT will use your computer faster than you can with Skydive</h3>
+<span class="alt">The Verge</span></div>
+</a>
+<a class="haber" href="https://www.donanimhaber.com/yapay-zeka-icin-kac-gb-ram-gerekir--214082">
+<div class="metin"><h3>Yapay zeka için kaç GB RAM gerekir? En iyi Laptop önerileri</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214082/1200x675yapay-zeka-icin-kac-gb-ram-gerekir.jpg" alt="Yapay zeka için kaç GB RAM gerekir? En iyi Laptop önerileri" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div>
+<h2>SPOR</h2><div class="liste">
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/eczacibasi-peron-istanbul-0-3-vakifbank-mac-ozeti-fivb-kadinlar-dunya-kulupler-sampiyonasi-finali-43413376">
+<div class="metin"><h3>Eczacıbaşı Peron İstanbul 0-3 VakıfBank maç özeti (FIVB Kadınlar Dünya Kulüpler Şampiyonası finali)</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f72e09a7be0d9c9faa0ff.jpg" alt="Eczacıbaşı Peron İstanbul 0-3 VakıfBank maç özeti (FIVB Kadınlar Dünya Kulüpler Şampiyonası finali)" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/kerem-akturkoglu-galibiyet-sevincine-katilmadi-43413349">
+<div class="metin"><h3>Kerem Aktürkoğlu galibiyet sevincine katılmadı!</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f37ab2e3f29d06ac18162.jpg" alt="Kerem Aktürkoğlu galibiyet sevincine katılmadı!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/avrupanin-en-golcu-stoperi-milan-skriniar-43413234">
+<div class="metin"><h3>Avrupa&#x27;nın en golcü stoperi Milan Skriniar!</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1ef4252e3f29d06ac18123.jpg" alt="Avrupa&#x27;nın en golcü stoperi Milan Skriniar!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/barcelona-baskani-joan-laportadan-vlahovic-aciklamasi-43413232">
+<div class="metin"><h3>Barcelona Başkanı Joan Laporta&#x27;dan Vlahovic açıklaması!</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1ef3ee2e3f29d06ac1811b.jpg" alt="Barcelona Başkanı Joan Laporta&#x27;dan Vlahovic açıklaması!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/besiktas-kritik-virajda-43413201">
+<div class="metin"><h3>Beşiktaş kritik virajda!</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1ef3dc2e3f29d06ac18113.jpg" alt="Beşiktaş kritik virajda!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/volkan-demirel-5-6-transferle-lige-tutunabiliriz-43414337">
+<div class="metin"><h3>Volkan Demirel: &#x27;5-6 transferle lige tutunabiliriz!&#x27;</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b204a20052c311acfb5d773.jpg" alt="Volkan Demirel: &#x27;5-6 transferle lige tutunabiliriz!&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/hyeon-gyu-ohtan-tarihe-gecen-cikis-cenk-tosundan-sonra-bir-ilk-43414266">
+<div class="metin"><h3>Hyeon-gyu Oh&#x27;tan tarihe geçen çıkış! Cenk Tosun&#x27;dan sonra bir ilk</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b203fba052c311acfb5d74a.jpg" alt="Hyeon-gyu Oh&#x27;tan tarihe geçen çıkış! Cenk Tosun&#x27;dan sonra bir ilk" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/vincenzo-italiano-boyle-devam-etmemiz-gerekiyor-dogru-yoldayiz-43414340">
+<div class="metin"><h3>Vincenzo Italiano: &#x27;Böyle devam etmemiz gerekiyor, doğru yoldayız&#x27;</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b2048ef9a7be0d9c9faa9fa.jpg" alt="Vincenzo Italiano: &#x27;Böyle devam etmemiz gerekiyor, doğru yoldayız&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/pubg-mobile-dunya-sampiyonasi-espor-muzik-ve-eglence-dunyasini-istanbulda-bulusturdu-43414265">
+<div class="metin"><h3>PUBG Mobile Dünya Şampiyonası espor, müzik ve eğlence dünyasını İstanbul’da buluşturdu</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b2023ba052c311acfb5d70d.jpg" alt="PUBG Mobile Dünya Şampiyonası espor, müzik ve eğlence dünyasını İstanbul’da buluşturdu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/sporarena/manchester-citynin-kural-ihlali-davasinda-temyiz-sureci-basliyor-43414078">
+<div class="metin"><h3>Manchester City&#x27;nin kural ihlali davasında temyiz süreci başlıyor</h3>
+<span class="alt">Hürriyet Spor</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fee089a7be0d9c9faa6e1.jpg" alt="Manchester City&#x27;nin kural ihlali davasında temyiz süreci başlıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div>
+<h2>DÜNYA SPORU</h2><div class="liste">
+<a class="haber" href="https://www.ntv.com.tr/sporskor/vakifbank-5inci-kez-dunya-sampiyonu-1755386">
+<div class="metin"><h3>Vakıfbank 5&#x27;inci kez Dünya Şampiyonu</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/trabzonspordan-hakem-tepkisi-1-0dan-sonra-ilginc-kararlar-verdi-canimiz-yandi-1755365">
+<div class="metin"><h3>Trabzonspor’dan hakem tepkisi. “1-0’dan sonra ilginç kararlar verdi. Canımız yandı”</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-golculer-konustu-oh-taraftar-icin-oynadim-vlahovic-besiktasta-mutluyum-yazilanlar-onemsiz-1755518">
+<div class="metin"><h3>Golcüler konuştu. Oh: “Taraftar için oynadım, Vlahovic: “Beşiktaş’ta mutluyum. Yazılanlar önemsiz”</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-reis-yenilgiyi-onemsemedi-elbette-canimiz-yanacak-ama-ayaga-kalkabilmek-icin-onumuzde-maclar-var-1755372">
+<div class="metin"><h3>Reis yenilgiyi önemsemedi. &quot;Elbette canımız yanacak ama ayağa kalkabilmek için önümüzde maçlar var.&quot;</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-manchester-citynin-avukati-kulubu-kurtaracagindan-emin-panige-gerek-yok-1755512">
+<div class="metin"><h3>Manchester City’nin avukatı kulübü kurtaracağından emin. “Paniğe gerek yok”</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-muriqiden-taraftara-penalti-gol-kacirabilirim-ama-fenerbahce-icin-mucadeleden-kacmam-1755370">
+<div class="metin"><h3>Muriqi’den taraftara. “Penaltı, gol kaçırabilirim ama Fenerbahçe için mücadeleden kaçmam”</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/fenerbahcenin-ingiliz-anahtarlari-mason-greenwoodarchie-brown-1755364">
+<div class="metin"><h3>Fenerbahçe’nin İngiliz anahtarları: Mason Greenwood&amp;Archie Brown</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-eski-fenerbahceli-futbolcunun-basina-gelmisti-unlu-kaleciyi-de-rehin-alip-ellerini-bagladilar-1755498">
+<div class="metin"><h3>Eski Fenerbahçeli futbolcunun başına gelmişti, ünlü kaleciyi de rehin alıp ellerini bağladılar</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/galeri-fenerbahceden-ayrilmisti-anderson-talisca-sov-yapiyor-1755481">
+<div class="metin"><h3>Fenerbahçe&#x27;den ayrılmıştı, Anderson Talisca şov yapıyor</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/sporskor/fenerbahce-tarfin-hapoel-tel-aviv-maci-ne-zaman-saat-kacta-ve-hangi-kanalda-basketbol-avrupa-ligi-1755475">
+<div class="metin"><h3>Fenerbahçe Tarfin-Hapoel Tel Aviv maçı ne zaman, saat kaçta ve hangi kanalda? Basketbol Avrupa Ligi</h3>
+<span class="alt">NTV Spor</span></div>
+</a>
+</div>
+<h2>MAGAZİN</h2><div class="liste">
+<a class="haber" href="https://www.sozcu.com.tr/daha-17-dizisinin-sevilen-oyuncusu-helin-elveren-in-yeni-projesi-belli-oldu-p389541">
+<div class="metin"><h3>Daha 17 dizisinin sevilen oyuncusu Helin Elveren&#x27;in yeni projesi belli oldu</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/selami-sahin-in-uc-konseri-birden-iptal-edildi-p389202">
+<div class="metin"><h3>Selami Şahin&#x27;in üç konseri birden iptal edildi: Sağlık durumuyla ilgili açıklama yapıldı</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/yesilcam-a-damgasini-vuran-oyuncu-hulya-kocyigit-e-surpriz-dogum-gunu-torunlarindan-sevgi-gosterisi-p389496">
+<div class="metin"><h3>Yeşilçam&#x27;a damgasını vuran oyuncu Hülya Koçyiğit&#x27;e sürpriz doğum günü: Torunlarından sevgi gösterisi</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/kurtlar-vadisi-nin-sevilen-oyuncusunun-tiktok-takipcilerinden-istegi-sasirtti-p389485">
+<div class="metin"><h3>Kurtlar Vadisi&#x27;nin sevilen oyuncusunun Tiktok takipçilerinden isteği şaşırttı</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/sevilen-oyuncu-tuzlu-kahve-ye-veda-etti-beklenmedik-ayrilik-p389392">
+<div class="metin"><h3>Sevilen oyuncu Tuzlu Kahve&#x27;ye veda etti: Ayrılığı bu sözlerle duyurdular</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.sozcu.com.tr/uzak-sehir-den-ayrilan-oyuncunun-yeni-dizisi-belli-oldu-p389139">
+<div class="metin"><h3>Uzak Şehir&#x27;den ayrılan oyuncunun yeni dizisi belli oldu</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/vahide-percin-in-yeni-dizisinde-taslar-yerinden-oynadi-centilmen-dizisinin-adi-bile-degisti-p389146">
+<div class="metin"><h3>Vahide Perçin&#x27;in yeni dizisinde taşlar yerinden oynadı: Centilmen dizisinin adı bile değişti</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/oktay-kaynarca-nin-yeni-dizisinde-planlar-degisti-bu-hafta-baslamasi-bekleniyordu-ertelendi-p389151">
+<div class="metin"><h3>Oktay Kaynarca&#x27;nın yeni dizisinde planlar değişti: Bu hafta başlaması bekleniyordu, ertelendi</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/unlu-isimler-tek-tek-takipten-cikti-enis-arikan-sessizligini-bozdu-p389210">
+<div class="metin"><h3>Ünlü isimler tek tek takipten çıktı: Enis Arıkan sessizliğini bozdu</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+</div>
+<h2>EĞİTİM &amp; SAĞLIK</h2><div class="liste">
+<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-iyilestim-derken-yeniden-hasta-olabilirsiniz-3-nedeni-var-1755477">
+<div class="metin"><h3>İyileştim derken yeniden hasta olabilirsiniz. 3 nedeni var</h3>
+<span class="alt">NTV Sağlık</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-c-vitamini-deposu-tezgaha-cikti-satislar-yukseldi-kendi-kucuk-ama-faydasi-buyuk-1755437">
+<div class="metin"><h3>C vitamini deposu tezgaha çıktı, satışlar yükseldi. Kendi küçük ama faydası büyük</h3>
+<span class="alt">NTV Sağlık</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/egitim/ogretmen-adaylarinin-akademi-basvurusu-icin-15-aralik-son-gun-43413832">
+<div class="metin"><h3>Öğretmen adaylarının Akademi başvurusu için 15 Aralık son gün</h3>
+<span class="alt">Hürriyet Eğitim</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fc3bf5b4c3821c6ce99ef.jpg" alt="Öğretmen adaylarının Akademi başvurusu için 15 Aralık son gün" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/yerel-haberler/izmir/dunya-egitimine-damgasini-vurdu-43413867">
+<div class="metin"><h3>Dünya eğitimine damgasını vurdu</h3>
+<span class="alt">Hürriyet Eğitim</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fc8b00b0ee21195c6b135.jpg" alt="Dünya eğitimine damgasını vurdu" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/egitim/ingilizce-ogrenmenin-psikolojisi-43413408">
+<div class="metin"><h3>İngilizce öğrenmenin psikolojisi</h3>
+<span class="alt">Hürriyet Eğitim</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f9ac65b4c3821c6ce9972.jpg" alt="İngilizce öğrenmenin psikolojisi" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-uzmani-saatte-en-az-5-kez-dis-ortam-havasiyla-degismelidiyerek-uyardiviruslere-davetiye-cikariyor-1755280">
+<div class="metin"><h3>Uzmanı &quot;Saatte en az 5 kez dış ortam havasıyla değişmeli&quot;diyerek uyardı.Virüslere davetiye çıkarıyor</h3>
+<span class="alt">NTV Sağlık</span></div>
+</a>
+<a class="haber" href="https://www.ntv.com.tr/saglik/galeri-ilac-icmek-istemeyen-solugu-orada-aliyorbir-bardak-veriyoruz-iyilestiriyoruz-1755288">
+<div class="metin"><h3>İlaç içmek istemeyen soluğu orada alıyor.&quot;Bir bardak veriyoruz, iyileştiriyoruz&quot;</h3>
+<span class="alt">NTV Sağlık</span></div>
+</a>
+</div>
+<h2>KALAN EN İYİ HABERLER</h2><div class="liste">
+<a class="haber" href="https://www.hurriyet.com.tr/kelebek/magazin/torunlarinin-cocuklarini-gordu-efsane-oyuncu-101inci-yasini-kutladi-43413378">
+<div class="metin"><h3>Torunlarının çocuklarını gördü… Efsane oyuncu 101’inci yaşını kutladı!</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f76f15b4c3821c6ce98f4.jpg" alt="Torunlarının çocuklarını gördü… Efsane oyuncu 101’inci yaşını kutladı!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/cinde-deprem-felaketi-en-az-39-kisi-hayatini-kaybetti-43413359">
+<div class="metin"><h3>Çin&#x27;de deprem felaketi! En az 62 kişi hayatını kaybetti</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f6e3b9a08a601f67d24a2.jpg" alt="Çin&#x27;de deprem felaketi! En az 62 kişi hayatını kaybetti" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/derin-besikcioglu-kaan-abi-cocuklugumu-bilir-43413372">
+<div class="metin"><h3>Derin Beşikçioğlu: Kaan Abi çocukluğumu bilir</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f71599a7be0d9c9faa0e7.jpg" alt="Derin Beşikçioğlu: Kaan Abi çocukluğumu bilir" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/zehra-cilingiroglundan-nisan-aciklamasi-43413366">
+<div class="metin"><h3>Zehra Çilingiroğlu&#x27;ndan nişan açıklaması</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f6f839a7be0d9c9faa0ca.jpg" alt="Zehra Çilingiroğlu&#x27;ndan nişan açıklaması" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://shiftdelete.net/github-saldirisi-son-rapor-4300-depo-ghes-imza-anahtari">
+<div class="metin"><h3>GitHub saldırısında çalınan depo sayısı arttı</h3>
+<span class="alt">ShiftDelete</span></div>
+</a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.milliyet.com.tr/ekonomi/deprem-konutlarinda-yuzde-74-indirim-icin-sure-uzatiliyor-7721129">
+<div class="metin"><h3>Deprem konutlarında yüzde 74 indirim için süre uzatılıyor</h3>
+<span class="alt">Milliyet Magazin</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/g20de-erdogana-ayrilan-yer-dunya-basininda-yanki-uyandirdi-o-karenin-ardindaki-diplomatik-sembolizm-43414293">
+<div class="metin"><h3>G20&#x27;de Erdoğan&#x27;a ayrılan yer dünya basınında yankı uyandırdı! &#x27;O&#x27; karenin ardındaki diplomatik sembolizm</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b2035649a08a601f67d2818.jpg" alt="G20&#x27;de Erdoğan&#x27;a ayrılan yer dünya basınında yankı uyandırdı! &#x27;O&#x27; karenin ardındaki diplomatik sembolizm" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/kelebek/televizyon/filistine-destek-43413374">
+<div class="metin"><h3>Filistin’e destek</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f72249a7be0d9c9faa0f5.jpg" alt="Filistin’e destek" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/aglatan-surpriz-43413360">
+<div class="metin"><h3>Ağlatan sürpriz</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f6d729a7be0d9c9faa0a3.jpg" alt="Ağlatan sürpriz" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://shiftdelete.net/azure-kesintisi-depolama-indigo-ucus-iptal">
+<div class="metin"><h3>Microsoft Azure kesintisi havayolu seferlerini de vurdu</h3>
+<span class="alt">ShiftDelete</span></div>
+</a>
+</div>
+<h2>EN EĞLENCELİ</h2><div class="liste">
+<a class="haber" href="https://www.sozcu.com.tr/16-seritli-kopru-icin-nehrin-uzerine-1900-tonluk-yuruyus-yolu-kurdular-p389626">
+<div class="metin"><h3>16 şeritli köprü için nehrin üzerine 1900 tonluk yürüyüş yolu kurdular</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+<a class="haber" href="https://www.donanimhaber.com/cin-fuzyon-reaktorunu-5-5-saat-calistirarak-dunya-rekoru-kirdi--214188">
+<div class="metin"><h3>Çin, füzyon reaktörünü 5,5 saat çalıştırarak dünya rekoru kırdı</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214188/1200x675cin-fuzyon-reaktorunu-5-5-saat-calistirarak-dunya-rekoru-kirdi.jpg" alt="Çin, füzyon reaktörünü 5,5 saat çalıştırarak dünya rekoru kırdı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.donanimhaber.com/avengers-doomsday-ve-dune-3-birlikte-rekora-kosuyor--214190">
+<div class="metin"><h3>Avengers: Doomsday ve Dune 3 birlikte rekora koşuyor: İki günde 1 milyar dolar!</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214190/1200x675avengers-doomsday-ve-dune-3-birlikte-rekora-kosuyor.jpg" alt="Avengers: Doomsday ve Dune 3 birlikte rekora koşuyor: İki günde 1 milyar dolar!" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.milliyet.com.tr/gundem/bakan-yumaklidan-kirsal-kalkinma-yatirim-programi-aciklamasi-2027de-5-kategoride-yeni-vizyon-7721737">
+<div class="metin"><h3>Bakan Yumaklı&#x27;dan &#x27;Kırsal Kalkınma Yatırım Programı&#x27; açıklaması: 2027&#x27;de 5 kategoride yeni vizyon!</h3>
+<span class="alt">Milliyet Magazin</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/masterchef-yarismacisi-siyasete-atildi-iste-katildigi-parti-p389584">
+<div class="metin"><h3>MasterChef yarışmacısı siyasete atıldı: İşte etkinliğine katıldığı parti</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://www.donanimhaber.com/euro-ncap-tarihine-gecti-mercedes-benz-vle-den-rekor-sonuc--214185">
+<div class="metin"><h3>Euro NCAP tarihine geçti: Mercedes-Benz VLE&#x27;den rekor sonuç</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214185/1200x675euro-ncap-tarihine-gecti-mercedes-benz-vle-den-rekor-sonuc.jpg" alt="Euro NCAP tarihine geçti: Mercedes-Benz VLE&#x27;den rekor sonuç" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/42-saat-icinde-internet-kapanacak-dedi-saatler-sonra-kuresel-kesintiler-basladi-p389532">
+<div class="metin"><h3>&#x27;42 saat içinde internet kapanacak&#x27; dedi: Saatler sonra küresel kesintiler başladı</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+<a class="haber" href="https://www.sozcu.com.tr/survivor-2027-yarismacilari-belli-oldu-acun-ilicali-kadrodaki-8-ismi-acikladi-p389563">
+<div class="metin"><h3>Survivor 2027 yarışmacıları belli oldu: Acun Ilıcalı kadrodaki 8 ismi açıkladı</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/kelebek/hayat/asenadan-romantik-paylasim-kocamla-keyfimiz-yerinde-43413449">
+<div class="metin"><h3>Asena&#x27;dan romantik paylaşım! &#x27;Kocamla keyfimiz yerinde&#x27;</h3>
+<span class="alt">Hürriyet</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f94162e3f29d06ac182e9.jpg" alt="Asena&#x27;dan romantik paylaşım! &#x27;Kocamla keyfimiz yerinde&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/baba-yadigari-35-yillik-yelegi-giydi-ibrahim-tatlises-ten-ido-ya-duygulandiran-mesaj-p389453">
+<div class="metin"><h3>Baba yadigarı 35 yıllık yeleği giydi: İbrahim Tatlıses&#x27;ten İdo&#x27;ya duygulandıran mesaj</h3>
+<span class="alt">Sözcü Magazin</span></div>
+</a>
+</div>
+<h2>EN İLGİNÇ</h2><div class="liste">
+<a class="haber" href="https://www.milliyet.com.tr/ekonomi/emekli-zammina-refah-payi-eklenmeli-7721132">
+<div class="metin"><h3>‘Emekli zammına refah payı eklenmeli’</h3>
+<span class="alt">Milliyet Magazin</span></div>
+</a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/sarhoslugu-bitiren-hap-43413262">
+<div class="metin"><h3>Sarhoşluğu bitiren hap</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f03f89a7be0d9c9fa9f6e.jpg" alt="Sarhoşluğu bitiren hap" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.hurriyet.com.tr/dunya/sasirtan-isbirligi-43413265">
+<div class="metin"><h3>Şaşırtan işbirliği</h3>
+<span class="alt">Hürriyet Dünya</span></div>
+<img class="" src="https://image.hurimg.com/i/hurriyet/90/620x350/6b1f047a9a7be0d9c9fa9f7d.jpg" alt="Şaşırtan işbirliği" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://shiftdelete.net/android-18-av2-video-codec-destegi">
+<div class="metin"><h3>Android 18&#x27;e AV2 video desteği gelebilir</h3>
+<span class="alt">ShiftDelete</span></div>
+</a>
+<a class="haber" href="https://www.milliyet.com.tr/dunya/g20de-dikkat-ceken-anlar-cumhurbaskani-erdogandan-aliyev-ve-pasinyana-muhabbetiniz-iyi-7721738">
+<div class="metin"><h3>G20&#x27;de dikkat çeken anlar! Cumhurbaşkanı Erdoğan&#x27;dan Aliyev ve Paşinyan&#x27;a: Muhabbetiniz iyi</h3>
+<span class="alt">Milliyet Magazin</span></div>
+</a>
+<div class="reklam"><div class="r">Reklam</div>
+<p>Burada markanız olabilir. Papix News her sabah on binlerce kişiye ulaşır.</p></div>
+<a class="haber" href="https://arstechnica.com/space/2026/12/two-of-nasas-next-three-private-astronaut-missions-have-no-ride-to-space/">
+<div class="metin"><h3>Two of NASA’s next three private astronaut missions have no ride to space</h3>
+<span class="alt">Ars Technica</span></div>
+</a>
+<a class="haber" href="https://www.donanimhaber.com/microsoft-taki-acik-abd-nin-hassas-kurumlarini-vurdu--214181">
+<div class="metin"><h3>Microsoft açığı yapay zekaya davetiye çıkardı: ABD’nin hassas kurumlarına sızıldı</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214181/1200x675microsoft-taki-acik-abd-nin-hassas-kurumlarini-vurdu.jpg" alt="Microsoft açığı yapay zekaya davetiye çıkardı: ABD’nin hassas kurumlarına sızıldı" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/naim-suleymanoglu-nu-turkiye-ye-getirmisti-evinde-olu-bulundu-p389558">
+<div class="metin"><h3>Naim Süleymanoğlu&#x27;nu Türkiye&#x27;ye getirmişti, evinde ölü bulundu</h3>
+<span class="alt">Sözcü</span></div>
+</a>
+<a class="haber" href="https://www.donanimhaber.com/insansi-robot-yapay-zeka-sayesinde-315-kilogramlik-araci-itti--214187">
+<div class="metin"><h3>Yeni yapay zekâ, robotların normalde kaldıramayacağı ağırlıkları kaldırmasını sağlıyor</h3>
+<span class="alt">DonanımHaber</span></div>
+<img class="" src="https://www.donanimhaber.com/images/images/haber/214187/1200x675insansi-robot-yapay-zeka-sayesinde-315-kilogramlik-araci-itti.jpg" alt="Yeni yapay zekâ, robotların normalde kaldıramayacağı ağırlıkları kaldırmasını sağlıyor" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="https://www.sozcu.com.tr/ispanyollarin-uzun-omur-corbasi-ortaya-cikti-turkiye-de-her-evde-pisiyor-p389583">
+<div class="metin"><h3>İspanyolların uzun ömür çorbası ortaya çıktı: Türkiye&#x27;de her evde pişiyor</h3>
+<span class="alt">Sözcü Dünya</span></div>
+</a>
+</div>
+<footer>Papix News · her sabah 08:00 · <a href="https://papixnews.com.tr/">papixnews</a><br>
+Haberler kaynağından alıntıdır; telif hakları ilgili yayıncıya aittir.</footer>
 </div></body></html>

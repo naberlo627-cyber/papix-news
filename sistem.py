@@ -45,12 +45,14 @@ def baglan():
         id INTEGER PRIMARY KEY,
         hash TEXT UNIQUE,
         ulke TEXT, kategori TEXT, kaynak TEXT, baslik TEXT, ozet TEXT, link TEXT,
-        tarih TEXT, eklendi TEXT)""")
+        tarih TEXT, eklendi TEXT, gorsel TEXT)""")
     con.execute("""CREATE TABLE IF NOT EXISTS yayin(
         id INTEGER PRIMARY KEY, ulke TEXT, gun TEXT, adet INTEGER, eklendi TEXT)""")
     kolonlar = [r[1] for r in con.execute("PRAGMA table_info(haber)")]
     if "kategori" not in kolonlar:
         con.execute("ALTER TABLE haber ADD COLUMN kategori TEXT DEFAULT ''")
+    if "gorsel" not in kolonlar:
+        con.execute("ALTER TABLE haber ADD COLUMN gorsel TEXT DEFAULT ''")
     con.execute("CREATE INDEX IF NOT EXISTS ix_haber_ulke ON haber(ulke, tarih)")
     return con
 
@@ -71,13 +73,16 @@ def tara(con, ulke):
         for h in kayitlar:
             hh = hashlib.sha1((h["link"] or h["baslik"]).encode()).hexdigest()
             cur = con.execute(
-                "INSERT OR IGNORE INTO haber(hash,ulke,kategori,kaynak,baslik,ozet,link,tarih,eklendi)"
-                " VALUES(?,?,?,?,?,?,?,?,?)",
+                "INSERT OR IGNORE INTO haber(hash,ulke,kategori,kaynak,baslik,ozet,link,tarih,eklendi,gorsel)"
+                " VALUES(?,?,?,?,?,?,?,?,?,?)",
                 (hh, ulke["kod"], kod, k["ad"], h["baslik"], h["ozet"], h["link"],
                  h["tarih"].isoformat() if h["tarih"] else "",
-                 datetime.now().isoformat(timespec="seconds")),
+                 datetime.now().isoformat(timespec="seconds"), h.get("gorsel", "")),
             )
             yeni += cur.rowcount
+            if h.get("gorsel"):
+                con.execute("UPDATE haber SET gorsel=? WHERE hash=? AND (gorsel IS NULL OR gorsel='')",
+                            (h["gorsel"], hh))
         log(f"  {ad:<12} {k['ad']:<16} {len(kayitlar):>3} kayıt, {yeni - onceki} yeni")
     con.commit()
     return yeni
@@ -85,7 +90,8 @@ def tara(con, ulke):
 
 def _oku(con, ulke, bas, bit=None):
     sql = ("SELECT kategori,kaynak,baslik,ozet,link,"
-           "CASE WHEN tarih='' THEN eklendi ELSE tarih END FROM haber WHERE ulke=? AND (tarih='' OR tarih>=?)")
+           "CASE WHEN tarih='' THEN eklendi ELSE tarih END, gorsel "
+           "FROM haber WHERE ulke=? AND (tarih='' OR tarih>=?)")
     p = [ulke["kod"], bas.astimezone(timezone.utc).isoformat()]
     if bit:
         sql += " AND tarih<=?"
@@ -103,7 +109,8 @@ def _oku(con, ulke, bas, bit=None):
                 t = None
         out.append({"kategori": r[0], "kategori_ad": adlar.get(r[0], ""),
                     "agirlik": agirlik.get(r[0], 0), "filtre": filtre.get(r[0]),
-                    "kaynak": r[1], "baslik": r[2], "ozet": r[3], "link": r[4], "tarih": t})
+                    "kaynak": r[1], "baslik": r[2], "ozet": r[3], "link": r[4], "tarih": t,
+                    "gorsel": r[6] or ""})
     return out
 
 
@@ -129,7 +136,7 @@ def yayinla(con, ulke, gonder=True):
         "gun": datetime.now().date().isoformat(),
         "bolumler": [
             {"bolum": h.get("bolum", ""), "kategori_ad": h.get("kategori_ad", ""),
-             "baslik": h["baslik"], "ozet": h["ozet"],
+             "baslik": h["baslik"], "ozet": h["ozet"], "gorsel": h.get("gorsel", ""),
              "link": h["link"], "kaynak": h["kaynak"], "puan": round(T.puan(h), 2)}
             for h in secilen
         ],
