@@ -38,6 +38,41 @@
         "agirlik": 6
       },
       {
+        "kod": "siyaset",
+        "ad": "Siyaset",
+        "kaynaklar": [
+          {
+            "ad": "Hürriyet Siyaset",
+            "url": "https://www.hurriyet.com.tr/rss/siyaset"
+          },
+          {
+            "ad": "Cumhuriyet Siyaset",
+            "url": "https://www.cumhuriyet.com.tr/rss/siyaset"
+          },
+          {
+            "ad": "Milliyet Siyaset",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/SiyasetRss.xml"
+          },
+          {
+            "ad": "Habertürk Siyaset",
+            "url": "https://www.haberturk.com/rss/siyaset.xml"
+          },
+          {
+            "ad": "Anadolu Ajansı",
+            "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
+          },
+          {
+            "ad": "Karar",
+            "url": "https://www.karar.com/rss"
+          },
+          {
+            "ad": "Yeni Şafak",
+            "url": "https://www.yenisafak.com/rss"
+          }
+        ],
+        "agirlik": 7
+      },
+      {
         "kod": "global",
         "ad": "Dünya",
         "kaynaklar": [
@@ -179,6 +214,10 @@
         "kategori": "gundem"
       },
       {
+        "ad": "SİYASET",
+        "kategori": "siyaset"
+      },
+      {
         "ad": "DÜNYA",
         "kategori": "global"
       },
@@ -249,6 +288,26 @@
           {
             "ad": "Spiegel",
             "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+          },
+          {
+            "ad": "Zeit",
+            "url": "https://newsfeed.zeit.de/index"
+          },
+          {
+            "ad": "FAZ",
+            "url": "https://www.faz.net/rss/aktuell/"
+          },
+          {
+            "ad": "Süddeutsche",
+            "url": "https://rss.sueddeutsche.de/rss/Topthemen"
+          },
+          {
+            "ad": "taz",
+            "url": "https://taz.de/!p4608;rss/"
+          },
+          {
+            "ad": "n-tv",
+            "url": "https://www.n-tv.de/rss"
           }
         ],
         "agirlik": 6
@@ -260,6 +319,10 @@
           {
             "ad": "Spiegel Wirtschaft",
             "url": "https://www.spiegel.de/wirtschaft/index.rss"
+          },
+          {
+            "ad": "Handelsblatt",
+            "url": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen"
           }
         ],
         "agirlik": 4
@@ -280,6 +343,10 @@
           {
             "ad": "t3n",
             "url": "https://t3n.de/rss.xml"
+          },
+          {
+            "ad": "Netzpolitik",
+            "url": "https://netzpolitik.org/feed/"
           }
         ],
         "agirlik": 3
@@ -377,6 +444,26 @@
           {
             "ad": "NU.nl Politiek",
             "url": "https://www.nu.nl/rss/Politiek"
+          },
+          {
+            "ad": "NOS",
+            "url": "https://feeds.nos.nl/nosnieuwsalgemeen"
+          },
+          {
+            "ad": "Volkskrant",
+            "url": "https://www.volkskrant.nl/voorpagina/rss.xml"
+          },
+          {
+            "ad": "NRC",
+            "url": "https://www.nrc.nl/rss/"
+          },
+          {
+            "ad": "AD",
+            "url": "https://www.ad.nl/rss.xml"
+          },
+          {
+            "ad": "Telegraaf",
+            "url": "https://www.telegraaf.nl/rss"
           }
         ],
         "agirlik": 6
@@ -388,6 +475,10 @@
           {
             "ad": "NU.nl Economie",
             "url": "https://www.nu.nl/rss/Economie"
+          },
+          {
+            "ad": "NOS Economie",
+            "url": "https://feeds.nos.nl/nosnieuwseconomie"
           }
         ],
         "agirlik": 4
@@ -408,6 +499,10 @@
           {
             "ad": "Bright",
             "url": "https://www.bright.nl/rss"
+          },
+          {
+            "ad": "NOS Tech",
+            "url": "https://feeds.nos.nl/nosnieuwstech"
           }
         ],
         "agirlik": 3
