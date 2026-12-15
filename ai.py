@@ -75,7 +75,7 @@ def _saglayicilar():
     out = []
     if _liste("GEMINI_API_KEYS") or _liste("GEMINI_API_KEY"):
         out.append(("https://generativelanguage.googleapis.com/v1beta/openai",
-                    os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+                    os.environ.get("GEMINI_MODEL", "gemini-2.0-flash"),
                     _liste("GEMINI_API_KEYS") or _liste("GEMINI_API_KEY")))
     if _anahtarlar():
         out.append(("https://api.groq.com/openai/v1",
