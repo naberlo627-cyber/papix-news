@@ -217,6 +217,10 @@ def slug(link):
 
 def kumele(aday):
     """Ayni olayi anlatan haberleri tek habere indirger, kaynaklari birlestirir."""
+    for h in aday:
+        t = h.get("tarih")
+        if t is not None and t.tzinfo is None:
+            h["tarih"] = t.replace(tzinfo=timezone.utc)
     kumeler = []
     for h in sorted(aday, key=puan, reverse=True):
         for k in kumeler:

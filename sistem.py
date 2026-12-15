@@ -105,6 +105,8 @@ def _oku(con, ulke, bas, bit=None):
         if r[5]:
             try:
                 t = datetime.fromisoformat(r[5])
+                if t.tzinfo is None:
+                    t = t.replace(tzinfo=timezone.utc)
             except ValueError:
                 t = None
         out.append({"kategori": r[0], "kategori_ad": adlar.get(r[0], ""),
