@@ -113,13 +113,21 @@ def zenginlestir(con, paket, sinir=140):
         pass
     try:
         import ai
-        sinir = int(os.environ.get("AI_LIMIT", "0"))
+        sinir = int(os.environ.get("AI_LIMIT", "15"))
         sayi = 0
+        bos = 0
         for b in paket["bolumler"]:
             if sinir and sayi >= sinir:
                 break
             metin = ai.yaz(con, b)
-            sayi += 1 if metin else 0
+            if metin:
+                sayi += 1
+                bos = 0
+            else:
+                bos += 1
+                if bos >= 3:
+                    print("ai: kota bitti, kaynak ozeti kullanilacak")
+                    break
             if metin:
                 b["ai_metin"] = metin
     except Exception as e:

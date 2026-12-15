@@ -23,6 +23,9 @@ border-bottom:1px solid var(--line);z-index:20}
 .bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
 .dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
@@ -150,7 +153,8 @@ def sayfa(paket, ulke):
 <span class="tarih">{GUNLER[d.weekday()]}, {d.day} {AYLAR[d.month - 1]}</span></div></header>
 {''.join(nav)}
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
-<div class="wrap">"""]
+<div class="wrap">
+<div class="secim"><b>Sizin için seçtik</b> — {len(bolumler)} haber, {len(gruplar) - 1} alan</div>"""]
 
     if manset:
         parca.append(f"""<div class="ust"><div class="etiket">Manşet</div>

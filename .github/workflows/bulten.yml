@@ -69,7 +69,7 @@ jobs:
           TELEGRAM_CHAT_ID_TR: ${{ secrets.TELEGRAM_CHAT_ID_TR }}
           TELEGRAM_CHAT_ID_DE: ${{ secrets.TELEGRAM_CHAT_ID_DE }}
           TELEGRAM_CHAT_ID_NL: ${{ secrets.TELEGRAM_CHAT_ID_NL }}
-          AI_LIMIT: "40"
+          AI_LIMIT: "15"
         run: python3 sistem.py --yayinla --dilim ${{ steps.dilim.outputs.kod }}
 
       - name: Siteyi kaydet

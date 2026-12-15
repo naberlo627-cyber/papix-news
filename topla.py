@@ -375,7 +375,7 @@ def tek_mesaj(secilen, ulke):
              f"<blockquote expandable>{kacis(kisalt(manset.get('ozet', ''), 200))}\n"
              f'<a href="{html.escape(manset["link"], quote=True)}">Kaynak: {kacis(manset["kaynak"])}</a>'
              f"</blockquote>\n"
-             f'<a href="{url}">Bugünün {len(secilen)} haberi →</a>')
+             f'<a href="{url}">Sizin için seçtiğimiz {len(secilen)} haber →</a>')
     return metin[:4096]
 
 

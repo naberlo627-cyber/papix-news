@@ -62,36 +62,45 @@ def baglan(db="papix.db"):
 
 
 def _anahtarlar():
-    ham = (os.environ.get("GROQ_API_KEYS") or os.environ.get("AI_API_KEY")
-           or os.environ.get("GROQ_API_KEY") or "")
+    ham = (os.environ.get("GROQ_API_KEYS") or os.environ.get("GROQ_API_KEY") or "")
     return [k.strip() for k in ham.split(",") if k.strip()]
 
 
+def _liste(ad):
+    return [k.strip() for k in (os.environ.get(ad) or "").split(",") if k.strip()]
+
+
+def _saglayicilar():
+    """(taban, model, anahtarlar) listesi; sirayla denenir."""
+    out = []
+    if _liste("GEMINI_API_KEYS") or _liste("GEMINI_API_KEY"):
+        out.append(("https://generativelanguage.googleapis.com/v1beta/openai",
+                    os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+                    _liste("GEMINI_API_KEYS") or _liste("GEMINI_API_KEY")))
+    if _anahtarlar():
+        out.append(("https://api.groq.com/openai/v1",
+                    os.environ.get("GROQ_MODEL", "qwen/qwen3.8-27b"), _anahtarlar()))
+    if _liste("AI_API_KEY"):
+        out.append((os.environ.get("AI_BASE_URL", "").rstrip("/") or
+                    "https://evren-llmapi.ssyz.org.tr/v1",
+                    os.environ.get("AI_MODEL", "evren"), _liste("AI_API_KEY")))
+    return out
+
+
 def _openai_uyumlu(istem):
-    """OpenAI uyumlu uc nokta; anahtar havuzu sirayla denenir."""
-    anahtarlar = _anahtarlar()
-    if not anahtarlar:
-        return None
-    for anahtar in anahtarlar:
-        try:
-            metin = _tek_istek(anahtar, istem)
-            if metin:
-                return metin
-        except Exception:
-            continue
+    """Saglayici havuzu: biri tukenirse digerine gecer."""
+    for taban, model, anahtarlar in _saglayicilar():
+        for anahtar in anahtarlar:
+            try:
+                metin = _tek_istek(taban, model, anahtar, istem)
+                if metin:
+                    return metin
+            except Exception:
+                continue
     return None
 
 
-def _tek_istek(anahtar, istem):
-    taban = os.environ.get("AI_BASE_URL", "").rstrip("/")
-    model = os.environ.get("AI_MODEL", "")
-    if not taban:
-        if anahtar.startswith("gsk_"):
-            taban, model = "https://api.groq.com/openai/v1", model or "qwen/qwen3.8-27b"
-        elif anahtar.startswith("sk-"):
-            taban, model = "https://api.openai.com/v1", model or "gpt-4o-mini"
-        else:
-            taban, model = "https://evren-llmapi.ssyz.org.tr/v1", model or "evren"
+def _tek_istek(taban, model, anahtar, istem):
     istek = {
         "model": model,
         "messages": [{"role": "user", "content": istem}],
@@ -120,7 +129,7 @@ def _tek_istek(anahtar, istem):
 def yaz(con, b):
     """Haber icin yapay zeka metni; yoksa None."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key and not _anahtarlar():
+    if not api_key and not _saglayicilar():
         return None
     row = con.execute("SELECT metin FROM ai WHERE slug=?", (b["slug"],)).fetchone()
     if row:
