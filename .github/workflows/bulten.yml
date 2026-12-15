@@ -81,3 +81,23 @@ jobs:
           git add site out
           git diff --staged --quiet || git commit -m "bülten: $(date -u +%Y-%m-%dT%H:%M)"
           git push
+
+  yayinla_site:
+    needs: calis
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
