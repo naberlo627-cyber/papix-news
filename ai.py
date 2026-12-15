@@ -61,11 +61,28 @@ def baglan(db="papix.db"):
     return con
 
 
+def _anahtarlar():
+    ham = (os.environ.get("GROQ_API_KEYS") or os.environ.get("AI_API_KEY")
+           or os.environ.get("GROQ_API_KEY") or "")
+    return [k.strip() for k in ham.split(",") if k.strip()]
+
+
 def _openai_uyumlu(istem):
-    """OpenAI uyumlu uc nokta (EVREN, Qwen, DeepSeek, Groq...)."""
-    anahtar = (os.environ.get("AI_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip()
-    if not anahtar:
+    """OpenAI uyumlu uc nokta; anahtar havuzu sirayla denenir."""
+    anahtarlar = _anahtarlar()
+    if not anahtarlar:
         return None
+    for anahtar in anahtarlar:
+        try:
+            metin = _tek_istek(anahtar, istem)
+            if metin:
+                return metin
+        except Exception:
+            continue
+    return None
+
+
+def _tek_istek(anahtar, istem):
     taban = os.environ.get("AI_BASE_URL", "").rstrip("/")
     model = os.environ.get("AI_MODEL", "")
     if not taban:
@@ -84,7 +101,7 @@ def _openai_uyumlu(istem):
     if "gpt-oss" in model:
         istek["reasoning_effort"] = "low"
     govde = json.dumps(istek).encode("utf-8")
-    for deneme in range(4):
+    for deneme in range(2):
         req = urllib.request.Request(f"{taban}/chat/completions", data=govde,
                                      headers={"Content-Type": "application/json",
                                               "User-Agent": "papixnews/1.0",
@@ -94,16 +111,16 @@ def _openai_uyumlu(istem):
                 veri = json.loads(r.read().decode("utf-8"))
             return veri["choices"][0]["message"]["content"].strip()
         except urllib.error.HTTPError as e:
-            if e.code != 429 or deneme == 3:
+            if e.code != 429 or deneme == 1:
                 raise
-            time.sleep(20)
+            time.sleep(15)
     return None
 
 
 def yaz(con, b):
     """Haber icin yapay zeka metni; yoksa None."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key and not (os.environ.get("AI_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip():
+    if not api_key and not _anahtarlar():
         return None
     row = con.execute("SELECT metin FROM ai WHERE slug=?", (b["slug"],)).fetchone()
     if row:
