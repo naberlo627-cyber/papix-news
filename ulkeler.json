@@ -145,6 +145,14 @@
           {
             "ad": "Hürriyet Spor",
             "url": "https://www.hurriyet.com.tr/rss/spor"
+          },
+          {
+            "ad": "Milliyet Spor",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/SporRss.xml"
+          },
+          {
+            "ad": "Sözcü Spor",
+            "url": "https://www.sozcu.com.tr/feeds-rss-category-spor"
           }
         ],
         "agirlik": 2,
@@ -173,6 +181,22 @@
           {
             "ad": "Milliyet Magazin",
             "url": "https://www.milliyet.com.tr/rss/rssNew/magazinRss.xml"
+          },
+          {
+            "ad": "Hürriyet Magazin",
+            "url": "https://www.hurriyet.com.tr/rss/magazin"
+          },
+          {
+            "ad": "Habertürk Magazin",
+            "url": "https://www.haberturk.com/rss/magazin.xml"
+          },
+          {
+            "ad": "Posta Magazin",
+            "url": "https://www.posta.com.tr/rss/magazin.xml"
+          },
+          {
+            "ad": "Milliyet Cadde",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/CaddeRss.xml"
           }
         ],
         "agirlik": 1,
