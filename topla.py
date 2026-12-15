@@ -36,14 +36,17 @@ def tarih(metin):
     if not metin:
         return None
     metin = metin.strip()
+    t = None
     try:
-        return parsedate_to_datetime(metin)
+        t = parsedate_to_datetime(metin)
     except Exception:
-        pass
-    try:
-        return datetime.fromisoformat(metin.replace("Z", "+00:00"))
-    except Exception:
-        return None
+        try:
+            t = datetime.fromisoformat(metin.replace("Z", "+00:00"))
+        except Exception:
+            return None
+    if t is not None and t.tzinfo is None:
+        t = t.replace(tzinfo=timezone.utc)
+    return t
 
 
 def indir(url):

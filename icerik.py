@@ -65,6 +65,8 @@ def baglan(db="papix.db"):
 
 
 def zenginlestir(con, paket, sinir=140):
+    con.execute("""CREATE TABLE IF NOT EXISTS icerik(
+        slug TEXT PRIMARY KEY, veri TEXT, eklendi TEXT)""")
     for b in paket["bolumler"]:
         slug = b["slug"]
         row = con.execute("SELECT veri FROM icerik WHERE slug=?", (slug,)).fetchone()
