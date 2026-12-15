@@ -27,7 +27,10 @@ Kurallar:
 - Sadece kaynakta yazan bilgiyi kullan. Kaynakta olmayan isim, kurum, rakam,
   söz, tepki EKLEME.
 - Genel atıf YASAK: "yetkililer", "uzmanlar", "muhalefet", "iktidar".
-- Emin olmadığın sayıyı yazma; bilgi eksikse "Ayrıntılar netleşmedi" yaz.
+- Emin olmadığın sayıyı yazma.
+- Eksik bilgiyi "kaynakta yok" diye yazma. Doğal cümleyle geç:
+  "Bu bilgi şu an için mevcut değil", "Henüz açıklanmadı", "Ayrıntı paylaşılmadı".
+- "kaynak", "kaynakta", "haberde" kelimelerini kullanma; gazeteci gibi yaz.
 - Abartı, sıfat yığını, tıklama tuzağı yok.
 - Kaynağı adıyla an: "BBC Türkçe'ye göre".
 - Başlık yazma, sadece metni döndür."""
