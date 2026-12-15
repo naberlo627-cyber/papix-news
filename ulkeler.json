@@ -153,6 +153,10 @@
           {
             "ad": "Sözcü Spor",
             "url": "https://www.sozcu.com.tr/feeds-rss-category-spor"
+          },
+          {
+            "ad": "CNN Türk Spor",
+            "url": "https://www.cnnturk.com/feed/rss/spor/news"
           }
         ],
         "agirlik": 2,
@@ -165,6 +169,14 @@
           {
             "ad": "NTV Spor",
             "url": "https://www.ntv.com.tr/sporskor.rss"
+          },
+          {
+            "ad": "BBC Sport",
+            "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+          },
+          {
+            "ad": "Sky Sports",
+            "url": "https://www.skysports.com/rss/12040"
           }
         ],
         "agirlik": 2,
@@ -235,8 +247,32 @@
             "url": "https://www.hurriyet.com.tr/rss/egitim"
           },
           {
-            "ad": "NTV Sağlık",
-            "url": "https://www.ntv.com.tr/saglik.rss"
+            "ad": "CNN Türk Eğitim",
+            "url": "https://www.cnnturk.com/feed/rss/egitim/news"
+          },
+          {
+            "ad": "CNN Türk Sağlık",
+            "url": "https://www.cnnturk.com/feed/rss/saglik/news"
+          },
+          {
+            "ad": "Milliyet Eğitim",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/EgitimRss.xml"
+          },
+          {
+            "ad": "Milliyet Sağlık",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/SaglikRss.xml"
+          },
+          {
+            "ad": "Sözcü Sağlık",
+            "url": "https://www.sozcu.com.tr/feeds-rss-category-saglik"
+          },
+          {
+            "ad": "Habertürk Sağlık",
+            "url": "https://www.haberturk.com/rss/saglik.xml"
+          },
+          {
+            "ad": "AA Sağlık",
+            "url": "https://www.aa.com.tr/tr/rss/default?cat=saglik"
           }
         ],
         "agirlik": 2
