@@ -20,6 +20,8 @@ from zoneinfo import ZoneInfo
 
 UA = "Mozilla/5.0 (compatible; PapixNews/1.0)"
 ENGEL = ["silah", "tüfek", "füze", "bomba", "savaş", "ölüm", "cinayet", "intihar", "kaza"]
+TIK = ("şok", "inanılmaz", "bomba gibi", "olay yaratan", "izle", "galeri", "foto galeri",
+       "video", "canlı yayın", "son dakika", "flaş", "iddia", "bakın", "işte", "yılın")
 YZ = ["yapay zeka", "yapay zekâ", "openai", "chatgpt", "gemini", "claude", "llm",
       "dil modeli", "makine öğrenmesi", "model", "ai "]
 
@@ -159,8 +161,15 @@ def yz_mi(h):
 
 
 def uygun_mu(h):
-    metin = (h.get("baslik", "") + " " + h.get("ozet", "")).lower()
-    return not any(k in metin for k in ENGEL)
+    baslik = h.get("baslik", "")
+    metin = (baslik + " " + h.get("ozet", "")).lower()
+    if any(k in metin for k in ENGEL):
+        return False
+    if any(k in baslik.lower() for k in TIK):
+        return False
+    if "!" in baslik or baslik.count('"') >= 2:
+        return False
+    return len(baslik) >= 25
 
 
 def puan(h, bas=None, bit=None):
@@ -227,7 +236,7 @@ def kumele(aday):
                             "slug": slug(h["link"])})
     for k in kumeler:
         k["kaynak_sayisi"] = len(set(k["kaynaklar"]))
-        k["puan"] = puan(k) + 3 * (k["kaynak_sayisi"] - 1)
+        k["puan"] = puan(k) + 8 * min(2, k["kaynak_sayisi"] - 1)
     return kumeler
 
 

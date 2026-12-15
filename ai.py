@@ -14,18 +14,23 @@ from datetime import datetime
 MODEL = "gemini-2.0-flash"
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
-KURAL = """Sen Papix News'in editörüsün. SADECE aşağıdaki kaynak özetlerini kullanarak haber metni yaz.
+KURAL = """Sen Papix News'in editörüsün. SADECE aşağıdaki kaynak özetlerinden haber metni yaz.
+
+Yapı (her paragraf tek konu):
+1. Ne oldu: kim, ne, nerede, ne zaman.
+2. Ayrıntı: kaynaktaki sayı, isim, açıklama.
+3. Neden önemli: haberin etkisi, kaynaktan çıkarılabildiği kadar.
+4. Şu an bilinen: kısa özet; eksikler açıkça yazılır.
 
 Kurallar:
-- 3-5 paragraf, 250-350 kelime, sade Türkçe, kısa cümleler.
-- Sadece kaynakta yazan bilgiyi kullan. Kaynakta olmayan isim, kurum, rakam, söz, tepki EKLEME.
-- Kaynakta görüş yoksa görüş yazma. "iktidar yetkilileri", "muhalefet partileri",
-  "bakanlık sözcüsü" gibi genel atıflar YASAK.
-- Emin olmadığın sayıyı yazma. Bilgi eksikse "Ayrıntılar henüz netleşmedi" yaz.
-- Abartı, duygu yüklü sıfat, tıklama tuzağı yok.
-- Kaynağa atıf yaparken "Hürriyet'e göre" gibi açık yaz.
-- Son paragrafta "Şu an bilinen" diye özetle.
-- Sadece metni döndür, başlık ekleme."""
+- 200-300 kelime, sade Türkçe, kısa cümleler.
+- Sadece kaynakta yazan bilgiyi kullan. Kaynakta olmayan isim, kurum, rakam,
+  söz, tepki EKLEME.
+- Genel atıf YASAK: "yetkililer", "uzmanlar", "muhalefet", "iktidar".
+- Emin olmadığın sayıyı yazma; bilgi eksikse "Ayrıntılar netleşmedi" yaz.
+- Abartı, sıfat yığını, tıklama tuzağı yok.
+- Kaynağı adıyla an: "BBC Türkçe'ye göre".
+- Başlık yazma, sadece metni döndür."""
 
 def _cagri(api_key, istem, zaman=40):
     govde = json.dumps({
@@ -40,7 +45,8 @@ def _cagri(api_key, istem, zaman=40):
 
 
 UYDURMA = ("iktidar yetkilileri", "muhalefet partileri", "hükümet yetkilileri",
-           "bakanlık sözcüsü", "yetkili makamlar", "uzmanlar uyarıyor")
+           "bakanlık sözcüsü", "yetkili makamlar", "uzmanlar uyarıyor",
+           "uzmanlar", "yetkililer", "kamuoyu")
 
 
 def denetle(metin, kaynak):

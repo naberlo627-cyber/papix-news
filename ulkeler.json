@@ -221,7 +221,7 @@
     ],
     "konular": {},
     "pencere_saat": 20,
-    "bolum_limit": 10
+    "bolum_limit": 6
   },
   {
     "kod": "de",
@@ -349,7 +349,7 @@
     ],
     "konular": {},
     "pencere_saat": 20,
-    "bolum_limit": 10
+    "bolum_limit": 6
   },
   {
     "kod": "nl",
@@ -477,6 +477,6 @@
     ],
     "konular": {},
     "pencere_saat": 20,
-    "bolum_limit": 10
+    "bolum_limit": 6
   }
 ]
