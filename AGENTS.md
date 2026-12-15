@@ -1,0 +1,66 @@
+# Papix News — proje notları
+
+Otonom haber bülteni. 3 ülke (TR/DE/NL), günde 4 bülten, GitHub Actions üzerinde sıfır maliyet.
+
+## Akış
+
+```
+topla.py    → RSS tara, filtrele, kümele, puanla
+icerik.py   → bölüm paketi, AI döngüsü, kota freni
+ai.py       → Gemini → Groq → kaynak özeti (sağlayıcı zinciri)
+sayfa_bulten.py → HTML üret
+sistem.py   → CLI: --bir-kez | --yayinla --dilim 08|12|19|24
+```
+
+Dilimler (UTC): 00-08 → `08`, 08-12 → `12`, 12-19 → `19`, 19-24 → `24`.
+
+## Elle yapılan kurulum (15 Aralık 2026)
+
+Bunlar otomatik değil, tek seferlik. Repo yeniden kurulursa tekrarlanmalı.
+
+1. Repo oluşturuldu: `naberlo627-cyber/papix-news` (public — Pages için şart).
+2. Secret eklendi: `GROQ_API_KEYS` (virgülle 2 anahtar, API ile şifrelenerek yazıldı).
+3. GitHub Pages açıldı: `build_type=workflow`, adres `https://naberlo627-cyber.github.io/papix-news/`.
+4. Workflow'a `yayinla_site` işi eklendi (upload-pages-artifact + deploy-pages, `site/` klasörü).
+
+Not: Pages API'si kaynak olarak sadece `/` veya `/docs` kabul ediyor; bu yüzden
+Actions ile yayın (`build_type=workflow`) seçildi, `site/` klasörü olduğu gibi kalıyor.
+
+## Eksik secret'lar
+
+Workflow bunları okuyor, tanımlı değilse ilgili özellik sessizce atlanıyor.
+
+| Secret | Durum | Etkisi |
+|---|---|---|
+| `GROQ_API_KEYS` | ✅ var | AI metni (200 istek/gün) |
+| `GEMINI_API_KEY` | ❌ yok | AI kapsama %44 → %100 olur (1.500 istek/gün) |
+| `TELEGRAM_BOT_TOKEN` | ❌ yok | Telegram gönderimi çalışmaz |
+| `TELEGRAM_CHAT_ID_TR/DE/NL` | ❌ yok | Kanal eşleşmesi yok |
+| `REDDIT_CLIENT_ID/SECRET` | ❌ yok | Duygu analizi (opsiyonel) |
+| `YOUTUBE_API_KEY` | ❌ yok | Video trendleri (opsiyonel) |
+
+## Otomasyona devredilecekler (yapılacak)
+
+Şimdilik elle. Sonra kod ile halledilmeli:
+
+1. Secret kurulumu — `setup.py` ile API üzerinden tek komut.
+2. Pages kontrolü — workflow içinde `configure-pages` zaten var, ilk kurulum elle kaldı.
+3. Repo oluşturma — fine-grained token repo açamıyor, klasik token (`repo`+`workflow`) gerekiyor.
+
+## Bilinen tuzaklar
+
+- GitHub Actions workflow dosyası değiştiren push için token'da `workflow` izni şart.
+- Fine-grained PAT repo oluşturamaz: `POST /user/repos` → 403.
+- `gh auth login` token'da `read:org` istiyor; yoksa secret'lar curl + PyNaCl ile yazılmalı.
+- Pages ücretsiz planda yalnızca public repoda çalışır.
+- Groq ücretsiz katman: **100 istek/gün**, 8.000 token/dakika. Gemini 2.0 Flash: 1.500 istek/gün.
+- `gemini-2.5-flash` ücretsiz katmanda 250 istek/gün — bülten için yetmez.
+- AI_LIMIT=0 sınırsız demek, dikkat: bütün bülteni tek çalıştırmada yazar.
+
+## Test
+
+```bash
+python3 sistem.py --bir-kez                    # tarama
+python3 sistem.py --yayinla --dilim 19         # bülten
+AI_LIMIT=3 python3 sistem.py --yayinla --dilim 19   # hızlı test
+```
