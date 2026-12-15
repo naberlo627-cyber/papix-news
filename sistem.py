@@ -114,26 +114,38 @@ def _oku(con, ulke, bas, bit=None):
     return out
 
 
-def sec(con, ulke, limit=None):
+def sec(con, ulke, limit=None, dilim=None, gun=None):
+    if dilim:
+        bas, bit = T.pencere_dilim(ulke, dilim, gun)
+        return T.sec(_oku(con, ulke, bas, bit), ulke, limit, bas, bit)
     bas, bit = T.pencere(ulke, "gece")
     return T.sec(_oku(con, ulke, datetime.now(timezone.utc) - timedelta(hours=36)),
                  ulke, limit, bas, bit)
 
 
-def yayinla(con, ulke, gonder=True):
-    secilen = sec(con, ulke)
+def yayinla(con, ulke, gonder=True, dilim=None, gun=None):
+    secilen = sec(con, ulke, dilim=dilim, gun=gun)
     if not secilen:
         log(f"{ulke['kod']}: yayınlanacak haber yok")
         return False
     metin = T.bulten_metni(secilen, ulke)
     os.makedirs("out", exist_ok=True)
-    dosya = f"out/bulten-{datetime.now():%Y-%m-%d}-{ulke['kod']}.txt"
+    etiket = f"-{dilim}" if dilim else ""
+    gun_kisa = (T.pencere_dilim(ulke, dilim, gun)[0].astimezone(
+        __import__("zoneinfo").ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))).date().isoformat()
+        if dilim else f"{datetime.now():%Y-%m-%d}")
+    dosya = f"out/bulten-{gun_kisa}{etiket}-{ulke['kod']}.txt"
     open(dosya, "w", encoding="utf-8").write(metin)
     log(f"{ulke['kod']}: bülten yazıldı ({len(secilen)} haber) → {dosya}")
 
+    tz = __import__("zoneinfo").ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
+    gun = (T.pencere_dilim(ulke, dilim, gun)[0].astimezone(tz).date().isoformat()
+           if dilim else datetime.now().date().isoformat())
     paket = {
         "ulke": ulke["kod"],
-        "gun": datetime.now().date().isoformat(),
+        "gun": gun,
+        "dilim": dilim or "",
+        "yol": f"{gun}-{dilim}" if dilim else gun,
         "bolumler": [
             {"bolum": h.get("bolum", ""), "kategori_ad": h.get("kategori_ad", ""),
              "baslik": h["baslik"], "ozet": h["ozet"], "gorsel": h.get("gorsel", ""),
@@ -152,11 +164,11 @@ def yayinla(con, ulke, gonder=True):
         paket["trendler"] = icerik.trendler(ulke.get("trend_geo", "TR"))
     except Exception as e:
         log(f"{ulke['kod']}: içerik zenginleştirilemedi: {e}")
-    json.dump(paket, open(f"out/bolumler-{datetime.now():%Y-%m-%d}-{ulke['kod']}.json", "w",
+    json.dump(paket, open(f"out/bolumler-{paket['yol']}-{ulke['kod']}.json", "w",
                           encoding="utf-8"), ensure_ascii=False)
     try:
         import sayfa_bulten
-        sayfa_bulten.yaz(ulke["kod"])
+        sayfa_bulten.yaz(ulke["kod"], paket["gun"], dilim)
     except Exception as e:
         log(f"{ulke['kod']}: sayfa yazılamadı: {e}")
 
@@ -175,6 +187,16 @@ def yayinla(con, ulke, gonder=True):
                  datetime.now().isoformat(timespec="seconds")))
     con.commit()
     return True
+
+
+def aktif_dilim():
+    tz = __import__("zoneinfo").ZoneInfo("Europe/Istanbul")
+    n = datetime.now(tz)
+    for d in ("24", "19", "12", "08"):
+        saat = 0 if d == "24" else int(d)
+        if n.hour >= saat and (d != "24" or n.hour < 8 or n.hour >= 19):
+            return d
+    return "24"
 
 
 def sonraki_yayin():
@@ -198,6 +220,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bir-kez", action="store_true")
     ap.add_argument("--yayinla", action="store_true")
+    ap.add_argument("--dilim", choices=["08", "12", "19", "24"], default=None)
+    ap.add_argument("--gun", default=None)
     ap.add_argument("--durum", action="store_true")
     a = ap.parse_args()
 
@@ -213,7 +237,7 @@ def main():
         return
     if a.yayinla:
         for u in ulkeler():
-            yayinla(con, u)
+            yayinla(con, u, dilim=a.dilim, gun=a.gun)
         return
 
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
@@ -231,7 +255,7 @@ def main():
             sonraki_tarama = n + timedelta(minutes=TARAMA_DK)
         if n >= sonraki:
             for u in ulkeler():
-                yayinla(con, u)
+                yayinla(con, u, dilim=aktif_dilim())
             sonraki = sonraki_yayin()
             log(f"sonraki yayın: {sonraki:%Y-%m-%d %H:%M}")
         time.sleep(30)

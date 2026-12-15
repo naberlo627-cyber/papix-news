@@ -2,65 +2,78 @@ name: Papix News bülten
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # 08:00 Türkiye
-    - cron: "0 7 * * *"   # 08:00 Almanya / Hollanda
+    - cron: "5 5 * * *"    # 08:05 Türkiye — gece dilimi (00:00-08:00)
+    - cron: "5 9 * * *"    # 12:05 Türkiye — sabah dilimi (08:00-12:00)
+    - cron: "5 16 * * *"   # 19:05 Türkiye — öğlen dilimi (12:00-19:00)
+    - cron: "5 21 * * *"   # 00:05 Türkiye — gün bitimi (19:00-24:00)
+    - cron: "*/10 * * * *" # haber tarama
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: bulten
   cancel-in-progress: false
 
 jobs:
-  tr:
-    if: github.event.schedule == '0 5 * * *' || github.event_name == 'workflow_dispatch'
+  calis:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Sızıntı kontrolü
-        run: python3 kontrol.py
-      - run: python3 topla.py --ulke tr
-      - run: python3 telegram_yayinla.py out/bulten-*-tr.txt
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID_TR }}
 
-  de:
-    if: github.event.schedule == '0 7 * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Sızıntı kontrolü
-        run: python3 kontrol.py
-      - run: python3 topla.py --ulke de
-      - run: python3 telegram_yayinla.py out/bulten-*-de.txt
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID_DE }}
 
-  nl:
-    if: github.event.schedule == '0 7 * * *' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Veritabanı önbelleği
+        uses: actions/cache@v4
         with:
-          python-version: "3.12"
+          path: papix.db
+          key: papix-db-${{ github.run_id }}
+          restore-keys: papix-db-
+
       - name: Sızıntı kontrolü
         run: python3 kontrol.py
-      - run: python3 topla.py --ulke nl
-      - run: python3 telegram_yayinla.py out/bulten-*-nl.txt
+
+      - name: Dilim belirle
+        id: dilim
+        run: |
+          h=$(TZ=Europe/Istanbul date +%H)
+          case "$h" in
+            08) d=08 ;;
+            12) d=12 ;;
+            19) d=19 ;;
+            *)  d=24 ;;
+          esac
+          echo "kod=$d" >> "$GITHUB_OUTPUT"
+
+      - name: Tarama
+        if: github.event.schedule == '*/10 * * * *' || github.event_name == 'workflow_dispatch'
         env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 sistem.py --bir-kez
+
+      - name: Bülten yayınla
+        if: github.event.schedule != '*/10 * * * *'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_SECRET: ${{ secrets.REDDIT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID_NL }}
+          TELEGRAM_CHAT_ID_TR: ${{ secrets.TELEGRAM_CHAT_ID_TR }}
+          TELEGRAM_CHAT_ID_DE: ${{ secrets.TELEGRAM_CHAT_ID_DE }}
+          TELEGRAM_CHAT_ID_NL: ${{ secrets.TELEGRAM_CHAT_ID_NL }}
+          AI_LIMIT: "40"
+        run: python3 sistem.py --yayinla --dilim ${{ steps.dilim.outputs.kod }}
+
+      - name: Siteyi kaydet
+        run: |
+          git config user.name "Papix News"
+          git config user.email "papix-news@users.noreply.github.com"
+          git add site out
+          git diff --staged --quiet || git commit -m "bülten: $(date -u +%Y-%m-%dT%H:%M)"
+          git push

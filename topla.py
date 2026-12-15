@@ -13,7 +13,7 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -307,6 +307,26 @@ def pencere(ulke, mod):
     if n < bit:
         bit -= timedelta(days=1)
     bas = bit - timedelta(hours=ulke.get("pencere_saat", 20))
+    return bas.astimezone(timezone.utc), bit.astimezone(timezone.utc)
+
+
+DILIMLER = {"08": (0, 8), "12": (8, 12), "19": (12, 19), "24": (19, 24)}
+
+
+def pencere_dilim(ulke, dilim, gun=None):
+    """Bulten diliminin (bas, bit) araligi; UTC dondurur."""
+    tz = ZoneInfo(ulke.get("saat_dilimi", "Europe/Istanbul"))
+    if gun is None:
+        n = datetime.now(tz)
+        if dilim == "24":
+            gun = n.date() if n.hour >= 8 else n.date() - timedelta(days=1)
+        else:
+            gun = n.date()
+    elif isinstance(gun, str):
+        gun = date.fromisoformat(gun)
+    bas_saat, bit_saat = DILIMLER[dilim]
+    bas = datetime.combine(gun, time(bas_saat), tz)
+    bit = datetime.combine(gun, time(0), tz) + timedelta(hours=bit_saat)
     return bas.astimezone(timezone.utc), bit.astimezone(timezone.utc)
 
 

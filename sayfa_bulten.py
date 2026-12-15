@@ -23,6 +23,10 @@ border-bottom:1px solid var(--line);z-index:20}
 .bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
+.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
+border-radius:14px;padding:5px 12px;white-space:nowrap}
+.dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
 nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
@@ -102,8 +106,22 @@ def _kimlik(ad):
     return re.sub(r"[^a-z0-9]+", "-", ad.lower()).strip("-")
 
 
+def _dilimler(paket, ulke):
+    """Ayni gunun mevcut bulten dilimleri."""
+    cipler = []
+    for d, etiket in (("08", "08:00"), ("12", "12:00"), ("19", "19:00"), ("24", "24:00")):
+        if Path(f"site/bulten/{paket['gun']}-{d}").exists():
+            sinif = "dilim on" if paket.get("dilim") == d else "dilim"
+            cipler.append(f'<a class="{sinif}" href="{ulke["domain"]}/bulten/{paket["gun"]}-{d}/">'
+                          f'{etiket}</a>')
+    return "".join(cipler)
+
+
 def sayfa(paket, ulke):
     d = datetime.fromisoformat(paket["gun"])
+    yol = paket.get("yol") or paket["gun"]
+    dilim = paket.get("dilim") or ""
+    saat = f" — {dilim}:00 bülteni" if dilim else ""
     bolumler = paket["bolumler"]
     manset = bolumler[0] if bolumler else None
     gruplar = {}
@@ -120,17 +138,18 @@ def sayfa(paket, ulke):
 
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Papix News — {d.day} {AYLAR[d.month - 1]} bülteni</title>
+<title>Papix News — {d.day} {AYLAR[d.month - 1]}{saat}</title>
 <meta name="description" content="{len(bolumler)} haber, {len(gruplar) - 1} alan. Her sabah 08:00.">
 <meta property="og:title" content="Papix News — {d.day} {AYLAR[d.month - 1]} bülteni">
 <meta property="og:type" content="article">
-<meta property="og:url" content="{ulke['domain']}/bulten/{paket['gun']}/">
+<meta property="og:url" content="{ulke['domain']}/bulten/{yol}/">
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
-<link rel="canonical" href="{ulke['domain']}/bulten/{paket['gun']}/">
+<link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <style>{CSS}</style></head><body>
 <header><div class="bar"><a class="brand" href="{ulke['domain']}/"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">{GUNLER[d.weekday()]}, {d.day} {AYLAR[d.month - 1]}</span></div></header>
 {''.join(nav)}
+{('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
 <div class="wrap">"""]
 
     if manset:
@@ -217,7 +236,7 @@ def _govde(b):
     return "".join(parcalar)
 
 
-def haber_sayfasi(b, ulke, gun):
+def haber_sayfasi(b, ulke, gun, yol=None):
     kaynaklar = b.get("linkler") or [b["link"]]
     adlar = b.get("kaynaklar") or [b["kaynak"]]
     satirlar = []
@@ -243,18 +262,22 @@ def haber_sayfasi(b, ulke, gun):
 <div class="icerik">{_govde(b)}</div>
 <div class="kaynaklar"><h2>Kaynaklar</h2>{''.join(satirlar)}</div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="{ulke['domain']}/bulten/{gun}/">← Günün bülteni</a>
+<a class="geri" href="{ulke['domain']}/bulten/{yol or gun}/">← Günün bülteni</a>
 </div></body></html>"""
 
 
-def yaz(ulke_kod, gun=None):
+def yaz(ulke_kod, gun=None, dilim=None):
     gun = gun or date.today().isoformat()
     ulke = ULKELER[ulke_kod]
-    yol = Path(f"out/bolumler-{gun}-{ulke_kod}.json")
-    if not yol.exists():
+    ad = f"out/bolumler-{gun}-{dilim}-{ulke_kod}.json" if dilim else f"out/bolumler-{gun}-{ulke_kod}.json"
+    kaynak = Path(ad)
+    if not kaynak.exists():
         return None
-    paket = json.loads(yol.read_text(encoding="utf-8"))
-    hedef = Path(f"site/bulten/{gun}")
+    paket = json.loads(kaynak.read_text(encoding="utf-8"))
+    paket["gun"] = gun
+    paket["dilim"] = dilim or ""
+    paket["yol"] = f"{gun}-{dilim}" if dilim else gun
+    hedef = Path(f"site/bulten/{paket['yol']}")
     hedef.mkdir(parents=True, exist_ok=True)
     icerik = sayfa(paket, ulke)
     (hedef / f"{ulke_kod}.html").write_text(icerik, encoding="utf-8")
@@ -263,8 +286,26 @@ def yaz(ulke_kod, gun=None):
     for b in paket["bolumler"]:
         hd = Path(f"site/haber/{b['slug']}")
         hd.mkdir(parents=True, exist_ok=True)
-        (hd / "index.html").write_text(haber_sayfasi(b, ulke, gun), encoding="utf-8")
+        (hd / "index.html").write_text(haber_sayfasi(b, ulke, gun, paket["yol"]),
+                                       encoding="utf-8")
+    if dilim:
+        _gun_yonlendir(gun, ulke)
     return hedef
+
+
+def _gun_yonlendir(gun, ulke):
+    """Gunun son dilimine yonlendiren sayfa."""
+    for d in ("24", "19", "12", "08"):
+        if Path(f"site/bulten/{gun}-{d}").exists():
+            hedef = Path(f"site/bulten/{gun}")
+            hedef.mkdir(parents=True, exist_ok=True)
+            html_metin = (f'<!DOCTYPE html><meta charset="utf-8">'
+                          f'<meta http-equiv="refresh" content="0;url={ulke["domain"]}/bulten/{gun}-{d}/">'
+                          f'<link rel="canonical" href="{ulke["domain"]}/bulten/{gun}-{d}/">')
+            (hedef / f"{ulke['kod']}.html").write_text(html_metin, encoding="utf-8")
+            if ulke["kod"] == "tr":
+                (hedef / "index.html").write_text(html_metin, encoding="utf-8")
+            return
 
 
 def main():

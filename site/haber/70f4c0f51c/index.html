@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft cloud reliability woes continue with 11-hour Azure outage — Papix News</title>
+<meta name="description" content="Tooling and permissions issues led to a delay in automated recovery.">
+<meta property="og:image" content="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Microsoft_Azure_Storage_Racks.png">
+<meta property="og:url" content="https://papixnews.com.tr/haber/70f4c0f51c/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
+body{background:var(--bg);color:var(--ink);line-height:1.45;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--accent)}
+.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
+border-radius:14px;padding:5px 12px;white-space:nowrap}
+.dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tarih{font-size:12px;color:var(--muted)}
+nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
+cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+.etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1 a{color:var(--ink);text-decoration:none}
+.ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
+.kaynak{font-size:12px;color:var(--muted)}
+.gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.bolum{margin-top:8px;border-top:1px solid var(--line)}
+.bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
+font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
+padding:18px 0 14px;cursor:pointer}
+.bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
+.bolum .liste{display:none;padding-bottom:10px}
+.bolum.acik .liste{display:block}
+.haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
+text-decoration:none;color:inherit}
+.haber:last-child{border-bottom:0}
+.haber .metin{flex:1;min-width:0}
+.haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
+.haber .alt{font-size:12px;color:var(--muted)}
+.haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
+.reklam p{font-size:13.5px;color:#3a3a3c}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer a{color:var(--accent);text-decoration:none}
+.geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
+.icerik p{font-size:16.5px;line-height:1.6;margin-bottom:16px}
+.icerik p:first-of-type::first-letter{float:left;font-family:Georgia,serif;font-size:52px;line-height:.9;padding:4px 8px 0 0}
+.kaynaklar{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.kaynaklar a:hover{color:var(--accent)}
+@media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
+</style></head><body>
+<header><div class="bar"><a class="brand" href="https://papixnews.com.tr/"><span class="dot"></span>Papix <b>News</b></a>
+<span class="tarih">2026-12-14</span></div></header>
+<div class="wrap">
+<div class="etiket">KALAN EN İYİ HABERLER</div>
+<h1>Microsoft cloud reliability woes continue with 11-hour Azure outage</h1>
+<span class="kaynak">1 kaynak: Ars Technica</span>
+<img class="gorsel" src="https://cdn.arstechnica.net/wp-content/uploads/2026/12/Microsoft_Azure_Storage_Racks.png" alt="Microsoft cloud reliability woes continue with 11-hour Azure outage" loading="lazy" decoding="async" onerror="this.style.display='none'">
+<div class="icerik"><p><b>Tooling and permissions issues led to a delay in automated recovery.</b></p><p>86 ... ... ... Credit: Microsoft Credit: Microsoft Text settings Story text Size Small Standard Large Width * Standard Wide Links Standard Orange * Subscribers only Learn more Minimize to nav Microsoft has provided its own account of an Azure outage that ran for more than 11 hours and contributed to hundreds of flight cancellations in India. Full details of the event are still developing, as Microsoft has not released a Post-Incident Review (PIR) yet. The company was quick to assure the public that the initial investigation revealed “no evidence that this incident was caused by a cybersecurity event.”</p><p>According to Microsoft’s report, the outage lasted from December 13 at 17:20 UTC until 04:30 UTC on December 14. “Affected customers experienced failed storage operations, increased latency, and intermittent availability,” the company said, adding that “other Azure services that depend on the impacted storage infrastructure, including virtual machines and database services, also experienced disruption.” A subset of Azure Storage clusters failed, and those failures cascaded and took down systems that depended on them.</p><p>The Azure outage can be traced to its Host Agent, specifically RDAgent, the software that manages the Azure Storage servers. Microsoft identified indications of memory corruption within the agent that may have contributed to it unexpectedly terminating or refusing to start. In an effort to prevent the failures from spreading, Microsoft suspended activity across its standard deployment systems at 19:20 UTC, and the rate of new server failures stabilized. Microsoft’s engineers say that the underlying causes of the memory corruption are still under investigation.</p><p>The Microsoft incident response team was able to determine a manual recovery procedure on affected servers. After validating this procedure and applying it to 7 percent of affected storage scale units, the procedure was automated and distributed to the rest of the impacted servers. Microsoft’s report notes that recovery efforts were delayed: “Initial challenges with recovery tooling and permissions delayed broader automation, while we continued restoring affected infrastructure manually.” According to Microsoft’s incident summary, there was a period of three hours and 35 minutes from the time of validating the recovery procedure to the automated rollout.</p><p>The cloud outage had wide-reaching effects beyond just lack of cloud storage access. IndiGo , the largest airline in India, was forced to cancel hundreds of flights as the outage contributed to downtime for the airline’s critical operational systems. Per reporting from The Indian Express , “a total of 51,264 passengers were estimated to have been impacted, of which 31,134 had been rebooked on alternative flights and 3,497 had opted for refunds. The airline was working to resolve the issues for the remaining passengers.”</p><p>The Azure outage comes at a difficult time for the cloud services provider. The downtime came roughly one month after the November 12 Microsoft 365 outage that disrupted systems around the world. That incident led Microsoft to release internal “Code Red” memos that call for an overhaul of the company’s incident and engineering response procedures, as reported by Ars. The initiative outlined plans to push faster recovery mechanisms, partition traffic geographically, and improve incident-response practices. The memos set a one-hour recovery goal for major incidents. That target applied to the Microsoft 365 organization, a separate division of Microsoft from the Azure Storage infrastructure that failed over the weekend.</p><p>Microsoft says that its investigation into the Azure outage remains ongoing, but that a preliminary post-incident review should be available within 72 hours of mitigation, which could help illuminate what change led to the memory corruption.</p><p>86 Comments Comments Forum view Loading comments... Prev story Next story Most Read 1. A month after declaring &quot;Code Red,&quot; Microsoft suffers another outage 2. SpaceX&#x27;s next Starship flight will shut main engines down 1 second earlier 3. The looming shortage of astronaut transportation is no longer theoretical 4. One of the most critical Windows vulnerabilities ever keeps getting hammered 5. The Nissan Sentra review: Someone remembered how to make a good car Customize Ars Technica has been separating the signal from the noise for over 25 years. With our unique combination of technical savvy and wide-ranging interest in the technological arts and sciences, Ars is the trusted source in a sea of information. After all, you don’t need to know everything, only what’s important.</p></div>
+<div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/" target="_blank" rel="noopener">Ars Technica — orijinal haberi aç</a></div>
+<div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
+<a class="geri" href="https://papixnews.com.tr/bulten/2026-12-14-24/">← Günün bülteni</a>
+</div></body></html>
