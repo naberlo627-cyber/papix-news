@@ -197,6 +197,30 @@
           {
             "ad": "Milliyet Cadde",
             "url": "https://www.milliyet.com.tr/rss/rssNew/CaddeRss.xml"
+          },
+          {
+            "ad": "CNN Türk Magazin",
+            "url": "https://www.cnnturk.com/feed/rss/magazin/news"
+          },
+          {
+            "ad": "Medyafaresi",
+            "url": "https://www.medyafaresi.com/rss"
+          },
+          {
+            "ad": "Magazin Kolik",
+            "url": "https://www.magazinkolik.com/rss"
+          },
+          {
+            "ad": "Birsen Altuntaş",
+            "url": "https://www.birsenaltuntas.com/feed"
+          },
+          {
+            "ad": "A Haber Magazin",
+            "url": "https://www.ahaber.com.tr/rss/magazin.xml"
+          },
+          {
+            "ad": "Milliyet Kültür",
+            "url": "https://www.milliyet.com.tr/rss/rssNew/KulturSanatRss.xml"
           }
         ],
         "agirlik": 1,
