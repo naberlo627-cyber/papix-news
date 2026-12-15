@@ -2,6 +2,7 @@
 """Haber sayfasindan ozet ve paragraflari ceker (ucretsiz, API yok)."""
 import html
 import json
+import os
 import re
 import sqlite3
 import urllib.request
@@ -112,8 +113,13 @@ def zenginlestir(con, paket, sinir=140):
         pass
     try:
         import ai
+        sinir = int(os.environ.get("AI_LIMIT", "0"))
+        sayi = 0
         for b in paket["bolumler"]:
+            if sinir and sayi >= sinir:
+                break
             metin = ai.yaz(con, b)
+            sayi += 1 if metin else 0
             if metin:
                 b["ai_metin"] = metin
     except Exception as e:
