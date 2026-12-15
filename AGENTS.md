@@ -47,12 +47,23 @@ Workflow bunları okuyor, tanımlı değilse ilgili özellik sessizce atlanıyor
 2. Pages kontrolü — workflow içinde `configure-pages` zaten var, ilk kurulum elle kaldı.
 3. Repo oluşturma — fine-grained token repo açamıyor, klasik token (`repo`+`workflow`) gerekiyor.
 
+## İlk CI çalıştırmasında çıkan hatalar (düzeltildi)
+
+1. `can't compare offset-naive and offset-aware datetimes` — bazı RSS feed'leri saat dilimi
+   olmayan tarih veriyor. Çözüm: `topla.tarih()` ve `sistem._oku()` tarihleri UTC'ye sabitliyor,
+   `kumele()` karşılaştırmadan önce normalize ediyor.
+2. `no such table: icerik` — `icerik.zenginlestir()` başka modülün bağlantısıyla çağrılıyordu,
+   tablo yoktu. Çözüm: fonksiyon kendi tablosunu `CREATE TABLE IF NOT EXISTS` ile açıyor.
+3. `git add site out` → `out/` .gitignore'da olduğu için exit 1. Çözüm: sadece `site` ekleniyor.
+
 ## Bilinen tuzaklar
 
 - GitHub Actions workflow dosyası değiştiren push için token'da `workflow` izni şart.
 - Fine-grained PAT repo oluşturamaz: `POST /user/repos` → 403.
 - `gh auth login` token'da `read:org` istiyor; yoksa secret'lar curl + PyNaCl ile yazılmalı.
 - Pages ücretsiz planda yalnızca public repoda çalışır.
+- Başarısız bir koşuyu "rerun" etmek `github-pages` artifact'ini ikinci kez üretir ve
+  `deploy-pages` "Multiple artifacts" hatası verir. Çözüm: rerun yerine yeni `workflow_dispatch` tetikle.
 - Groq ücretsiz katman: **100 istek/gün**, 8.000 token/dakika. Gemini 2.0 Flash: 1.500 istek/gün.
 - `gemini-2.5-flash` ücretsiz katmanda 250 istek/gün — bülten için yetmez.
 - AI_LIMIT=0 sınırsız demek, dikkat: bütün bülteni tek çalıştırmada yazar.
