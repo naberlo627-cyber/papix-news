@@ -117,3 +117,13 @@ Yeni düzen:
 
 Tüm sayfalar `site/style.css` dosyasını kullanıyor (`../../style.css`). Tasarım değişikliği
 için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların içine CSS gömülmüyor.
+
+## 16 Aralık 2026 — üçüncü tur
+
+- "Gözden Kaçmasın": bülten sayfasında 2-3 kart; görsel solda, kırmızı panel sağda,
+  "Haberi görüntüle →" düğmesi. Görseli olan haberlerden seçilir.
+- "Görüşler ne dedi": haber sayfasında iki yayının özeti yan yana. `_kamp()` ile
+  iktidar/muhalefet çizgisinden birer yayın seçilir; yoksa ilk iki yayın.
+  Kapsam şu an düşük (%7): kümeleme 2+ yayın bulmayı gerektiriyor.
+- "kaynak" kelimesi görünen metinden kaldırıldı (`_t()` sözlüğü). CSS sınıf adlarında
+  (`class="kaynak"`) duruyor, görünmüyor.
