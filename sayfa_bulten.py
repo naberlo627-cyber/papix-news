@@ -53,7 +53,9 @@ padding:18px 0 12px;cursor:pointer}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
 .onizleme{display:block;padding-bottom:14px}
-.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.onizleme a{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:6px 0;
+color:#2b2b2e;text-decoration:none}
+.onizleme a:hover{color:var(--accent)}
 .bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:15px 0;text-decoration:none;color:inherit}
 .haber .metin{flex:1;min-width:0}
@@ -286,7 +288,9 @@ def sayfa(paket, ulke):
         items = gruplar[bolum]
         kim = _kimlik(bolum)
         acik = " acik" if i == 0 else ""
-        onizleme = "".join(f'<b>{html.escape(x["baslik"])}</b>' for x in items[:3])
+        onizleme = "".join(
+            f'<a href="{kok}haber/{x["slug"]}/">{html.escape(x["baslik"])}</a>'
+            for x in items[:3])
         parca.append(f'<section class="bolum{acik}" id="b-{kim}">'
                      f'<button onclick="ac(\'{kim}\')">{html.escape(bolum)}'
                      f'</button>'
