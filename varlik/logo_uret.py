@@ -15,9 +15,8 @@ BOYUT = 34 * S
 SIYAH = (17, 17, 17, 255)
 KIRMIZI = (224, 67, 31, 255)
 
-AYAR = {("P", "a"): -22, ("a", "p"): -10, ("p", "i"): -8, ("i", "x"): -12,
-        ("N", "e"): -18, ("e", "w"): -10, ("w", "s"): -10}
-IZ = -16
+# murekkep kutulari arasinda birakilacak bosluk (em)
+HEDEF = 0.020
 
 
 def yazi_tipi(dosya, agirlik, boyut):
@@ -29,15 +28,18 @@ def yazi_tipi(dosya, agirlik, boyut):
     return f
 
 
-def kelime(font, metin, boyut, iz=IZ):
-    parcalar, x, onceki = [], 0.0, ""
-    for h in metin:
-        if onceki:
-            x += (iz + AYAR.get((onceki, h), 0)) / 1000 * boyut
-        parcalar.append((h, x))
-        x += font.getlength(h)
-        onceki = h
-    return parcalar, x
+def kelime(font, metin, boyut, hedef=HEDEF):
+    """Harf harf dizilis; aralik murekkep kutularindan olculur."""
+    parcalar, kalem = [], 0.0
+    for i, h in enumerate(metin):
+        if i:
+            onceki = metin[i - 1]
+            dogal = (font.getlength(onceki) + font.getbbox(h)[0]
+                     - font.getbbox(onceki)[2])
+            kalem += hedef * boyut - dogal
+        parcalar.append((h, kalem))
+        kalem += font.getlength(h)
+    return parcalar, kalem
 
 
 def uret(cikti, yukseklik_px=None, italik=False, olcek=0.9, agirlik="Bold"):
