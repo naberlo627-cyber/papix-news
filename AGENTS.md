@@ -208,3 +208,10 @@ tek paragrafa iner. Manset 2 cumle, haber sayfasi 3 cumle (320 karakter).
 `workflow_dispatch` girdisi `dilim` = `all` ise 08 12 19 24 sirayla yeniden
 yayinlanir; o gun var olmayan dilim atlanir. Job suresi 45 dk.
 Manset basligi `.ust h2` ile 3 satirla sinirli.
+
+### Logo / yer tutucu gorsel eleme (16 Aralik)
+
+`gorsel_uygun()` adreste dummy, default, placeholder, no-image, logo, fallback
+gecen gorselleri eler. `gorsel_icerik_iyi()` indirip bakar: 480x240 alti,
+en-boy 2.6 ustu ya da tek rengin %40'i gecen gorseller logo sayilir.
+Gorsel onbellegi `gorsel_v2` tablosunda (eski kayitlar yeniden denetlenir).

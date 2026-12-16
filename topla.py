@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import html
 import json
+import io
 import sqlite3
 import re
 import sys
@@ -223,9 +224,46 @@ _OG_KALIP = (r'property=["\']og:image:secure_url["\']\s+content=["\']([^"\']+)',
              r'name=["\']twitter:image["\']\s+content=["\']([^"\']+)')
 
 
+GORSEL_KOTU = ("dummy", "default", "placeholder", "no-image", "noimage",
+               "logo", "fallback", "brand-default", "paylas-default")
+
+
+def gorsel_uygun(url):
+    """Kanal logosu / yer tutucu gorselleri adresten ayiklar."""
+    a = (url or "").lower()
+    if not a.startswith("http"):
+        return False
+    return not any(k in a for k in GORSEL_KOTU)
+
+
+def gorsel_icerik_iyi(url, zaman=8):
+    """Duz zeminli logo/yer tutucu gorselleri icerikten ayiklar."""
+    try:
+        from PIL import Image
+    except Exception:
+        return True
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=zaman) as y:
+            ham = y.read(400_000)
+        im = Image.open(io.BytesIO(ham)).convert("RGB")
+    except Exception:
+        return True
+    g, yuk = im.size
+    if g < 480 or yuk < 240:
+        return False
+    if g / max(yuk, 1) > 2.6:
+        return False
+    kucuk = im.resize((64, 36))
+    renkler = kucuk.getcolors(64 * 36) or []
+    if renkler and max(renkler)[0] / (64 * 36) > 0.40:
+        return False
+    return True
+
+
 def _gorsel_db(db="papix.db"):
     con = sqlite3.connect(db, timeout=30)
-    con.execute("CREATE TABLE IF NOT EXISTS gorsel(link TEXT PRIMARY KEY, url TEXT, eklendi TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS gorsel_v2(link TEXT PRIMARY KEY, url TEXT, eklendi TEXT)")
     con.commit()
     return con
 
@@ -234,7 +272,7 @@ def og_gorsel(link, zaman=6):
     """Haber sayfasindan birincil gorseli (og:image) ceker."""
     con = _gorsel_db()
     try:
-        r = con.execute("SELECT url FROM gorsel WHERE link=?", (link,)).fetchone()
+        r = con.execute("SELECT url FROM gorsel_v2 WHERE link=?", (link,)).fetchone()
         if r:
             return r[0] or ""
         req = urllib.request.Request(link, headers={"User-Agent": UA})
@@ -250,12 +288,11 @@ def og_gorsel(link, zaman=6):
             url = "https:" + url
         elif url.startswith("/"):
             url = urllib.parse.urljoin(link, url)
-        if not url.startswith("http"):
+        if not url.startswith("http") or not gorsel_uygun(url) or not gorsel_icerik_iyi(url):
             url = ""
-        if url:
-            con.execute("INSERT OR REPLACE INTO gorsel(link, url, eklendi) VALUES(?,?,?)",
-                        (link, url, datetime.now(timezone.utc).isoformat()))
-            con.commit()
+        con.execute("INSERT OR REPLACE INTO gorsel_v2(link, url, eklendi) VALUES(?,?,?)",
+                    (link, url, datetime.now(timezone.utc).isoformat()))
+        con.commit()
         return url
     except Exception:
         return ""

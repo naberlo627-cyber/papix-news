@@ -209,8 +209,14 @@ FILIGRANLI = ("aa.com.tr", "anadolu", "iha.com.tr", "dha.com.tr", "gettyimages",
               "shutterstock", "alamy", "depophotos", "imago-images", "apimages")
 
 
+GORSEL_KOTU = ("dummy", "default", "placeholder", "no-image", "noimage",
+               "logo", "fallback", "brand-default", "paylas-default")
+
+
 def _gorsel_uygun(url):
-    return bool(url)
+    """Kanal logosu / yer tutucu gorselleri gosterme."""
+    a = (url or "").lower()
+    return a.startswith("http") and not any(k in a for k in GORSEL_KOTU)
 
 
 REKLAM = {"ust": "", "liste": "", "yan": "", "haber": ""}
