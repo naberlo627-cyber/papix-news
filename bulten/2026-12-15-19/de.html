@@ -124,17 +124,23 @@ Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 <aside><h2>Bölümler</h2><a href="#b-deutschland" onclick="bolumAc('deutschland');return false;">Deutschland<span>6</span></a><a href="#b-wirtschaft" onclick="bolumAc('wirtschaft');return false;">Wırtschaft<span>6</span></a><a href="#b-ki-technik" onclick="bolumAc('ki-technik');return false;">Kı &amp; Technık<span>6</span></a><a href="#b-sport" onclick="bolumAc('sport');return false;">Sport<span>1</span></a><a href="#b-panorama" onclick="bolumAc('panorama');return false;">Panorama<span>6</span></a><a href="#b-weitere-meldungen" onclick="bolumAc('weitere-meldungen');return false;">Weıtere Meldungen<span>6</span></a><div class="reklam yan"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
 </aside>
 </div><script>
-function ac(id){var b=document.getElementById('b-'+id);if(!b)return;
-var a=b.classList.contains('acik');
-document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-if(!a){b.classList.add('acik');var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
-b.scrollIntoView({behavior:'smooth',block:'start'});}}
-function bolumAc(id,el){var b=document.getElementById('b-'+id);if(!b)return;
+function bolumAc(id,el){
+var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
 b.classList.add('acik');
 if(!el)el=document.querySelector('[data-t="'+id+'"]');
 if(el)el.classList.add('on');
+if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
+function bolumGeri(){
+var id=(location.hash||'').replace('#b-','');
+var b=id?document.getElementById('b-'+id):null;if(!b)return false;
+document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
+document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
+b.classList.add('acik');
+var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+return true;}
+window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
+bolumGeri();
 </script></body></html>
