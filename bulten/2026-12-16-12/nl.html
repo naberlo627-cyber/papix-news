@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://papixnews.nl/bulten/2026-12-16-12/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
 <header><div class="bar"><a class="brand" href="../../bulten/2026-12-16-12/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a></div></header>
-<nav><div class="ic"><button class="on" data-t="nederland" onclick="bolumAc('nederland',this)">Nederland</button><button data-t="economie" onclick="bolumAc('economie',this)">Economıe</button><button data-t="ai-tech" onclick="bolumAc('ai-tech',this)">Aı &amp; Tech</button><button data-t="sport" onclick="bolumAc('sport',this)">Sport</button><button data-t="meer-nieuws" onclick="bolumAc('meer-nieuws',this)">Meer Nıeuws</button></div></nav>
+<nav><div class="ic"><button class="on" data-t="nederland" onclick="bolumAc('nederland',this)">Nederland</button><button data-t="economie" onclick="bolumAc('economie',this)">Economıe</button><button data-t="ai-tech" onclick="bolumAc('ai-tech',this)">Aı &amp; Tech</button><button data-t="sport" onclick="bolumAc('sport',this)">Sport</button><button data-t="meer-nieuws" onclick="bolumAc('meer-nieuws',this)">Meer Nıeuws</button><select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)"><option value="nederland">Nederland</option><option value="economie">Economıe</option><option value="ai-tech">Aı &amp; Tech</option><option value="sport">Sport</option><option value="meer-nieuws">Meer Nıeuws</option></select></div></nav>
 <div class="dilimler"><a class="dilim on" href="../../bulten/2026-12-16-12/">12:00</a><a class="dilim" href="../../bulten/2026-12-16-19/">19:00</a></div>
 <div class="wrap bolumlu"><main>
 <div class="reklam ust"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
@@ -94,7 +94,7 @@
 </section>
 <div class="reklam liste"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
 <section class="bolumler-alt" id="b-gundemdekiler"><h2>Gündemdekiler</h2><div class="liste">
-<div class="trendler"><span>nesrin cavadzade</span><span>hakim</span><span>gvvv - feyenoord</span><span>kızılyıldız</span><span>danilo</span><span>toty</span><span>al nasr</span><span>al nassr</span><span>ios</span><span>promosyon</span></div></section>
+<div class="trendler"><span>nesrin cavadzade</span><span>hakim</span><span>gvvv - feyenoord</span><span>kızılyıldız</span><span>danilo</span><span>toty</span><span>al nasr</span><span>al nassr</span><span>ios</span><span>2027 altın beklentisi</span></div></section>
 <footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 </main>
@@ -108,6 +108,7 @@ document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('
 b.classList.add('acik');
 if(!el)el=document.querySelector('[data-t="'+id+'"]');
 if(el)el.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
@@ -117,6 +118,7 @@ document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
 b.classList.add('acik');
 var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 return true;}
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();

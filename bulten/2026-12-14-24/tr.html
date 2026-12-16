@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://papixnews.com.tr/bulten/2026-12-14-24/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
 <header><div class="bar"><a class="brand" href="../../bulten/2026-12-14-24/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a></div></header>
-<nav><div class="ic"><button class="on" data-t="t-rki-ye" onclick="bolumAc('t-rki-ye',this)">Türkiye</button><button data-t="d-nya" onclick="bolumAc('d-nya',this)">Dünya</button><button data-t="ekonomi" onclick="bolumAc('ekonomi',this)">Ekonomi</button><button data-t="yapay-zek" onclick="bolumAc('yapay-zek',this)">Yapay Zekâ</button><button data-t="spor" onclick="bolumAc('spor',this)">Spor</button><button data-t="d-nya-sporu" onclick="bolumAc('d-nya-sporu',this)">Dünya Sporu</button><button data-t="e-i-ti-m-sa-lik" onclick="bolumAc('e-i-ti-m-sa-lik',this)">Eğitim &amp; Sağlık</button><button data-t="kalan-en-i-yi-haberler" onclick="bolumAc('kalan-en-i-yi-haberler',this)">Kalan En Iyi Haberler</button><button data-t="en-e-lenceli" onclick="bolumAc('en-e-lenceli',this)">En Eğlenceli</button><button data-t="en-i-lgi-n" onclick="bolumAc('en-i-lgi-n',this)">En Ilginç</button></div></nav>
+<nav><div class="ic"><button class="on" data-t="t-rki-ye" onclick="bolumAc('t-rki-ye',this)">Türkiye</button><button data-t="d-nya" onclick="bolumAc('d-nya',this)">Dünya</button><button data-t="ekonomi" onclick="bolumAc('ekonomi',this)">Ekonomi</button><button data-t="yapay-zek" onclick="bolumAc('yapay-zek',this)">Yapay Zekâ</button><button data-t="spor" onclick="bolumAc('spor',this)">Spor</button><button data-t="d-nya-sporu" onclick="bolumAc('d-nya-sporu',this)">Dünya Sporu</button><button data-t="e-i-ti-m-sa-lik" onclick="bolumAc('e-i-ti-m-sa-lik',this)">Eğitim &amp; Sağlık</button><button data-t="kalan-en-i-yi-haberler" onclick="bolumAc('kalan-en-i-yi-haberler',this)">Kalan En Iyi Haberler</button><button data-t="en-e-lenceli" onclick="bolumAc('en-e-lenceli',this)">En Eğlenceli</button><button data-t="en-i-lgi-n" onclick="bolumAc('en-i-lgi-n',this)">En Ilginç</button><select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)"><option value="t-rki-ye">Türkiye</option><option value="d-nya">Dünya</option><option value="ekonomi">Ekonomi</option><option value="yapay-zek">Yapay Zekâ</option><option value="spor">Spor</option><option value="d-nya-sporu">Dünya Sporu</option><option value="e-i-ti-m-sa-lik">Eğitim &amp; Sağlık</option><option value="kalan-en-i-yi-haberler">Kalan En Iyi Haberler</option><option value="en-e-lenceli">En Eğlenceli</option><option value="en-i-lgi-n">En Ilginç</option></select></div></nav>
 <div class="dilimler"><a class="dilim" href="../../bulten/2026-12-14-08/">08:00</a><a class="dilim" href="../../bulten/2026-12-14-12/">12:00</a><a class="dilim" href="../../bulten/2026-12-14-19/">19:00</a><a class="dilim on" href="../../bulten/2026-12-14-24/">24:00</a></div>
 <div class="wrap bolumlu"><main>
 <div class="reklam ust"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
@@ -241,6 +241,7 @@ document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('
 b.classList.add('acik');
 if(!el)el=document.querySelector('[data-t="'+id+'"]');
 if(el)el.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
@@ -250,6 +251,7 @@ document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
 b.classList.add('acik');
 var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 return true;}
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();
