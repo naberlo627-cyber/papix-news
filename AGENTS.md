@@ -171,3 +171,11 @@ Deger bos ise yer tutucu kutu basilir; doldurulunca gercek reklam kodu basilir.
 - `haber` : haber sayfasi, 2. paragraftan sonra (min 250px)
 
 CSS: `.reklam`, `.reklam.ust/.liste/.yan/.haber`, `.retiket`, `.rbos`.
+
+### Sekmeli ana sayfa (16 Aralik)
+
+- Her bolum kendi mansetiyla acilir: `.ust` blogu bolumun icine tasindi.
+  i==0 ise global manset (bolum == "MANŞET") kullanilir, digerlerinde bolumun ilk haberi.
+- Bolumler `display:none`, secilen `.acik` olur; nav `bolumAc(id, this)`.
+- `scroll-margin-top:112px` (sabit baslik + nav payi).
+- Gundemdekiler: satir degil, `.trendler span` etiketleri; Latin disi (Arap/Kiril/Ibrani) elenir.

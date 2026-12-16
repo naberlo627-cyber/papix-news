@@ -38,9 +38,9 @@ cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:26px 0 8px}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+h1,.ust h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
 letter-spacing:-.022em;margin-bottom:12px}
-h1 a{color:var(--ink);text-decoration:none}
+h1 a,.ust h2 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
@@ -48,8 +48,10 @@ margin:14px 0 20px;background:#f2f2f7;display:block}
 .ust .gorsel{max-height:400px;aspect-ratio:16/9}
 .bolum{display:none;margin-top:30px;scroll-margin-top:112px}
 .bolum.acik{display:block}
-.bolum h2,.bolumler-alt h2{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
+.bolumler-alt h2{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
 color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
+.trendler{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}
+.trendler span{background:#F1EDE2;color:#2b2b2e;font-size:14px;padding:9px 15px;border-radius:999px}
 .bolumler-alt{margin-top:30px;scroll-margin-top:112px}
 .bolum .liste{padding-bottom:10px}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:15px 0;text-decoration:none;color:inherit}
@@ -255,12 +257,6 @@ def sayfa(paket, ulke):
 {_reklam("ust")}
 """]
 
-    if manset:
-        parca.append(f"""<div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="{kok}haber/{manset['slug']}/">{html.escape(manset['baslik'])}</a></h1>
-<p>{_t(manset.get('ozet') or '')}</p>
-{_img(manset.get('gorsel', ''), 'gorsel', manset['baslik'])}</div>""")
-
     secili = []
     for bolum in bolum_adlari[1:]:
         for b in gruplar[bolum][1:3]:
@@ -270,6 +266,30 @@ def sayfa(paket, ulke):
                 break
         if len(secili) == 3:
             break
+    for i, bolum in enumerate(bolum_adlari):
+        items = list(gruplar[bolum])
+        kim = _kimlik(bolum)
+        acik = " acik" if i == 0 else ""
+        if i == 0 and manset and manset.get("bolum") not in bolum_adlari:
+            one, etiket = manset, "Manşet"
+        else:
+            one, etiket = (items.pop(0) if items else None), _baslik(bolum)
+        parca.append(f'<section class="bolum{acik}" id="b-{kim}">')
+        if one:
+            parca.append(f"""<div class="ust"><div class="etiket">{html.escape(etiket)}</div>
+<h2><a href="{kok}haber/{one['slug']}/">{html.escape(one['baslik'])}</a></h2>
+<p>{_t(one.get('ozet') or '')}</p>
+{_img(one.get('gorsel', ''), 'gorsel', one['baslik'])}</div>""")
+        parca.append('<div class="liste">')
+        for j, b in enumerate(items, 1):
+            ek = len(set(b.get("kaynaklar") or [b["kaynak"]]))
+            alt = html.escape(b["kaynak"])
+            parca.append(f"""<a class="haber" href="{kok}haber/{b['slug']}/">
+<div class="metin"><h3>{html.escape(b['baslik'])}</h3>
+</div>
+{_img(b.get('gorsel', ''), '', b['baslik'])}</a>""")
+        parca.append("</div></section>")
+
     if secili:
         kartlar = "".join(
             f'<a class="kart" href="{kok}haber/{b["slug"]}/">'
@@ -280,31 +300,17 @@ def sayfa(paket, ulke):
         parca.append('<section class="kacmasin"><h2>Gözden Kaçmasın</h2>'
                      f'<div class="kartlar">{kartlar}</div></section>')
 
-    for i, bolum in enumerate(bolum_adlari):
-        items = gruplar[bolum]
-        kim = _kimlik(bolum)
-        acik = " acik" if i == 0 else ""
-        parca.append(f'<section class="bolum{acik}" id="b-{kim}">'
-                     f'<h2>{html.escape(bolum)}</h2><div class="liste">')
-        for j, b in enumerate(items, 1):
-            ek = len(set(b.get("kaynaklar") or [b["kaynak"]]))
-            alt = html.escape(b["kaynak"])
-            parca.append(f"""<a class="haber" href="{kok}haber/{b['slug']}/">
-<div class="metin"><h3>{html.escape(b['baslik'])}</h3>
-</div>
-{_img(b.get('gorsel', ''), '', b['baslik'])}</a>""")
-        parca.append("</div></section>")
-
     parca.append(_reklam("liste"))
 
     trendler = paket.get("trendler") or []
     if trendler:
         parca.append('<section class="bolumler-alt" id="b-gundemdekiler">'
                      f'<h2>Gündemdekiler</h2><div class="liste">')
-        for t in trendler:
-            parca.append(f'<div class="haber"><div class="metin"><h3>{html.escape(t)}</h3>'
-                         '<span class="alt">Google Trends · Türkiye</span></div></div>')
-        parca.append("</div></section>")
+        latin = [t for t in trendler
+                 if not re.search(r"[\u0400-\u04FF\u0600-\u06FF\u0590-\u05FF]", t)]
+        parca.append('<div class="trendler">'
+                     + "".join(f'<span>{html.escape(t)}</span>' for t in latin)
+                     + "</div></section>")
 
     parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
