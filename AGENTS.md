@@ -142,3 +142,6 @@ için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların 
 | 8 | Gorsel arama (og:image) | bekliyor |
 | 9 | Kumeleme gevsetme ("Gorusler" kapsamini artirmak icin) | bekliyor |
 | 10 | Video eslestirme (YouTube anahtari gerek) | bekliyor |
+| 11 | Yayin adlarinin siteden kaldirilmasi | bitti |
+| 12 | Filigranli ajans gorsellerinin elenmesi | bitti |
+| 13 | Yayin gorsellerinin tamamen kaldirilip kendi gorselimize gecis | karar bekliyor |

@@ -32,7 +32,8 @@ Kurallar:
   "Bu bilgi şu an için mevcut değil", "Henüz açıklanmadı", "Ayrıntı paylaşılmadı".
 - "kaynak", "kaynakta", "haberde" kelimelerini kullanma; gazeteci gibi yaz.
 - Abartı, sıfat yığını, tıklama tuzağı yok.
-- Kaynağı adıyla an: "BBC Türkçe'ye göre".
+- Yayın adı verme: "Hürriyet'e göre", "BBC Türkçe'ye göre" gibi ifadeler YASAK.
+  Yerine "Gelen bilgilere göre", "Açıklamada", "Haberlerde" yaz.
 - Başlık yazma, sadece metni döndür."""
 
 def _cagri(api_key, istem, zaman=40):

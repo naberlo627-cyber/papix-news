@@ -113,19 +113,66 @@ b.scrollIntoView({behavior:'smooth',block:'start'});}
 KAYNAK_DEGIS = [("kaynaklarda", "haberlerde"), ("kaynakların", "haberlerin"),
                 ("kaynakları", "haberleri"), ("kaynaklar", "haberler"),
                 ("kaynağı", "haberi"), ("kaynağa", "habere"), ("kaynağın", "haberin"),
+                ("Kaynaklarda", "Haberlerde"), ("Kaynakların", "Haberlerin"),
+                ("Kaynakları", "Haberleri"), ("Kaynaklar", "Haberler"),
+                ("Kaynağı", "Haberi"), ("Kaynağa", "Habere"), ("Kaynağın", "Haberin"),
                 ("Kaynak", "Haber"), ("kaynak", "haber")]
 
 
-def _t(metin):
-    """Metinde 'kaynak' kelimesi geçmesin."""
-    s = html.escape(metin or "")
-    for a, b in KAYNAK_DEGIS:
-        s = s.replace(a, b)
+def _yayin_adlari():
+    adlar = {"Hürriyet", "Sözcü", "NTV", "Sabah", "Cumhuriyet", "BirGün", "Yeni Şafak",
+             "Habertürk", "TRT Haber", "Anadolu Ajansı", "BBC Türkçe", "Deutsche Welle",
+             "DW Türkçe", "Reuters", "Bloomberg", "The Guardian", "DHA", "İHA", "Takvim",
+             "Akşam", "Yeniçağ", "Evrensel", "Korkusuz", "A Haber", "Star", "Milat",
+             "Güneş", "Yeni Akit", "Halk TV", "Tele1", "Gazete Duvar", "T24", "Medyascope",
+             "Bild", "Spiegel", "FAZ", "Süddeutsche", "Zeit", "Welt", "Tagesschau",
+             "NOS", "NRC", "Volkskrant", "Telegraaf", "AD.nl", "RTL Nieuws"}
+    try:
+        for u in json.loads(Path("ulkeler.json").read_text(encoding="utf-8")):
+            for k in u.get("kategoriler", []):
+                for kyn in k.get("kaynaklar", []):
+                    ad = (kyn.get("ad") or "").strip()
+                    if ad:
+                        adlar.add(ad)
+    except Exception:
+        pass
+    return sorted((a for a in adlar if len(a) > 3), key=len, reverse=True)
+
+
+YAYINLAR = _yayin_adlari()
+
+
+def _yayin_temizle(s):
+    desen = "|".join(re.escape(a) for a in YAYINLAR)
+    s = re.sub(rf"(?:{desen})(?:['’][a-zçğıöşü]+)?", "haber sitesi", s)
+    s = re.sub(r"haber sitesi\s*(?:['’]?[a-zçğıöşü]+)?\s*(?:haberine|haberinde|"
+               r"aktardığına|bildirdiğine)\s*göre,?\s*", "Haberlerde ", s)
+    s = re.sub(r"haber sitesi\s*(?:['’]?[a-zçğıöşü]+)?\s*göre,?\s*",
+               "Gelen bilgilere göre ", s)
+    s = re.sub(r"\bhaber sitesi\b", "haberler", s)
+    s = re.sub(r"\bhaberler da\b", "Ayrıca", s)
     return s
 
 
+def _t(metin):
+    """Metinde 'kaynak' ve yayin adlari geçmesin."""
+    s = _yayin_temizle(metin or "")
+    for a, b in KAYNAK_DEGIS:
+        s = s.replace(a, b)
+    return html.escape(s)
+
+
+FILIGRANLI = ("aa.com.tr", "anadolu", "iha.com.tr", "dha.com.tr", "gettyimages",
+              "shutterstock", "alamy", "depophotos", "imago-images", "apimages")
+
+
+def _gorsel_uygun(url):
+    u = (url or "").lower()
+    return bool(u) and not any(x in u for x in FILIGRANLI)
+
+
 def _img(url, sinif="", alt=""):
-    if not url:
+    if not _gorsel_uygun(url):
         return ""
     return (f'<img class="{sinif}" src="{html.escape(url, quote=True)}" alt="{html.escape(alt, quote=True)}"'
             ' loading="lazy" decoding="async" onerror="this.style.display=\'none\'">')
@@ -194,7 +241,6 @@ def sayfa(paket, ulke):
         parca.append(f"""<div class="ust"><div class="etiket">Manşet</div>
 <h1><a href="{kok}haber/{manset['slug']}/">{html.escape(manset['baslik'])}</a></h1>
 <p>{_t(manset.get('ozet') or '')}</p>
-<span class="kaynak">{html.escape(manset['kaynak'])}</span>
 {_img(manset.get('gorsel', ''), 'gorsel', manset['baslik'])}</div>""")
 
     secili = []
@@ -230,7 +276,7 @@ def sayfa(paket, ulke):
             alt = html.escape(b["kaynak"])
             parca.append(f"""<a class="haber" href="{kok}haber/{b['slug']}/">
 <div class="metin"><h3>{html.escape(b['baslik'])}</h3>
-<span class="alt">{alt}</span></div>
+</div>
 {_img(b.get('gorsel', ''), '', b['baslik'])}</a>""")
         parca.append("</div></section>")
 
@@ -244,7 +290,7 @@ def sayfa(paket, ulke):
         parca.append("</div></section>")
 
     parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00 · <a href="{kok}">papixnews</a><br>
-Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+Haberler birden çok yayından derlenir.</footer>
 </main>""")
 
     toc = "".join(f'<a href="#b-{_kimlik(b)}">{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
@@ -286,9 +332,8 @@ def _gorusler(b):
         secili = ks[:2]
     parcalar = ['<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
                 'color:var(--accent);margin:28px 0 12px">Görüşler ne dedi</h2>']
-    for k in secili[:2]:
-        parcalar.append(f'<p><b>{html.escape(k["kaynak"])}:</b> '
-                        f'{_t(k["ozet"][:320])}</p>')
+    for i, k in enumerate(secili[:2]):
+        parcalar.append(f'<p{" style=\"margin-top:14px\"" if i else ""}>— {_t(k["ozet"][:320])}</p>')
     return "".join(parcalar)
 
 
@@ -311,8 +356,7 @@ def _govde(b):
         if b.get("halk_ozet"):
             parcalar.append(f'<p><b>{_t(b["halk_ozet"])}</b></p>')
         for y in halk:
-            parcalar.append(f'<p><b>{html.escape(y.get("yazan") or y.get("kaynak") or "")}:</b> '
-                            f'{_t(y.get("metin") or "")}</p>')
+            parcalar.append(f'<p>— {_t(y.get("metin") or "")}</p>')
     arama = b.get("arama") or {}
     if arama:
         parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
@@ -329,7 +373,7 @@ def _govde(b):
         for k in kaynak_ozetleri[:6]:
             if not k.get("ozet"):
                 continue
-            parcalar.append(f'<p><b>{html.escape(k["kaynak"])}:</b> {_t(k["ozet"])}</p>')
+            parcalar.append(f'<p>— {_t(k["ozet"])}</p>')
     if not parcalar:
         parcalar.append("<p>Bu haber için ayrıntı kaynak sayfasında.</p>")
     return "".join(parcalar)
@@ -356,11 +400,9 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <div class="wrap">
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
 <h1>{html.escape(b['baslik'])}</h1>
-<span class="kaynak">{html.escape(', '.join(sorted(set(adlar))))}</span>
 {_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
 <div class="icerik">{_govde(b)}</div>
 {_gorusler(b)}
-<div class="kaynaklar"><h2>Orijinal haberler</h2>{''.join(satirlar)}</div>
 <a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
 </div></body></html>"""
 
