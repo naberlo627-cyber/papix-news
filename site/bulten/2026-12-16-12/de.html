@@ -1,193 +1,210 @@
 <!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Papix News — 16 Aralık — 12:00 bülteni</title>
-<meta name="description" content="21 haber, 4 alan. Her sabah 08:00.">
+<meta name="description" content="24 haber, 5 alan. Her sabah 08:00.">
 <meta property="og:title" content="Papix News — 16 Aralık bülteni">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://papixnews.de/bulten/2026-12-16-12/">
-<meta property="og:image" content="https://taz.de/picture/8929290/1200/0782.jpeg">
+
 <link rel="canonical" href="https://papixnews.de/bulten/2026-12-16-12/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
-border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
+header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);z-index:20}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
-.secim b{color:var(--accent);font-weight:600}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
-border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav{position:sticky;top:52px;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);
+z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-.ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+.ust{padding:26px 0 8px}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
-.bolum{margin-top:8px;border-top:1px solid var(--line)}
+.ust .gorsel{max-height:400px}
+.bolum{margin-top:30px}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
-.bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
+padding:18px 0 12px;cursor:pointer}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
-.haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
-text-decoration:none;color:inherit}
-.haber:last-child{border-bottom:0}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
+.haber{display:flex;gap:14px;align-items:flex-start;padding:15px 0;text-decoration:none;color:inherit}
 .haber .metin{flex:1;min-width:0}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
-.reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
-.reklam p{font-size:13.5px;color:#3a3a3c}
-footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+footer{margin-top:44px;color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
 .geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
 .icerik p{font-size:16.5px;line-height:1.6;margin-bottom:16px}
 .icerik p:first-of-type::first-letter{float:left;font-family:Georgia,serif;font-size:52px;line-height:.9;padding:4px 8px 0 0}
-.kaynaklar{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.kaynaklar{margin-top:26px}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-.kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:10px 0}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:8px 0}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.de/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">Çarşamba, 16 Aralık</span></div></header>
-<nav><div class="ic"><button data-t="deutschland" onclick="bolumAc('deutschland')">Deutschland</button><button data-t="wirtschaft" onclick="bolumAc('wirtschaft')">Wırtschaft</button><button data-t="ki-technik" onclick="bolumAc('ki-technik')">Kı &amp; Technık</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen')">Weıtere Meldungen</button></div></nav>
-<div class="dilimler"><a class="dilim on" href="https://papixnews.de/bulten/2026-12-16-12/">12:00</a></div>
-<div class="wrap">
-<div class="secim"><b>Sizin için seçtik</b> — 21 haber, 4 alan</div>
+<nav><div class="ic"><button class="on" data-t="deutschland" onclick="bolumAc('deutschland')">Deutschland</button><button data-t="wirtschaft" onclick="bolumAc('wirtschaft')">Wırtschaft</button><button data-t="ki-technik" onclick="bolumAc('ki-technik')">Kı &amp; Technık</button><button data-t="panorama" onclick="bolumAc('panorama')">Panorama</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen')">Weıtere Meldungen</button></div></nav>
+<div class="dilimler"><a class="dilim on" href="../../bulten/2026-12-16-12/">12:00</a><a class="dilim" href="../../bulten/2026-12-16-24/">24:00</a></div>
+<div class="wrap bolumlu"><main>
+
 <div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="https://papixnews.de/haber/6942ae2e36/">G20-Gipfel: Trump will Fossile wieder groß machen</a></h1>
-<p>Beim G20-Gipfel trommelt der US-Präsident für Öl, Gas und Kohle. Von Klimakrise ist in der Abschlusserklärung keine Rede. mehr...</p>
-<span class="kaynak">taz</span>
-<img class="gorsel" src="https://taz.de/picture/8929290/1200/0782.jpeg" alt="G20-Gipfel: Trump will Fossile wieder groß machen" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-<section class="bolum" id="b-deutschland"><button onclick="ac('deutschland')">DEUTSCHLAND<span class="adet">6 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/3f89437fde/">
+<h1><a href="../../haber/6f96c153e4/">2029 im Oberen Mittelrheintal: So viel kostet ein Ticket für die Bundesgartenschau</a></h1>
+<p>Im Vergleich zur vergangenen Bundesgartenschau in Mannheim werden im Oberen Mittelrheintal höhere Preise verlangt. Allerdings gibt es auch mehr Veranstaltungsorte.</p>
+<span class="kaynak">FAZ</span>
+</div>
+<section class="bolum acik" id="b-deutschland"><button onclick="ac('deutschland')">DEUTSCHLAND</button><div class="onizleme"><b>Hochzeitsplanung: „Eine schöne Hochzeit kostet heute ab 40.000 Euro aufwärts“</b><b>Lohnlücke: Frauen verdienen 15 Prozent weniger als Männer</b><b>G20-Gipfel: Trump will Fossile wieder groß machen</b></div><div class="liste">
+<a class="haber" href="../../haber/86220ecc78/">
+<div class="metin"><h3>Hochzeitsplanung: „Eine schöne Hochzeit kostet heute ab 40.000 Euro aufwärts“</h3>
+<span class="alt">FAZ</span></div>
+</a>
+<a class="haber" href="../../haber/3f89437fde/">
 <div class="metin"><h3>Lohnlücke: Frauen verdienen 15 Prozent weniger als Männer</h3>
-<span class="alt">FAZ · 2 kaynak</span></div>
+<span class="alt">FAZ</span></div>
 <img class="" src="https://img.zeit.de/wirtschaft/2026-12/gender-pay-gap-lohnluecke-frauen-maenner-verdienst-deutschland-gxe-foto-1/original__640x360" alt="Lohnlücke: Frauen verdienen 15 Prozent weniger als Männer" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/cf41f3aefd/">
+<a class="haber" href="../../haber/6942ae2e36/">
+<div class="metin"><h3>G20-Gipfel: Trump will Fossile wieder groß machen</h3>
+<span class="alt">taz</span></div>
+<img class="" src="https://taz.de/picture/8929290/1200/0782.jpeg" alt="G20-Gipfel: Trump will Fossile wieder groß machen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/cf41f3aefd/">
 <div class="metin"><h3>Lehren aus dem G20-Gipfel: Europäer lassen sich nicht zu Statisten degradieren</h3>
 <span class="alt">n-tv</span></div>
 <img class="" src="https://www.n-tv.de/img/31650689/1797409760/Img_4_3/250/639650950.jpg" alt="Lehren aus dem G20-Gipfel: Europäer lassen sich nicht zu Statisten degradieren" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/b663e2f744/">
-<div class="metin"><h3>Atommülltransport auf der Straße: Castorfahrt Nr. 38 in Ahaus angekommen</h3>
-<span class="alt">taz</span></div>
-<img class="" src="https://taz.de/picture/8929307/1200/castor.jpeg" alt="Atommülltransport auf der Straße: Castorfahrt Nr. 38 in Ahaus angekommen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/bcbc3e6afe/">
-<div class="metin"><h3>Flixbus-Unfall auf A24: So sicher sind Fernbusse</h3>
-<span class="alt">Spiegel</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/ae7f75be-45d0-4290-883f-e54a5572d6c6_w520_r2.08_fpx69.74_fpy50.jpg" alt="Flixbus-Unfall auf A24: So sicher sind Fernbusse" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/41691231cc/">
-<div class="metin"><h3>Ausblick für 2027: Die Inflation steigt wieder</h3>
-<span class="alt">taz</span></div>
-<img class="" src="https://taz.de/picture/8927938/1200/konsum.jpeg" alt="Ausblick für 2027: Die Inflation steigt wieder" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.de/haber/2fd2f9ea2b/">
-<div class="metin"><h3>Siebträgermaschinen unter 1000 Euro im Test: DeLonghi, Gaggia, Lelith, Sage und Ninja</h3>
-<span class="alt">Spiegel</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/a81693c6-a549-4101-be4d-50f6c5422780_w520_r2.08_fpx36_fpy50.jpg" alt="Siebträgermaschinen unter 1000 Euro im Test: DeLonghi, Gaggia, Lelith, Sage und Ninja" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/fe5ebcd1ca/">
+<div class="metin"><h3>Sachsen-Anhalt: BSW verteidigt geplante Kündigung von Rundfunkstaatsverträgen</h3>
+<span class="alt">Zeit</span></div>
+<img class="" src="https://img.zeit.de/politik/deutschland/2026-12/bsw-afd-rundfunkstaatsvertraege-sachsen-anhalt-claudia-wittig-gxe-foto-1/original__640x360" alt="Sachsen-Anhalt: BSW verteidigt geplante Kündigung von Rundfunkstaatsverträgen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/6238d58762/">
+<div class="metin"><h3>Aktuelles Lexikon: Was ist der Rundfunkstaatsvertrag?</h3>
+<span class="alt">Süddeutsche</span></div>
+<img class="" src="https://www.sueddeutsche.de/2026/12/16/96fb677d-5ad9-44e6-aea9-ed3dde121523.jpg?q=60&amp;fm=webp&amp;width=1200&amp;rect=0%2C0%2C4000%2C2250" alt="Aktuelles Lexikon: Was ist der Rundfunkstaatsvertrag?" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-wirtschaft"><button onclick="ac('wirtschaft')">WIRTSCHAFT<span class="adet">6 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/7aed9786a6/">
+<section class="bolum" id="b-wirtschaft"><button onclick="ac('wirtschaft')">WIRTSCHAFT</button><div class="onizleme"><b>G20-Gipfel: Trump und Xi vereinbaren Chip-Kooperation</b><b>Gipfel in Miami: Merz relativiert Bedeutung der G20-Abschlusserklärung</b><b>Versicherung: Naturkatastrophen verursachen 90 Milliarden Dollar Schaden</b></div><div class="liste">
+<a class="haber" href="../../haber/17ecd71a8a/">
+<div class="metin"><h3>G20-Gipfel: Trump und Xi vereinbaren Chip-Kooperation</h3>
+<span class="alt">Handelsblatt</span></div>
+<img class="" src="https://images.handelsblatt.com/aZYmXKVo0HLr/cover/1280/720/0/0/0/0/0.5/0.5/.jpg" alt="G20-Gipfel: Trump und Xi vereinbaren Chip-Kooperation" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/c85731fa75/">
+<div class="metin"><h3>Gipfel in Miami: Merz relativiert Bedeutung der G20-Abschlusserklärung</h3>
+<span class="alt">Handelsblatt</span></div>
+<img class="" src="https://images.handelsblatt.com/hd8G-lVNn8eq/cover/1280/720/0/0/0/0/0.5/0.5/.jpg" alt="Gipfel in Miami: Merz relativiert Bedeutung der G20-Abschlusserklärung" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/7aed9786a6/">
 <div class="metin"><h3>Versicherung: Naturkatastrophen verursachen 90 Milliarden Dollar Schaden</h3>
 <span class="alt">Handelsblatt</span></div>
 <img class="" src="https://images.handelsblatt.com/eHJaRxeFVJyZ/cover/900/506/0/410/327/288/0.5/0.5/sturmschaeden-nach-umwetter.jpg" alt="Versicherung: Naturkatastrophen verursachen 90 Milliarden Dollar Schaden" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/3f58090477/">
-<div class="metin"><h3>Großbritannien: Britische Inflation bleibt überraschend stabil</h3>
+<a class="haber" href="../../haber/6a6b1032c7/">
+<div class="metin"><h3>Immobilien: Neuer Energieausweis kommt: Was Hauseigentümer wissen sollten</h3>
 <span class="alt">Handelsblatt</span></div>
-<img class="" src="https://images.handelsblatt.com/Yrr8r7cpuZLl/cover/900/506/0/0/313/312/0.5/0.5/bank-of-england.jpg" alt="Großbritannien: Britische Inflation bleibt überraschend stabil" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/0930279806/">
-<div class="metin"><h3>Konjunktur: Deutsche Wirtschaft sinkt auf Viermonatstief</h3>
+<img class="" src="https://images.handelsblatt.com/N-f-41O7gre3/cover/900/506/0/0/209/209/0.5/0.5/energetische-sanierung-von-wohnhaeusern-aelteres-mehrfamilienhaus-ist-eingeruestet-bekommt-eine-waerme.jpeg" alt="Immobilien: Neuer Energieausweis kommt: Was Hauseigentümer wissen sollten" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/beef4e41c9/">
+<div class="metin"><h3>Esther Sedlaczek: TV-Moderatorin teilt Krise: Wann Mütter Hilfe suchen sollten</h3>
 <span class="alt">Handelsblatt</span></div>
-<img class="" src="https://images.handelsblatt.com/rJJDDadBwQLs/cover/900/506/0/0/107/106/0.5/0.5/iw-prognose-deutsche-wirtschaft-waechst-nur-langsam.jpg" alt="Konjunktur: Deutsche Wirtschaft sinkt auf Viermonatstief" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/b1dce34ac8/">
-<div class="metin"><h3>Bildung - und mehr Bildung: „Gebildetster Mensch der Welt“? Mann will 14. Uni-Abschluss</h3>
+<img class="" src="https://images.handelsblatt.com/eaDwOsoaA0sg/cover/900/506/0/0/107/106/0.5/0.5/eine-frau-liegt-erschoepft-neben-ihrem-kleinen-sohn.jpg" alt="Esther Sedlaczek: TV-Moderatorin teilt Krise: Wann Mütter Hilfe suchen sollten" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/2005e6f312/">
+<div class="metin"><h3>+++ Iran-Krieg +++: Eisenkot verurteilt Gewalt gegen Araber bei Demonstration</h3>
 <span class="alt">Handelsblatt</span></div>
-<img class="" src="https://images.handelsblatt.com/Y-ajnay5VWzM/cover/900/506/0/0/107/106/0.5/0.5/jamie-beaton.jpg" alt="Bildung - und mehr Bildung: „Gebildetster Mensch der Welt“? Mann will 14. Uni-Abschluss" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/08bd05b937/">
-<div class="metin"><h3>Geldanlage: Passives Einkommen mit Anleihen: Mit diesen ETFs bekommen Sie acht Mal im Jahr Zinsen</h3>
-<span class="alt">Handelsblatt</span></div>
-<img class="" src="https://images.handelsblatt.com/YZkLRxOEGLgF/cover/900/506/0/0/27/26/0.5/0.5/data-analyzing-from-charts-and-graph-to-find-out-the-result-in-trading-market..jpg" alt="Geldanlage: Passives Einkommen mit Anleihen: Mit diesen ETFs bekommen Sie acht Mal im Jahr Zinsen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.de/haber/6375a61da6/">
-<div class="metin"><h3>Gebrauchtwagen: So findet man gebrauchte Schnäppchen mit dem KI-Agenten</h3>
-<span class="alt">Handelsblatt</span></div>
-<img class="" src="https://images.handelsblatt.com/Q5eK4CVVNOlu/cover/900/506/0/0/65/1/0.5/0.5/gebrauchtwagen.jpeg" alt="Gebrauchtwagen: So findet man gebrauchte Schnäppchen mit dem KI-Agenten" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<img class="" src="https://images.handelsblatt.com/y5fvgaKwgM3S/cover/900/506/0/0/209/209/0.5/0.5/knesset-member-and-former-military-chief-gadi-eisenkot-attends-a-demonstration-against-proposed-judi.jpg" alt="+++ Iran-Krieg +++: Eisenkot verurteilt Gewalt gegen Araber bei Demonstration" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-ki-technik"><button onclick="ac('ki-technik')">KI &amp; TECHNIK<span class="adet">2 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/b3f8e373c5/">
+<section class="bolum" id="b-ki-technik"><button onclick="ac('ki-technik')">KI &amp; TECHNIK</button><div class="onizleme"><b>Lyria 4: Google baut seine Musik-KI zum Studioassistenten aus</b><b>KI-gest�tzte Cyberangriffe: GPT-6 Cyber macht untersch�tzte Sicherheitsl�cken deutlich gef�hrlicher</b><b>Versuch: Kein KI-Modell kann vereinfachte Universen komplett beschreiben</b></div><div class="liste">
+<a class="haber" href="../../haber/53786789d5/">
+<div class="metin"><h3>Lyria 4: Google baut seine Musik-KI zum Studioassistenten aus</h3>
+<span class="alt">heise online</span></div>
+<img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/0/5/9/0/Lyria-4_effekt_vignette-1c594de688cb9136.png?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="Lyria 4: Google baut seine Musik-KI zum Studioassistenten aus" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/b3f8e373c5/">
 <div class="metin"><h3>KI-gest�tzte Cyberangriffe: GPT-6 Cyber macht untersch�tzte Sicherheitsl�cken deutlich gef�hrlicher</h3>
 <span class="alt">Golem</span></div>
 </a>
-<a class="haber" href="https://papixnews.de/haber/d711fe50fc/">
+<a class="haber" href="../../haber/6891874682/">
+<div class="metin"><h3>Versuch: Kein KI-Modell kann vereinfachte Universen komplett beschreiben</h3>
+<span class="alt">heise online</span></div>
+<img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/2/0/5/0/3/shutterstock_1472679689-7f4930bf2b032817.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="Versuch: Kein KI-Modell kann vereinfachte Universen komplett beschreiben" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/d711fe50fc/">
 <div class="metin"><h3>Website-Content effizienter produzieren und in KI-Antworten sichtbar werden</h3>
 <span class="alt">t3n</span></div>
 <img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/12/ki-seo-website-content-holzwuerfel.jpg?class=hero" alt="Website-Content effizienter produzieren und in KI-Antworten sichtbar werden" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-weitere-meldungen"><button onclick="ac('weitere-meldungen')">WEITERE MELDUNGEN<span class="adet">6 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/657ecd0398/">
-<div class="metin"><h3>»Ulfberht«-Schwerter: Wer schmiedete vor rund 1000 Jahren die Wunderwaffen?</h3>
+<section class="bolum" id="b-panorama"><button onclick="ac('panorama')">PANORAMA</button><div class="onizleme"><b>Harry und Meghan veröffentlichen neues Familienfoto: Was sehen Prinz Archie und Prinzessin Lilibet denn dort?</b></div><div class="liste">
+<a class="haber" href="../../haber/15e98fa406/">
+<div class="metin"><h3>Harry und Meghan veröffentlichen neues Familienfoto: Was sehen Prinz Archie und Prinzessin Lilibet denn dort?</h3>
+<span class="alt">Spiegel Panorama</span></div>
+<img class="" src="https://cdn.prod.www.spiegel.de/images/bf552630-38b0-4010-92c6-afefc1668f4a_w520_r2.08_fpx62.84_fpy49.98.jpg" alt="Harry und Meghan veröffentlichen neues Familienfoto: Was sehen Prinz Archie und Prinzessin Lilibet denn dort?" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+</div></section>
+<section class="bolum" id="b-weitere-meldungen"><button onclick="ac('weitere-meldungen')">WEITERE MELDUNGEN</button><div class="onizleme"><b>Autokonzern: VW macht Weg für Audi-Werk in USA frei – Hoffnung auch für deutsche Standorte?</b><b>Landesweiter Haftbefehl: US-Grenzschutzbeamter wegen Tötung von Alex Pretti angeklagt</b><b>Atommülltransport auf der Straße: Castorfahrt Nr. 38 in Ahaus angekommen</b></div><div class="liste">
+<a class="haber" href="../../haber/8767a7c144/">
+<div class="metin"><h3>Autokonzern: VW macht Weg für Audi-Werk in USA frei – Hoffnung auch für deutsche Standorte?</h3>
+<span class="alt">FAZ</span></div>
+</a>
+<a class="haber" href="../../haber/9f006ca67e/">
+<div class="metin"><h3>Landesweiter Haftbefehl: US-Grenzschutzbeamter wegen Tötung von Alex Pretti angeklagt</h3>
+<span class="alt">FAZ</span></div>
+<img class="" src="https://www.n-tv.de/img/31650552/1797407304/Img_4_3/250/639697288.jpg" alt="Landesweiter Haftbefehl: US-Grenzschutzbeamter wegen Tötung von Alex Pretti angeklagt" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/b663e2f744/">
+<div class="metin"><h3>Atommülltransport auf der Straße: Castorfahrt Nr. 38 in Ahaus angekommen</h3>
+<span class="alt">taz</span></div>
+<img class="" src="https://taz.de/picture/8929307/1200/castor.jpeg" alt="Atommülltransport auf der Straße: Castorfahrt Nr. 38 in Ahaus angekommen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/95d5de34d0/">
+<div class="metin"><h3>Nvidia: „Wesentliche Schwächen in den internen Kontrollen“</h3>
+<span class="alt">Süddeutsche</span></div>
+<img class="" src="https://www.sueddeutsche.de/2026/12/16/9eae8fda-d273-459d-a9d2-69d5d76fde31.jpg?q=60&amp;fm=webp&amp;width=1200&amp;rect=0%2C0%2C4000%2C2250" alt="Nvidia: „Wesentliche Schwächen in den internen Kontrollen“" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/bcbc3e6afe/">
+<div class="metin"><h3>Flixbus-Unfall auf A24: So sicher sind Fernbusse</h3>
 <span class="alt">Spiegel</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/efc436dd-e305-457f-a92d-27d3271e0fa4_w520_r2.08_fpx46.67_fpy55.01.jpg" alt="»Ulfberht«-Schwerter: Wer schmiedete vor rund 1000 Jahren die Wunderwaffen?" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/0d7599ea72/">
-<div class="metin"><h3>Schnellster Kleinwagen der Welt : Peugeot E-T16 Concept vorgestellt - hoffentlich wird er gebaut</h3>
-<span class="alt">n-tv</span></div>
-<img class="" src="https://www.n-tv.de/img/31650494/1797405718/Img_4_3/250/Peugeot_e_T16_SEHI.jpg" alt="Schnellster Kleinwagen der Welt : Peugeot E-T16 Concept vorgestellt - hoffentlich wird er gebaut" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/c275430c16/">
-<div class="metin"><h3>G20-Gipfel in den USA: Am Ende spricht Gastgeber Donald Trump doch ein Machtwort</h3>
-<span class="alt">Spiegel</span></div>
-<img class="" src="https://cdn.prod.www.spiegel.de/images/b1e2bcb5-bbc9-4778-9d48-5e553420f243_w520_r2.08_fpx51_fpy44.jpg" alt="G20-Gipfel in den USA: Am Ende spricht Gastgeber Donald Trump doch ein Machtwort" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/320f138b63/">
-<div class="metin"><h3>Frage aus dem Arbeitsrecht: Resturlaub: Wann verfallen meine Urlaubstage?</h3>
-<span class="alt">n-tv · 2 kaynak</span></div>
-<img class="" src="https://www.n-tv.de/img/2711698/1663874054/Img_4_3/250/image.jpg" alt="Frage aus dem Arbeitsrecht: Resturlaub: Wann verfallen meine Urlaubstage?" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/75247447e9/">
-<div class="metin"><h3>Mann rast auf Beamte zu: Polizisten erschießen Autofahrer in Waiblingen</h3>
-<span class="alt">n-tv · 2 kaynak</span></div>
-<img class="" src="https://www.n-tv.de/img/31650890/1797413155/Img_4_3/250/639764302.jpg" alt="Mann rast auf Beamte zu: Polizisten erschießen Autofahrer in Waiblingen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<div class="reklam"><div class="r">Reklam</div>
-<p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.de/haber/bfc407ec83/">
-<div class="metin"><h3>Energieverbrauch in Deutschland: Der Energieverbrauch in Deutschland erreicht neuen Tiefstand</h3>
-<span class="alt">Zeit</span></div>
-<img class="" src="https://img.zeit.de/wirtschaft/2026-12/primaerenergieverbrauch-deutschland-ageb-erneuerbare-energien-co2-gxe-foto-1/original__640x360" alt="Energieverbrauch in Deutschland: Der Energieverbrauch in Deutschland erreicht neuen Tiefstand" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<img class="" src="https://cdn.prod.www.spiegel.de/images/ae7f75be-45d0-4290-883f-e54a5572d6c6_w520_r2.08_fpx69.74_fpy50.jpg" alt="Flixbus-Unfall auf A24: So sicher sind Fernbusse" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
+<a class="haber" href="../../haber/4452d42da0/">
+<div class="metin"><h3>Künstliche Intelligenz: Warum die Universitäten sich neu erfinden müssen</h3>
+<span class="alt">FAZ</span></div>
+</a>
 </div></section>
 <section class="bolum" id="b-gundemdekiler"><button onclick="ac('gundemdekiler')">Gündemdekiler<span class="adet">10 arama</span></button><div class="liste">
-<div class="haber"><div class="metin"><h3>lahana</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>kanun teklifi</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>merkezi atama</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>benzine indirim geldi mi</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>bülent uygun</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>jankat yılmaz</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>manisa elektrik kesintisi</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>anne yarısı</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>ilhan babür</h3><span class="alt">Google Trends · Türkiye</span></div></div>
-<div class="haber"><div class="metin"><h3>savaş uçağı</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>lucas torreira</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>konya büyükşehir belediyesi</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>avrupa insan hakları mahkemesi</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>zehra çilingiroğlu</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>burak yılmaz</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>yüksel yıldırım</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>mehmet rüştü başaran</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>toprak mahsülleri ofisi</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>lale belkıs</h3><span class="alt">Google Trends · Türkiye</span></div></div>
+<div class="haber"><div class="metin"><h3>asgari ücret 3. toplantısı ne zaman</h3><span class="alt">Google Trends · Türkiye</span></div></div>
 </div></section>
-<footer>Papix News · her sabah 08:00 · <a href="https://papixnews.de/">papixnews</a><br>
+<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00 · <a href="../../">papixnews</a><br>
 Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+</main>
+<aside><h2>Bölümler</h2><a href="#b-deutschland">Deutschland<span>6</span></a><a href="#b-wirtschaft">Wırtschaft<span>6</span></a><a href="#b-ki-technik">Kı &amp; Technık<span>4</span></a><a href="#b-panorama">Panorama<span>1</span></a><a href="#b-weitere-meldungen">Weıtere Meldungen<span>6</span></a>
+</aside>
 </div><script>
 function ac(id){var b=document.getElementById('b-'+id);if(!b)return;
 var a=b.classList.contains('acik');
