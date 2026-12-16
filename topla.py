@@ -455,6 +455,12 @@ def sec(kayitlar, ulke, limit=None, bas=None, bit=None):
     for b in ulke.get("bolumler", []):
         n = 1 if b["ad"] == "MANŞET" else adet
         secilenler = _bolum_sec(b, tekil, kullanilan, anahtar, n)
+        if b["ad"] != "MANŞET" and len(secilenler) < 3:
+            alinan = {x["link"] for x in secilenler}
+            ek = [h for h in tekil if h["link"] not in kullanilan and h["link"] not in alinan]
+            if b.get("kategori") == "dunya-spor":
+                ek = [h for h in ek if _esles(h, SPOR_K)]
+            secilenler = secilenler + ek[:3 - len(secilenler)]
         if not secilenler and b["ad"] == "MANŞET":
             secilenler = sorted([x for x in tekil if x["link"] not in kullanilan],
                                 key=anahtar, reverse=True)[:1]
