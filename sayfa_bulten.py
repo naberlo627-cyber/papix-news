@@ -12,6 +12,9 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
          "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
+ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
+           '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
+
 CSS = """*{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
 body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
@@ -314,7 +317,7 @@ def sayfa(paket, ulke):
 <meta property="og:url" content="{ulke['domain']}/bulten/{yol}/">
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
-<link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css"></head><body>
+<link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css">{ADSENSE}</head><body>
 <header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{''.join(nav)}</div></header>
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
 <div class="wrap bolumlu"><main>
@@ -489,7 +492,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <meta name="description" content="{html.escape((b.get('ozet') or '')[:150], quote=True)}">
 {f'<meta property="og:image" content="{html.escape(b["gorsel"], quote=True)}">' if b.get('gorsel') else ''}
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
-<link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
+<link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css">{ADSENSE}</head><body>
 <header><div class="bar"><a class="brand" href="../../bulten/{yol or gun}/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a>
 </div></header>
 <div class="wrap">
