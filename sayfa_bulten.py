@@ -13,7 +13,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "5"
+CSS_SURUM = "6"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -73,8 +73,12 @@ margin:14px 0 20px;background:#f2f2f7;display:block}
 .bolum.acik{display:block}
 .bolumler-alt h2{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
 color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
-.trendler{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}
-.trendler span{background:#F1EDE2;color:#2b2b2e;font-size:14px;padding:9px 15px;border-radius:999px}
+.gundem{list-style:none;columns:2;column-gap:48px;padding:2px 0 8px}
+.gundem li{display:flex;align-items:baseline;gap:14px;padding:10px 0;break-inside:avoid;
+border-bottom:1px solid rgba(20,17,14,.08)}
+.gundem .sira{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:16px}
+.gundem .ad{font-size:15px;color:var(--ink)}
+@media(max-width:640px){.gundem{columns:1}}
 .bolumler-alt{margin-top:30px;scroll-margin-top:112px}
 .bolum .liste{padding-bottom:10px}
 .liste{display:flex;flex-direction:column;gap:10px;padding:6px 0 14px}
@@ -280,6 +284,13 @@ def _baslik(s):
     return " ".join(k(w) for w in s.split(" "))
 
 
+_TR_HARF = str.maketrans({"i": "İ", "ı": "I"})
+
+
+def _trend_ad(t):
+    return " ".join(w[:1].translate(_TR_HARF).upper() + w[1:] for w in t.split(" "))
+
+
 def _kimlik(ad):
     return re.sub(r"[^a-z0-9]+", "-", ad.lower()).strip("-")
 
@@ -388,9 +399,10 @@ def sayfa(paket, ulke):
                      f'<h2>Gündemdekiler</h2><div class="liste">')
         latin = [t for t in trendler
                  if not re.search(r"[\u0400-\u04FF\u0600-\u06FF\u0590-\u05FF]", t)]
-        parca.append('<div class="trendler">'
-                     + "".join(f'<span>{html.escape(t)}</span>' for t in latin)
-                     + "</div></section>")
+        satir = "".join(f'<li><span class="sira">{i}</span>'
+                        f'<span class="ad">{html.escape(_trend_ad(t))}</span></li>'
+                        for i, t in enumerate(latin, 1))
+        parca.append(f'<ol class="gundem">{satir}</ol></section>')
 
     parca.append(f"""{dilim_html}<footer>Papix News · günde dört bülten<br>
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.<br>
