@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       dilim:
-        description: "Elle yayinla: 08 / 12 / 19 / 24 (bos = sadece tarama)"
+        description: "Elle yayinla: 08 / 12 / 19 / 24 / all (bos = sadece tarama)"
         required: false
 
 permissions:
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   calis:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -45,6 +45,7 @@ jobs:
         id: dilim
         run: |
           d="${{ github.event.inputs.dilim }}"
+          if [ "$d" = "all" ]; then echo "kod=08 12 19 24" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -n "$d" ]; then echo "kod=$d" >> "$GITHUB_OUTPUT"; exit 0; fi
           h=$(TZ=Europe/Istanbul date +%H)
           case "$h" in
@@ -78,7 +79,15 @@ jobs:
           TELEGRAM_CHAT_ID_DE: ${{ secrets.TELEGRAM_CHAT_ID_DE }}
           TELEGRAM_CHAT_ID_NL: ${{ secrets.TELEGRAM_CHAT_ID_NL }}
           AI_LIMIT: "15"
-        run: python3 sistem.py --yayinla --dilim ${{ steps.dilim.outputs.kod }}
+        run: |
+          g=$(TZ=Europe/Istanbul date +%F)
+          for d in ${{ steps.dilim.outputs.kod }}; do
+            if [ -d "site/bulten/$g-$d" ]; then
+              python3 sistem.py --yayinla --dilim "$d"
+            else
+              echo "$d dilimi bugun yok, atlandi"
+            fi
+          done
 
       - name: Siteyi kaydet
         run: |

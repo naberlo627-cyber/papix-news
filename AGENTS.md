@@ -202,3 +202,9 @@ Yenileme artik Turkiye'ye atmiyor.
 `_ozet_temiz()`: ozet ilk 2 cumlede toplanir, 300 karakteri asarsa kelime
 sinirinda kesilip "…" eklenir. Baslik yigini halinde gelen ozetler boylece
 tek paragrafa iner. Manset 2 cumle, haber sayfasi 3 cumle (320 karakter).
+
+### Tum dilimleri tazeleme (16 Aralik)
+
+`workflow_dispatch` girdisi `dilim` = `all` ise 08 12 19 24 sirayla yeniden
+yayinlanir; o gun var olmayan dilim atlanir. Job suresi 45 dk.
+Manset basligi `.ust h2` ile 3 satirla sinirli.

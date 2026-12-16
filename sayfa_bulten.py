@@ -41,6 +41,7 @@ nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600
 h1,.ust h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
 letter-spacing:-.022em;margin-bottom:12px}
 h1 a,.ust h2 a{color:var(--ink);text-decoration:none}
+.ust h2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
