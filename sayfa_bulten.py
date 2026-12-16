@@ -13,6 +13,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
+CSS_SURUM = "4"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -28,15 +29,17 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:sa
 .bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:inline-flex;align-items:center;text-decoration:none}
 .logo{height:28px;width:auto;display:block}
-.dilimler-alt{max-width:1040px;margin:40px auto 0;padding:18px 20px 4px;border-top:1px solid var(--line);
-display:flex;flex-wrap:wrap;align-items:baseline;font-size:13px;color:var(--muted);
-font-variant-numeric:tabular-nums}
-.dilimler-alt > span{margin-right:14px}
-.dilim{font-size:13px;text-decoration:none;color:var(--muted);padding:4px 2px;white-space:nowrap;
-transition:color .15s ease}
-.dilim:hover{color:var(--ink)}
-.dilim.on{color:var(--ink);font-weight:600}
-.dilim + .dilim::before{content:"·";color:#C4BCAD;margin:0 7px}
+.dilimler-alt{max-width:1040px;margin:40px auto 0;padding:20px 20px 8px;border-top:1px solid var(--line);
+display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dilimler-alt > span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+margin-right:4px}
+.dilim{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;
+font-size:14.5px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);
+border-radius:999px;font-variant-numeric:tabular-nums;transition:border-color .15s ease,color .15s ease}
+.dilim:hover{border-color:var(--ink)}
+.dilim.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+@media(max-width:520px){.dilimler-alt > span{flex:1 1 100%;margin:0 0 2px}
+.dilim{flex:1 1 0;min-width:88px;padding:0 12px}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
 .bar{position:relative}
@@ -332,7 +335,7 @@ def sayfa(paket, ulke):
 <meta property="og:url" content="{ulke['domain']}/bulten/{yol}/">
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
-<link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css">{ADSENSE}</head><body>
+<link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css?v={CSS_SURUM}">{ADSENSE}</head><body>
 <header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{''.join(nav)}</div></header>
 <div class="wrap bolumlu"><main>
 {_reklam("ust")}
@@ -520,7 +523,7 @@ def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
 <meta name="description" content="{html.escape((b.get('ozet') or '')[:150], quote=True)}">
 {f'<meta property="og:image" content="{html.escape(b["gorsel"], quote=True)}">' if b.get('gorsel') else ''}
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
-<link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css">{ADSENSE}</head><body>
+<link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css?v={CSS_SURUM}">{ADSENSE}</head><body>
 <header><div class="bar"><a class="brand" href="../../bulten/{yol or gun}/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a>
 </div></header>
 <div class="wrap">
