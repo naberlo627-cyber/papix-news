@@ -28,14 +28,15 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:sa
 .bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:inline-flex;align-items:center;text-decoration:none}
 .logo{height:28px;width:auto;display:block}
-.dilimler{margin-left:auto;display:flex;align-items:center;font-variant-numeric:tabular-nums}
-.dilim{font-size:12.5px;text-decoration:none;color:var(--muted);padding:6px 2px;white-space:nowrap;
+.dilimler-alt{max-width:1040px;margin:40px auto 0;padding:18px 20px 4px;border-top:1px solid var(--line);
+display:flex;flex-wrap:wrap;align-items:baseline;font-size:13px;color:var(--muted);
+font-variant-numeric:tabular-nums}
+.dilimler-alt > span{margin-right:14px}
+.dilim{font-size:13px;text-decoration:none;color:var(--muted);padding:4px 2px;white-space:nowrap;
 transition:color .15s ease}
 .dilim:hover{color:var(--ink)}
 .dilim.on{color:var(--ink);font-weight:600}
 .dilim + .dilim::before{content:"·";color:#C4BCAD;margin:0 7px}
-.sec-ayrac{width:1px;height:13px;background:var(--line);margin:0 10px 0 4px}
-@media(max-width:430px){.dilim{font-size:12px}.dilim + .dilim::before{margin:0 4px}.sec-ayrac{margin:0 6px 0 2px}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
 .bar{position:relative}
@@ -318,8 +319,9 @@ def sayfa(paket, ulke):
                    f'{html.escape(_baslik(bolum))}</a>')
     nav.append("</div>")
 
-    dilim_html = (f'<div class="dilimler">{_dilimler(paket, ulke)}</div>'
-                  f'<span class="sec-ayrac"></span>') if dilim else ""
+    dilim_link = _dilimler(paket, ulke) if dilim else ""
+    dilim_html = (f'<div class="dilimler-alt"><span>G\u00fcn\u00fcn di\u011fer b\u00fcltenleri</span>'
+                  f'{dilim_link}</div>') if dilim_link.count("<a") > 1 else ""
 
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -331,7 +333,7 @@ def sayfa(paket, ulke):
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css">{ADSENSE}</head><body>
-<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{dilim_html}{''.join(nav)}</div></header>
+<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{''.join(nav)}</div></header>
 <div class="wrap bolumlu"><main>
 {_reklam("ust")}
 """]
@@ -387,7 +389,7 @@ def sayfa(paket, ulke):
                      + "".join(f'<span>{html.escape(t)}</span>' for t in latin)
                      + "</div></section>")
 
-    parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
+    parca.append(f"""{dilim_html}<footer>Papix News · günde dört bülten<br>
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.<br>
 <a href="{KOK}/hakkinda.html">Hakkında</a> · <a href="{KOK}/gizlilik.html">Gizlilik</a> · <a href="{KOK}/iletisim.html">İletişim</a></footer>
 </main>""")
