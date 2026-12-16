@@ -159,3 +159,15 @@ için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların 
 - Logo tiklaninca o ulkenin guncel bulteni acilir (`../../bulten/<yol>/`).
   Onceden kok dizine (`site/index.html` = "ulke sec") gidiyordu; kullanici istemedi.
 - Altbilgi notu: "Haberler olusturulurken butun yayinlara soz hakki taninir."
+
+### Reklam yuvalari (16 Aralik)
+
+`sayfa_bulten.REKLAM` sozlugu: {"ust", "liste", "yan", "haber"}.
+Deger bos ise yer tutucu kutu basilir; doldurulunca gercek reklam kodu basilir.
+
+- `ust`   : bulten, main basinda tam genislik (min 104px)
+- `liste` : bulten, 3. bolumden sonra (min 120px)
+- `yan`   : bulten, sag sutunda Bolumler altinda (min 250px)
+- `haber` : haber sayfasi, 2. paragraftan sonra (min 250px)
+
+CSS: `.reklam`, `.reklam.ust/.liste/.yan/.haber`, `.retiket`, `.rbos`.

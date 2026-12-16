@@ -44,7 +44,7 @@ h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
-margin:14px 0 0;background:#f2f2f7;display:block}
+margin:14px 0 20px;background:#f2f2f7;display:block}
 .ust .gorsel{max-height:400px;aspect-ratio:16/9}
 .bolum{margin-top:30px}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
@@ -65,6 +65,7 @@ footer{margin-top:44px;color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
 .geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
 .icerik p{font-size:16.5px;line-height:1.6;margin-bottom:16px}
+.icerik p:first-of-type{margin-top:0}
 .icerik p:first-of-type::first-letter{float:left;font-family:Georgia,serif;font-size:52px;line-height:.9;padding:4px 8px 0 0}
 .kacmasin{margin:34px 0 6px}
 .kacmasin h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
@@ -86,6 +87,15 @@ text-decoration:none;padding:8px 0}
 aside a:hover{color:var(--accent)}
 aside a span{color:var(--muted);font-size:12px}
 @media (min-width:1000px){
+.reklam{background:#EFEBE0;border-radius:14px;padding:16px;margin:26px 0;display:flex;
+flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden}
+.reklam .retiket{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A79E8D}
+.reklam .rbos{font-size:13px;color:#A79E8D}
+.reklam.ust{min-height:104px;margin-top:0}
+.reklam.liste{min-height:120px}
+.reklam.yan{min-height:250px;margin-top:22px}
+.reklam.haber{min-height:250px}
+@media(max-width:760px){.reklam.ust,.reklam.liste{min-height:90px}}
 .wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
 .wrap.bolumlu>main{min-width:0}
 aside{display:block;position:sticky;top:118px}
@@ -169,6 +179,17 @@ def _gorsel_uygun(url):
     return bool(url)
 
 
+REKLAM = {"ust": "", "liste": "", "yan": "", "haber": ""}
+
+
+def _reklam(konum):
+    """Reklam yuvasi. REKLAM[konum] doldurulunca gercek kod basilir."""
+    kod = (REKLAM.get(konum) or "").strip()
+    ic = kod or '<span class="rbos">Reklam alanı</span>'
+    return (f'<div class="reklam {konum}"><span class="retiket">Reklam</span>'
+            f'{ic}</div>')
+
+
 def _img(url, sinif="", alt=""):
     if not _gorsel_uygun(url):
         return ""
@@ -233,6 +254,7 @@ def sayfa(paket, ulke):
 {''.join(nav)}
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
 <div class="wrap bolumlu"><main>
+{_reklam("ust")}
 """]
 
     if manset:
@@ -277,6 +299,8 @@ def sayfa(paket, ulke):
 </div>
 {_img(b.get('gorsel', ''), '', b['baslik'])}</a>""")
         parca.append("</div></section>")
+        if i == 2:
+            parca.append(_reklam("liste"))
 
     trendler = paket.get("trendler") or []
     if trendler:
@@ -293,7 +317,7 @@ Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 
     toc = "".join(f'<a href="#b-{_kimlik(b)}">{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
                   for b in bolum_adlari)
-    parca.append(f"""<aside><h2>Bölümler</h2>{toc}
+    parca.append(f"""<aside><h2>Bölümler</h2>{toc}{_reklam("yan")}
 </aside>
 </div><script>{JS}</script></body></html>""")
     return "\n".join(parca)
@@ -377,6 +401,17 @@ def _govde(b):
     return "".join(parcalar)
 
 
+def _makale_govde(b):
+    """Govde; ikinci paragraftan sonra reklam yuvasi."""
+    g = _govde(b)
+    ilk = g.find("</p>")
+    ikinci = g.find("</p>", ilk + 4) if ilk >= 0 else -1
+    if ikinci < 0:
+        return g + _reklam("haber")
+    kes = ikinci + 4
+    return g[:kes] + _reklam("haber") + g[kes:]
+
+
 def haber_sayfasi(b, ulke, gun, yol=None):
     kaynaklar = b.get("linkler") or [b["link"]]
     adlar = b.get("kaynaklar") or [b["kaynak"]]
@@ -399,7 +434,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
 <h1>{html.escape(b['baslik'])}</h1>
 {_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
-<div class="icerik">{_govde(b)}</div>
+<div class="icerik">{_makale_govde(b)}</div>
 {_gorusler(b)}
 <a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
 </div></body></html>"""
