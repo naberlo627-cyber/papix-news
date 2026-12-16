@@ -82,6 +82,10 @@ flex:0 0 108px;background:#f2f2f7}
 .haber{gap:12px;padding:12px 8px}
 .haber h3{font-size:15.5px}
 .haber img{width:88px;height:88px;flex:0 0 88px}}
+.ilgili{margin:30px 0 6px;border-top:1px solid rgba(20,17,14,.16);padding-top:16px}
+.ilgili-ad{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ilgili a{display:block;font-size:14.5px;color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:1px solid rgba(20,17,14,.07)}
+.ilgili a:hover{color:var(--accent)}
 footer{margin-top:44px;color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
 .geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
@@ -480,7 +484,20 @@ def _makale_govde(b):
     return g[:kes] + _reklam("haber") + g[kes:]
 
 
-def haber_sayfasi(b, ulke, gun, yol=None):
+def _ilgili(b, kardesler):
+    """Ayni bultendeki diger haberler; once ayni bolum."""
+    if not kardesler:
+        return ""
+    ayni = [x for x in kardesler if x is not b and x.get("bolum") == b.get("bolum")]
+    diger = [x for x in kardesler if x is not b and x.get("bolum") != b.get("bolum")]
+    secim = (ayni + diger)[:5]
+    if not secim:
+        return ""
+    satir = "".join(f'<a href="../{x["slug"]}/">{html.escape(x["baslik"])}</a>' for x in secim)
+    return f'<div class="ilgili"><div class="ilgili-ad">Bu bültende</div>{satir}</div>'
+
+
+def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
     kaynaklar = b.get("linkler") or [b["link"]]
     adlar = b.get("kaynaklar") or [b["kaynak"]]
     satirlar = []
@@ -504,6 +521,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 {_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
 <div class="icerik">{_makale_govde(b)}</div>
 {_gorusler(b)}
+{_ilgili(b, kardesler)}
 <a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
 </div></body></html>"""
 
@@ -537,7 +555,7 @@ def yaz(ulke_kod, gun=None, dilim=None):
     for b in paket["bolumler"]:
         hd = Path(f"site/haber/{b['slug']}")
         hd.mkdir(parents=True, exist_ok=True)
-        (hd / "index.html").write_text(haber_sayfasi(b, ulke, gun, paket["yol"]),
+        (hd / "index.html").write_text(haber_sayfasi(b, ulke, gun, paket["yol"], paket["bolumler"]),
                                        encoding="utf-8")
     if dilim:
         _gun_yonlendir(gun, ulke)
