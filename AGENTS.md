@@ -190,3 +190,9 @@ radius 14, satirlar arasi 10px. Hover: beyaz + hafif golge.
 Global blok kaldirildi. Her `.bolum` icinde kendi kacmasin blogu var:
 bolumun sonundaki gorselli 2 haber kart olarak cikar, listeden dusulur.
 Bolum 4'ten az habere sahipse blok basilmaz.
+
+### Sekme yenilemede korunuyor (16 Aralik)
+
+Sekme secilince `history.replaceState` ile `#b-<kimlik>` yazilir; sayfa acilisinda
+`bolumGeri()` hash'i okuyup o bolumu acar. `hashchange` de dinlenir (geri/ileri).
+Yenileme artik Turkiye'ye atmiyor.
