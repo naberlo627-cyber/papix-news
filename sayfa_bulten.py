@@ -264,15 +264,6 @@ def sayfa(paket, ulke):
 {_reklam("ust")}
 """]
 
-    secili = []
-    for bolum in bolum_adlari[1:]:
-        for b in gruplar[bolum][1:3]:
-            if b.get("gorsel"):
-                secili.append(b)
-            if len(secili) == 3:
-                break
-        if len(secili) == 3:
-            break
     for i, bolum in enumerate(bolum_adlari):
         items = list(gruplar[bolum])
         kim = _kimlik(bolum)
@@ -287,6 +278,12 @@ def sayfa(paket, ulke):
 <h2><a href="{kok}haber/{one['slug']}/">{html.escape(one['baslik'])}</a></h2>
 <p>{_t(one.get('ozet') or '')}</p>
 {_img(one.get('gorsel', ''), 'gorsel', one['baslik'])}</div>""")
+        kartli = []
+        if len(items) >= 4:
+            for b in reversed(items):
+                if b.get("gorsel") and len(kartli) < 2:
+                    kartli.insert(0, b)
+            items = [b for b in items if b not in kartli]
         parca.append('<div class="liste">')
         for j, b in enumerate(items, 1):
             ek = len(set(b.get("kaynaklar") or [b["kaynak"]]))
@@ -294,17 +291,17 @@ def sayfa(paket, ulke):
             parca.append(f"""<a class="haber" href="{kok}haber/{b['slug']}/">
 {_img(b.get('gorsel', ''), '', b['baslik'])}
 <div class="metin"><h3>{html.escape(b['baslik'])}</h3></div></a>""")
-        parca.append("</div></section>")
-
-    if secili:
-        kartlar = "".join(
-            f'<a class="kart" href="{kok}haber/{b["slug"]}/">'
-            f'{_img(b.get("gorsel", ""), "", b["baslik"])}'
-            f'<div class="km"><h3>{html.escape(b["baslik"])}</h3>'
-            '<span class="dugme">Haberi görüntüle →</span></div></a>'
-            for b in secili)
-        parca.append('<section class="kacmasin"><h2>Gözden Kaçmasın</h2>'
-                     f'<div class="kartlar">{kartlar}</div></section>')
+        parca.append("</div>")
+        if kartli:
+            parca.append('<section class="kacmasin"><h2>Gözden Kaçmasın</h2><div class="kartlar">'
+                         + "".join(
+                             f'<a class="kart" href="{kok}haber/{b["slug"]}/">'
+                             f'{_img(b.get("gorsel", ""), "", b["baslik"])}'
+                             f'<div class="km"><h3>{html.escape(b["baslik"])}</h3>'
+                             '<span class="dugme">Haberi görüntüle →</span></div></a>'
+                             for b in kartli)
+                         + "</div></section>")
+        parca.append("</section>")
 
     parca.append(_reklam("liste"))
 

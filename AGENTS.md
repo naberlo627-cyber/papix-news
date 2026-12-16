@@ -184,3 +184,9 @@ CSS: `.reklam`, `.reklam.ust/.liste/.yan/.haber`, `.retiket`, `.rbos`.
 
 `.haber` artik kart: sol resim (108x96), sag baslik, yumusak zemin `#FAF8F3`,
 radius 14, satirlar arasi 10px. Hover: beyaz + hafif golge.
+
+### Gozden Kacmasin her bolumde (16 Aralik)
+
+Global blok kaldirildi. Her `.bolum` icinde kendi kacmasin blogu var:
+bolumun sonundaki gorselli 2 haber kart olarak cikar, listeden dusulur.
+Bolum 4'ten az habere sahipse blok basilmaz.
