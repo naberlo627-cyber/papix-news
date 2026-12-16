@@ -265,3 +265,18 @@ Icerik hala `/papix-news/` altinda.
 Kok depoda `hakkinda.html`, `gizlilik.html`, `iletisim.html` var; hepsi
 `https://naberlo627-cyber.github.io/...` altinda. Bulten ve ulke sayfalarinda
 altbilgi bu uc sayfaya baglaniyor. AdSense onayi icin gerekli.
+
+### Bulten saati ve gundem duzeni (17 Aralik)
+
+Saat secimi `header`dan cikti, sayfa sonuna tasindi: `GUNUN BULTENLERI`
+etiketli ince cizgi, saatler sagda, secili olan alti cizili. Kutu/hap yok,
+ama her saatin dokunma alani 44px (`min-height`). CSS `box-shadow:inset` ile
+alt cizgi ciziliyor, ayri eleman yok.
+
+`GUNDEMDEKILER` hap bulutundan numarali iki kolon listeye gecti (`.gundem`,
+`columns:2`, ince ayrac cizgileri, 640px altinda tek kolon). Basliklar
+`_trend_ad()` ile ilk harf buyutuluyor (Turkce i/ı icin `_TR_HARF` cevirisi)
+ve ` - ` uzun tireye cevriliyor.
+
+`CSS_SURUM` 6. Sayfalar statik uretildigi icin bugunun dosyalari da ayni
+duzene elle cevrildi (`/tmp/gundem_cevir.py`).
