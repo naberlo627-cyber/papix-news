@@ -46,17 +46,12 @@ h1 a{color:var(--ink);text-decoration:none}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
 margin:14px 0 20px;background:#f2f2f7;display:block}
 .ust .gorsel{max-height:400px;aspect-ratio:16/9}
-.bolum{margin-top:30px}
-.bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
-font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 12px;cursor:pointer}
-.bolum .liste{display:none;padding-bottom:10px}
-.bolum.acik .liste{display:block}
-.onizleme{display:block;padding-bottom:14px}
-.onizleme a{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:6px 0;
-color:#2b2b2e;text-decoration:none}
-.onizleme a:hover{color:var(--accent)}
-.bolum.acik .onizleme{display:none}
+.bolum{display:none;margin-top:30px;scroll-margin-top:112px}
+.bolum.acik{display:block}
+.bolum h2,.bolumler-alt h2{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
+color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
+.bolumler-alt{margin-top:30px;scroll-margin-top:112px}
+.bolum .liste{padding-bottom:10px}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:15px 0;text-decoration:none;color:inherit}
 .haber .metin{flex:1;min-width:0}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
@@ -112,11 +107,12 @@ document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
 if(!a){b.classList.add('acik');var t=document.querySelector('[data-t=\"'+id+'\"]');if(t)t.classList.add('on');
 b.scrollIntoView({behavior:'smooth',block:'start'});}}
-function bolumAc(id){var b=document.getElementById('b-'+id);if(!b)return;
-var a=b.classList.contains('acik');
+function bolumAc(id,el){var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-if(!a){b.classList.add('acik');var t=document.querySelector('[data-t=\"'+id+'\"]');if(t)t.classList.add('on');}
+b.classList.add('acik');
+if(!el)el=document.querySelector('[data-t=\"'+id+'\"]');
+if(el)el.classList.add('on');
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 """
 
@@ -237,7 +233,7 @@ def sayfa(paket, ulke):
     nav = ['<nav><div class="ic">']
     for i, bolum in enumerate(bolum_adlari):
         sinif = ' class="on"' if i == 0 else ""
-        nav.append(f'<button{sinif} data-t="{_kimlik(bolum)}" onclick="bolumAc(\'{_kimlik(bolum)}\')">'
+        nav.append(f'<button{sinif} data-t="{_kimlik(bolum)}" onclick="bolumAc(\'{_kimlik(bolum)}\',this)">'
                    f'{html.escape(_baslik(bolum))}</button>')
     nav.append("</div></nav>")
 
@@ -288,13 +284,8 @@ def sayfa(paket, ulke):
         items = gruplar[bolum]
         kim = _kimlik(bolum)
         acik = " acik" if i == 0 else ""
-        onizleme = "".join(
-            f'<a href="{kok}haber/{x["slug"]}/">{html.escape(x["baslik"])}</a>'
-            for x in items[:3])
         parca.append(f'<section class="bolum{acik}" id="b-{kim}">'
-                     f'<button onclick="ac(\'{kim}\')">{html.escape(bolum)}'
-                     f'</button>'
-                     f'<div class="onizleme">{onizleme}</div><div class="liste">')
+                     f'<h2>{html.escape(bolum)}</h2><div class="liste">')
         for j, b in enumerate(items, 1):
             ek = len(set(b.get("kaynaklar") or [b["kaynak"]]))
             alt = html.escape(b["kaynak"])
@@ -303,13 +294,13 @@ def sayfa(paket, ulke):
 </div>
 {_img(b.get('gorsel', ''), '', b['baslik'])}</a>""")
         parca.append("</div></section>")
-        if i == 2:
-            parca.append(_reklam("liste"))
+
+    parca.append(_reklam("liste"))
 
     trendler = paket.get("trendler") or []
     if trendler:
-        parca.append('<section class="bolum" id="b-gundemdekiler"><button onclick="ac(\'gundemdekiler\')">'
-                     f'Gündemdekiler<span class="adet">{len(trendler)} arama</span></button><div class="liste">')
+        parca.append('<section class="bolumler-alt" id="b-gundemdekiler">'
+                     f'<h2>Gündemdekiler</h2><div class="liste">')
         for t in trendler:
             parca.append(f'<div class="haber"><div class="metin"><h3>{html.escape(t)}</h3>'
                          '<span class="alt">Google Trends · Türkiye</span></div></div>')
@@ -319,7 +310,8 @@ def sayfa(paket, ulke):
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 </main>""")
 
-    toc = "".join(f'<a href="#b-{_kimlik(b)}">{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
+    toc = "".join(f'<a href="#b-{_kimlik(b)}" onclick="bolumAc(\'{_kimlik(b)}\');return false;">'
+                  f'{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
                   for b in bolum_adlari)
     parca.append(f"""<aside><h2>Bölümler</h2>{toc}{_reklam("yan")}
 </aside>
