@@ -50,6 +50,15 @@ footer a{color:var(--accent);text-decoration:none}
 .geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
 .icerik p{font-size:16.5px;line-height:1.6;margin-bottom:16px}
 .icerik p:first-of-type::first-letter{float:left;font-family:Georgia,serif;font-size:52px;line-height:.9;padding:4px 8px 0 0}
+.kacmasin{margin:34px 0 6px}
+.kacmasin h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.kartlar{display:grid;gap:12px}
+.kart{display:flex;text-decoration:none;background:var(--accent);border-radius:10px;overflow:hidden;min-height:132px;color:#fff}
+.kart img{width:40%;flex:0 0 40%;object-fit:cover;margin:0;border-radius:0;aspect-ratio:auto}
+.kart .km{padding:14px 14px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.kart h3{font-size:14.5px;line-height:1.3;color:#fff;font-weight:600}
+.kart .dugme{align-self:flex-start;background:#fff;color:var(--accent);font-size:12px;font-weight:700;padding:6px 11px;border-radius:14px}
+@media(min-width:620px){.kartlar{grid-template-columns:1fr 1fr}}
 .kaynaklar{margin-top:26px}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:10px 0}
