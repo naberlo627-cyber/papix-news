@@ -235,3 +235,11 @@ Ingilizce metin filtresi: `topla.dil_uygun()` TR bulteninde Ingilizce orani
 TR bulteninde "Kalan En Iyi Haberler", "En Eglenceli", "En Ilginc" kaldirildi;
 yerine tek "KALAN HABERLER" bolumu var (`kural: kalan`). Secici panelinde haber
 sayilari artik yazilmiyor.
+
+### AdSense (16 Aralik)
+
+Yayinci kimligi: `ca-pub-7811678155462430`. Yukleyici script su dort yerde:
+bulten sayfalari ve haber sayfalari (`sayfa_bulten.py`, `ADSENSE` sabiti),
+ulke giris sayfalari ve kok index (`sayfa_uret.py`). Reklam kutulari hala
+yer tutucu; gercek reklam icin ya AdSense panelinden "Auto ads" acilir ya da
+slot kimligi (`data-ad-slot`) verilip `<ins class="adsbygoogle">` yazilir.
