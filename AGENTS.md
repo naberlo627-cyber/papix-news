@@ -179,3 +179,8 @@ CSS: `.reklam`, `.reklam.ust/.liste/.yan/.haber`, `.retiket`, `.rbos`.
 - Bolumler `display:none`, secilen `.acik` olur; nav `bolumAc(id, this)`.
 - `scroll-margin-top:112px` (sabit baslik + nav payi).
 - Gundemdekiler: satir degil, `.trendler span` etiketleri; Latin disi (Arap/Kiril/Ibrani) elenir.
+
+### Haber listesi kartlari (16 Aralik)
+
+`.haber` artik kart: sol resim (108x96), sag baslik, yumusak zemin `#FAF8F3`,
+radius 14, satirlar arasi 10px. Hover: beyaz + hafif golge.
