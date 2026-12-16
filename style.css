@@ -7,8 +7,9 @@ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,s
 aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);z-index:20}
 .bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
-.brand b{color:var(--accent)}
+.brand{display:inline-flex;align-items:baseline;gap:5px;font-family:Georgia,serif;font-size:18px;
+font-weight:400;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand b{color:var(--accent);font-weight:400}
 .dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
@@ -29,8 +30,9 @@ letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
-.gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
-.ust .gorsel{max-height:400px}
+.gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
+margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px;aspect-ratio:16/9}
 .bolum{margin-top:30px}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
@@ -44,7 +46,8 @@ padding:18px 0 12px;cursor:pointer}
 .haber .metin{flex:1;min-width:0}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
-.haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
+.haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;object-position:center;
+flex:0 0 86px;background:#f2f2f7}
 footer{margin-top:44px;color:var(--muted);font-size:12.5px}
 footer a{color:var(--accent);text-decoration:none}
 .geri{display:inline-block;margin:22px 0 0;font-size:13px;color:var(--accent);text-decoration:none}
@@ -53,10 +56,11 @@ footer a{color:var(--accent);text-decoration:none}
 .kacmasin{margin:34px 0 6px}
 .kacmasin h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .kartlar{display:grid;gap:12px}
-.kart{display:flex;text-decoration:none;background:var(--accent);border-radius:10px;overflow:hidden;min-height:132px;color:#fff}
-.kart img{width:40%;flex:0 0 40%;object-fit:cover;margin:0;border-radius:0;aspect-ratio:auto}
-.kart .km{padding:14px 14px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.kart h3{font-size:14.5px;line-height:1.3;color:#fff;font-weight:600}
+.kart{display:flex;height:150px;text-decoration:none;background:var(--accent);border-radius:10px;overflow:hidden;color:#fff}
+.kart img{width:40%;flex:0 0 40%;height:100%;object-fit:cover;margin:0;border-radius:0;aspect-ratio:auto}
+.kart .km{padding:14px 14px 14px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.kart h3{font-size:14.5px;line-height:1.3;color:#fff;font-weight:600;display:-webkit-box;
+-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .kart .dugme{align-self:flex-start;background:#fff;color:var(--accent);font-size:12px;font-weight:700;padding:6px 11px;border-radius:14px}
 @media(min-width:620px){.kartlar{grid-template-columns:1fr 1fr}}
 .kaynaklar{margin-top:26px}
