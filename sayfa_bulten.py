@@ -36,6 +36,17 @@ nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.bolum-sec{display:none;flex:1 1 auto;width:100%;margin:8px 0;padding:12px 14px;font:inherit;font-size:14.5px;
+color:var(--ink);background:#fff;border:1px solid rgba(20,17,14,.16);border-radius:12px;
+appearance:none;-webkit-appearance:none;
+background-image:linear-gradient(45deg,transparent 50%,#6B6357 50%),linear-gradient(135deg,#6B6357 50%,transparent 50%);
+background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px,5px 5px;
+background-repeat:no-repeat}
+@media(max-width:760px){
+nav{overflow:visible;white-space:normal}
+nav button{display:none}
+.bolum-sec{display:block}
+}
 .ust{padding:26px 0 8px}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 h1,.ust h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
@@ -118,6 +129,7 @@ document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('
 b.classList.add('acik');
 if(!el)el=document.querySelector('[data-t="'+id+'"]');
 if(el)el.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
@@ -127,6 +139,7 @@ document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
 b.classList.add('acik');
 var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 return true;}
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();
@@ -277,6 +290,10 @@ def sayfa(paket, ulke):
         sinif = ' class="on"' if i == 0 else ""
         nav.append(f'<button{sinif} data-t="{_kimlik(bolum)}" onclick="bolumAc(\'{_kimlik(bolum)}\',this)">'
                    f'{html.escape(_baslik(bolum))}</button>')
+    nav.append('<select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)">')
+    for bolum in bolum_adlari:
+        nav.append(f'<option value="{_kimlik(bolum)}">{html.escape(_baslik(bolum))}</option>')
+    nav.append("</select>")
     nav.append("</div></nav>")
 
 

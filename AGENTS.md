@@ -215,3 +215,9 @@ Manset basligi `.ust h2` ile 3 satirla sinirli.
 gecen gorselleri eler. `gorsel_icerik_iyi()` indirip bakar: 480x240 alti,
 en-boy 2.6 ustu ya da tek rengin %40'i gecen gorseller logo sayilir.
 Gorsel onbellegi `gorsel_v2` tablosunda (eski kayitlar yeniden denetlenir).
+
+### Mobilde bolum secici (16 Aralik)
+
+760px altinda ust sekmeler gizlenir, yerine tam genislikte `<select id="bolumSec">`
+gelir. Secim `bolumAc`/`bolumGeri` ile iki yonlu esitlenir. Masaustunde select
+gizli, sekme seridi aynen durur.

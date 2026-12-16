@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://papixnews.de/bulten/2026-12-14-08/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
 <header><div class="bar"><a class="brand" href="../../bulten/2026-12-14-08/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a></div></header>
-<nav><div class="ic"><button class="on" data-t="deutschland" onclick="bolumAc('deutschland',this)">Deutschland</button><button data-t="wirtschaft" onclick="bolumAc('wirtschaft',this)">Wırtschaft</button><button data-t="ki-technik" onclick="bolumAc('ki-technik',this)">Kı &amp; Technık</button><button data-t="sport" onclick="bolumAc('sport',this)">Sport</button><button data-t="panorama" onclick="bolumAc('panorama',this)">Panorama</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen',this)">Weıtere Meldungen</button></div></nav>
+<nav><div class="ic"><button class="on" data-t="deutschland" onclick="bolumAc('deutschland',this)">Deutschland</button><button data-t="wirtschaft" onclick="bolumAc('wirtschaft',this)">Wırtschaft</button><button data-t="ki-technik" onclick="bolumAc('ki-technik',this)">Kı &amp; Technık</button><button data-t="sport" onclick="bolumAc('sport',this)">Sport</button><button data-t="panorama" onclick="bolumAc('panorama',this)">Panorama</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen',this)">Weıtere Meldungen</button><select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)"><option value="deutschland">Deutschland</option><option value="wirtschaft">Wırtschaft</option><option value="ki-technik">Kı &amp; Technık</option><option value="sport">Sport</option><option value="panorama">Panorama</option><option value="weitere-meldungen">Weıtere Meldungen</option></select></div></nav>
 <div class="dilimler"><a class="dilim on" href="../../bulten/2026-12-14-08/">08:00</a><a class="dilim" href="../../bulten/2026-12-14-12/">12:00</a><a class="dilim" href="../../bulten/2026-12-14-19/">19:00</a><a class="dilim" href="../../bulten/2026-12-14-24/">24:00</a></div>
 <div class="wrap bolumlu"><main>
 <div class="reklam ust"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
@@ -103,6 +103,7 @@ document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('
 b.classList.add('acik');
 if(!el)el=document.querySelector('[data-t="'+id+'"]');
 if(el)el.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
@@ -112,6 +113,7 @@ document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik
 document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
 b.classList.add('acik');
 var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
+var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
 return true;}
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();
