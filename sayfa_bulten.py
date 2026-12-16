@@ -44,9 +44,7 @@ header.acik .sec-panel{display:block}
 .sec-panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;
 border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px}
 .sec-panel a:hover{background:#F7F4EC}
-.sec-panel a em{font-style:normal;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .sec-panel a.on{background:#F7F4EC;font-weight:600}
-.sec-panel a.on em{color:var(--accent)}
 .ust{padding:26px 0 8px}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 h1,.ust h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
@@ -127,8 +125,7 @@ document.querySelectorAll('.sec-panel a').forEach(function(x){x.classList.remove
 var l=document.querySelector('.sec-panel a[data-b="'+id+'"]');if(!l)return;
 l.classList.add('on');
 var ad=document.getElementById('secAd');if(ad)ad.textContent=l.getAttribute('data-ad');
-var say=document.getElementById('secSay');var e=l.querySelector('em');
-if(say&&e)say.textContent=e.textContent;}
+}
 function bolumAc(id){
 var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
@@ -305,7 +302,7 @@ def sayfa(paket, ulke):
         ad = html.escape(_baslik(bolum), quote=True)
         nav.append(f'<a href="#b-{k}"{sinif} data-b="{k}" data-ad="{ad}" '
                    f'onclick="bolumAc(\'{k}\');return false;">'
-                   f'{html.escape(_baslik(bolum))}<em>{len(gruplar[bolum])}</em></a>')
+                   f'{html.escape(_baslik(bolum))}</a>')
     nav.append("</div>")
 
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">

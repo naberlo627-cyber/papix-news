@@ -330,16 +330,8 @@
         "kategori": "yasam"
       },
       {
-        "ad": "KALAN EN İYİ HABERLER",
+        "ad": "KALAN HABERLER",
         "kural": "kalan"
-      },
-      {
-        "ad": "EN EĞLENCELİ",
-        "kural": "eglenceli"
-      },
-      {
-        "ad": "EN İLGİNÇ",
-        "kural": "ilginc"
       }
     ],
     "konular": {},

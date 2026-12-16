@@ -8,7 +8,7 @@
 
 <link rel="canonical" href="https://papixnews.nl/bulten/2026-12-15/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
-<header><div class="bar"><a class="brand" href="../../bulten/2026-12-15/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a><button class="sec-pick" id="secBtn" aria-expanded="false" onclick="secAc(event)"><b id="secAd">Nederland</b><span class="sec-ok" aria-hidden="true"></span></button><div class="sec-panel"><a href="#b-nederland" class="on" data-b="nederland" data-ad="Nederland" onclick="bolumAc('nederland');return false;">Nederland<em>10</em></a><a href="#b-economie" data-b="economie" data-ad="Economıe" onclick="bolumAc('economie');return false;">Economıe<em>4</em></a><a href="#b-ai-tech" data-b="ai-tech" data-ad="Aı &amp; Tech" onclick="bolumAc('ai-tech');return false;">Aı &amp; Tech<em>10</em></a><a href="#b-sport" data-b="sport" data-ad="Sport" onclick="bolumAc('sport');return false;">Sport<em>7</em></a><a href="#b-meer-nieuws" data-b="meer-nieuws" data-ad="Meer Nıeuws" onclick="bolumAc('meer-nieuws');return false;">Meer Nıeuws<em>10</em></a></div></div></header>
+<header><div class="bar"><a class="brand" href="../../bulten/2026-12-15/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a><button class="sec-pick" id="secBtn" aria-expanded="false" onclick="secAc(event)"><b id="secAd">Nederland</b><span class="sec-ok" aria-hidden="true"></span></button><div class="sec-panel"><a href="#b-nederland" class="on" data-b="nederland" data-ad="Nederland" onclick="bolumAc('nederland');return false;">Nederland</a><a href="#b-economie" data-b="economie" data-ad="Economıe" onclick="bolumAc('economie');return false;">Economıe</a><a href="#b-ai-tech" data-b="ai-tech" data-ad="Aı &amp; Tech" onclick="bolumAc('ai-tech');return false;">Aı &amp; Tech</a><a href="#b-sport" data-b="sport" data-ad="Sport" onclick="bolumAc('sport');return false;">Sport</a><a href="#b-meer-nieuws" data-b="meer-nieuws" data-ad="Meer Nıeuws" onclick="bolumAc('meer-nieuws');return false;">Meer Nıeuws</a></div></div></header>
 
 <div class="wrap bolumlu"><main>
 <div class="reklam ust"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
@@ -158,8 +158,7 @@ document.querySelectorAll('.sec-panel a').forEach(function(x){x.classList.remove
 var l=document.querySelector('.sec-panel a[data-b="'+id+'"]');if(!l)return;
 l.classList.add('on');
 var ad=document.getElementById('secAd');if(ad)ad.textContent=l.getAttribute('data-ad');
-var say=document.getElementById('secSay');var e=l.querySelector('em');
-if(say&&e)say.textContent=e.textContent;}
+}
 function bolumAc(id){
 var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});

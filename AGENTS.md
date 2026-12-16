@@ -229,3 +229,9 @@ var; tiklayinca sagdan hizali panel acilir (ad + haber sayisi). Yan kolondaki
 "Bolumler" listesi de kaldirildi, ayni isi iki yerde yapmiyoruz.
 Ingilizce metin filtresi: `topla.dil_uygun()` TR bulteninde Ingilizce orani
 %12'yi gecen haberleri eler (BBC/Sky spor kaynaklari icin).
+
+### Kalan bolumler birlestirildi (16 Aralik)
+
+TR bulteninde "Kalan En Iyi Haberler", "En Eglenceli", "En Ilginc" kaldirildi;
+yerine tek "KALAN HABERLER" bolumu var (`kural: kalan`). Secici panelinde haber
+sayilari artik yazilmiyor.
