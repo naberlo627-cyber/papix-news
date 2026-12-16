@@ -139,9 +139,16 @@ için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların 
 | 5 | Logo: nokta yerine serif kelime markasi | bitti |
 | 6 | Gorsel boyutlari (kart 150px, kucuk gorsel 86px, manset 400px) | bitti |
 | 7 | Tam metin cekme (RSS ozeti yerine sayfa metni) | bekliyor |
-| 8 | Gorsel arama (og:image) | bekliyor |
+| 8 | Gorsel arama: birincil kaynagin og:image'i | bitti |
 | 9 | Kumeleme gevsetme ("Gorusler" kapsamini artirmak icin) | bekliyor |
 | 10 | Video eslestirme (YouTube anahtari gerek) | bekliyor |
 | 11 | Yayin adlarinin siteden kaldirilmasi | bitti |
 | 12 | Filigranli ajans gorsellerinin elenmesi | bitti |
-| 13 | Yayin gorsellerinin tamamen kaldirilip kendi gorselimize gecis | karar bekliyor |
+| 13 | Gorsel kurali: once birincil kaynak fotografi, yoksa ajans | bitti |
+
+### Gorsel kurali
+
+1. RSS gorseli varsa ve ajans degilse o kullanilir.
+2. Yoksa haber sayfasindan `og:image` cekilir (topla.og_gorsel, 6 sn, papix.db `gorsel` tablosunda onbellek).
+3. Ikisi de yoksa ajans gorseli bile kabul (kullanici karari).
+4. 403 veren siteler (orn. dunya.com) gorsel vermez; o haber gorselsiz kalir.
