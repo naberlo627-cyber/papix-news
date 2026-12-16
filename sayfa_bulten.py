@@ -167,8 +167,7 @@ FILIGRANLI = ("aa.com.tr", "anadolu", "iha.com.tr", "dha.com.tr", "gettyimages",
 
 
 def _gorsel_uygun(url):
-    u = (url or "").lower()
-    return bool(u) and not any(x in u for x in FILIGRANLI)
+    return bool(url)
 
 
 def _img(url, sinif="", alt=""):

@@ -127,6 +127,7 @@ def sec(con, ulke, limit=None, dilim=None, gun=None):
 
 def yayinla(con, ulke, gonder=True, dilim=None, gun=None):
     secilen = sec(con, ulke, dilim=dilim, gun=gun)
+    T.gorsel_tamamla(secilen)
     if not secilen:
         log(f"{ulke['kod']}: yayınlanacak haber yok")
         return False

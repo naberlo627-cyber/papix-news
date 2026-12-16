@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import html
 import json
+import sqlite3
 import re
 import sys
 import urllib.parse
@@ -209,6 +210,73 @@ def benzer(a, b):
         return False
     ortak = len(x & y)
     return ortak >= 2 and ortak / max(1, len(x | y)) > 0.33
+
+
+AJANS = ("aa.com.tr", "anadolu", "iha.com.tr", "dha.com.tr", "gettyimages",
+         "shutterstock", "alamy", "depophotos", "imago-images", "apimages")
+
+UA = ("Mozilla/5.0 (compatible; PapixNews/1.0; +https://papixnews.com.tr)")
+
+_OG_KALIP = (r'property=["\']og:image:secure_url["\']\s+content=["\']([^"\']+)',
+             r'property=["\']og:image["\']\s+content=["\']([^"\']+)',
+             r'content=["\']([^"\']+)["\']\s+property=["\']og:image',
+             r'name=["\']twitter:image["\']\s+content=["\']([^"\']+)')
+
+
+def _gorsel_db(db="papix.db"):
+    con = sqlite3.connect(db, timeout=30)
+    con.execute("CREATE TABLE IF NOT EXISTS gorsel(link TEXT PRIMARY KEY, url TEXT, eklendi TEXT)")
+    con.commit()
+    return con
+
+
+def og_gorsel(link, zaman=6):
+    """Haber sayfasindan birincil gorseli (og:image) ceker."""
+    con = _gorsel_db()
+    try:
+        r = con.execute("SELECT url FROM gorsel WHERE link=?", (link,)).fetchone()
+        if r:
+            return r[0] or ""
+        req = urllib.request.Request(link, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=zaman) as y:
+            ham = y.read(400_000).decode("utf-8", "ignore")
+        url = ""
+        for kalip in _OG_KALIP:
+            m = re.search(kalip, ham, re.I)
+            if m:
+                url = m.group(1).strip()
+                break
+        if url.startswith("//"):
+            url = "https:" + url
+        elif url.startswith("/"):
+            url = urllib.parse.urljoin(link, url)
+        if not url.startswith("http"):
+            url = ""
+        if url:
+            con.execute("INSERT OR REPLACE INTO gorsel(link, url, eklendi) VALUES(?,?,?)",
+                        (link, url, datetime.now(timezone.utc).isoformat()))
+            con.commit()
+        return url
+    except Exception:
+        return ""
+    finally:
+        con.close()
+
+
+def gorsel_tamamla(haberler, sinir=25):
+    """Gorseli olmayan ya da sadece ajans gorseli olan haberlere birincil gorsel ekler."""
+    n = 0
+    for h in haberler:
+        if n >= sinir:
+            break
+        g = h.get("gorsel") or ""
+        if g and not any(x in g.lower() for x in AJANS):
+            continue
+        yeni = og_gorsel(h["link"])
+        if yeni:
+            h["gorsel"] = yeni
+            n += 1
+    return haberler
 
 
 def slug(link):
