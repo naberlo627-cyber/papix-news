@@ -288,7 +288,8 @@ _TR_HARF = str.maketrans({"i": "İ", "ı": "I"})
 
 
 def _trend_ad(t):
-    return " ".join(w[:1].translate(_TR_HARF).upper() + w[1:] for w in t.split(" "))
+    ad = " ".join(w[:1].translate(_TR_HARF).upper() + w[1:] for w in t.split(" "))
+    return ad.replace(" - ", " – ")
 
 
 def _kimlik(ad):
