@@ -263,8 +263,38 @@ def og_gorsel(link, zaman=6):
         con.close()
 
 
+DEVLET = ("trt", "anadolu", "aa.com.tr", "iha.com.tr", "dw", "deutsche welle",
+          "tagesschau", "ard", "zdf", "nos.nl", "npb", "bbc.co.uk", "bbc.com")
+
+KOKLU = ("hürriyet", "hurriyet", "milliyet", "cumhuriyet", "sabah", "sözcü", "sozcu",
+         "habertürk", "haberturk", "ntv", "cnn türk", "cnnturk", "akşam", "aksam",
+         "star", "yeni şafak", "takvim", "birgün", "birgun", "bild", "spiegel",
+         "faz", "süddeutsche", "sueddeutsche", "zeit", "welt", "nrc", "volkskrant",
+         "telegraaf", "ad.nl", "dunya", "dünya")
+
+
+def kaynak_sira(ad):
+    """0 birincil, 1 devlet, 2 koklu, 3 diger."""
+    a = (ad or "").lower()
+    if any(x in a for x in DEVLET):
+        return 1
+    if any(x in a for x in KOKLU):
+        return 2
+    return 3
+
+
+def _aday_linkler(h):
+    adlar = h.get("kaynaklar") or []
+    aday = [(0, h["link"])]
+    for i, link in enumerate(h.get("linkler") or []):
+        ad = adlar[i] if i < len(adlar) else ""
+        if link and link != h["link"]:
+            aday.append((kaynak_sira(ad), link))
+    return [link for _, link in aday[:1] + sorted(aday[1:], key=lambda x: x[0])]
+
+
 def gorsel_tamamla(haberler, sinir=25):
-    """Gorseli olmayan ya da sadece ajans gorseli olan haberlere birincil gorsel ekler."""
+    """Gorseli olmayan habere sirayla dener: birincil, devlet, koklu, diger."""
     n = 0
     for h in haberler:
         if n >= sinir:
@@ -272,10 +302,12 @@ def gorsel_tamamla(haberler, sinir=25):
         g = h.get("gorsel") or ""
         if g and not any(x in g.lower() for x in AJANS):
             continue
-        yeni = og_gorsel(h["link"])
-        if yeni:
-            h["gorsel"] = yeni
-            n += 1
+        for link in _aday_linkler(h):
+            yeni = og_gorsel(link)
+            if yeni:
+                h["gorsel"] = yeni
+                n += 1
+                break
     return haberler
 
 
