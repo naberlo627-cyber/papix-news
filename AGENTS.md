@@ -75,3 +75,17 @@ python3 sistem.py --bir-kez                    # tarama
 python3 sistem.py --yayinla --dilim 19         # bülten
 AI_LIMIT=3 python3 sistem.py --yayinla --dilim 19   # hızlı test
 ```
+
+## Site tasarımı (16 Aralık 2026)
+
+Bülten sayfası düzeni:
+
+- Masaüstünde iki sütun: 660px içerik + 232px bölüm dizini (1000px altında tek sütun).
+- Üst çubuk: marka, ülke seçici (TR/DE/NL), tarih. Altında yapışkan bölüm menüsü.
+- İlk bölüm açık gelir; kapalı bölümler ilk 3 başlığı önizleme olarak gösterir.
+- Manşet görseli en fazla 400px yüksekliğinde.
+- Tüm iç bağlantılar göreli (`../../haber/...`) — hem github.io hem papixnews.com.tr üzerinde çalışır.
+  Yalnızca canonical/og:url alanları alan adını kullanır.
+
+Dilim eşlemesi (TR saati): 08-11 → `08`, 12-18 → `12`, 19-23 → `19`, diğer → `24`.
+Elle tetiklemede de son tamamlanmış dilim seçilir.

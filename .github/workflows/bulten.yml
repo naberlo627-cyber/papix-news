@@ -42,10 +42,10 @@ jobs:
         run: |
           h=$(TZ=Europe/Istanbul date +%H)
           case "$h" in
-            08) d=08 ;;
-            12) d=12 ;;
-            19) d=19 ;;
-            *)  d=24 ;;
+            08|09|10|11) d=08 ;;
+            12|13|14|15|16|17|18) d=12 ;;
+            19|20|21|22|23) d=19 ;;
+            *) d=24 ;;
           esac
           echo "kod=$d" >> "$GITHUB_OUTPUT"
 
