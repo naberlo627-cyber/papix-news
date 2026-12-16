@@ -4,44 +4,57 @@
 <meta name="description" content="Um ihre KI-Modelle zu trainieren, sind Anbieter wie Anthropic, Apple oder Meta auf immer neue Inhalte angewiesen. Eine günstige und legale Art der Bes">
 <meta property="og:image" content="https://cdn.t3n.de/news/wp-content/uploads/2026/10/meta-muse-wonder.jpg?class=og">
 <meta property="og:url" content="https://papixnews.de/haber/77539cd469/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -49,7 +62,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -61,10 +74,21 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.de/"><span class="dot"></span>Papix <b>News</b></a>
-<span class="tarih">2026-12-14</span></div></header>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
+<span class="tarih">2026-12-15</span></div></header>
 <div class="wrap">
 <div class="etiket">KI &amp; TECHNIK</div>
 <h1>Project Vellum: Was hinter Metas geheimem KI-Buchprojekt steckt</h1>
@@ -73,5 +97,5 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="icerik"><p><b>Um ihre KI-Modelle zu trainieren, sind Anbieter wie Anthropic, Apple oder Meta auf immer neue Inhalte angewiesen. Eine günstige und legale Art der Beschaffung scheint das Einscannen von Büchern zu sein, wie es Meta mit Project Vellum praktiziert. In den vergangenen Monaten hatten zahlreiche Antiquariate und Buchhandlungen von massenhaften Buchbestellungen aus den USA und Kanada […]</b></p><p>2 Min. Anzeige Anzeige Als bevorzugte Quelle auf Google hinzufügen Meta trainiert sein KI-Modell Muse mit den Inhalten physischer Bücher. (Bild: Shutterstock/jackpress) In den vergangenen Monaten hatten zahlreiche Antiquariate und Buchhandlungen von massenhaften Buchbestellungen aus den USA und Kanada berichtet. Gekauft worden war dabei immer nur ein physisches Exemplar jedes Titels. Der Verdacht: KI-Firmen beschaffen die Bücher , um deren Inhalte per Einscannen zu digitalisieren – und mit den Daten ihre KI -Modelle zu trainieren.</p><p>Das anschließende Abtrennen der Buchrücken und die Vernichtung der Originale sollen die Unternehmen von dem Vorwurf einer möglichen Urheberrechtsverletzung befreien. Stattdessen pochen die KI-Anbieter seit einem entsprechenden Urteil im Fall Anthropic darauf, dass diese Art der Datenbeschaffung unter das Fair-Use-Prinzip fällt.</p><p>${custom_anzeige-badge} ${custom_tr-badge} ${section} ${title} Wie Anthropic (Project Panama), Apple (Project Borders) oder Amazon verfügt offenbar auch Meta über ein solches KI-Buchprojekt. Bisher geheimgehalten, ist Project Vellum jetzt über einen Politico-Bericht ans Tageslicht gekommen. Politico hat dazu interne Dokumente einsehen können, die wohl aus einem Gerichtsverfahren stammen, das Verlage und Autor:innen gegen Meta angestrengt haben.</p><p>Demnach wollte Meta allein in einem Zeitraum von zwei Wochen rund eine Million Bücher aufkaufen und dafür bis zu 80 Millionen US-Dollar ausgeben. Insgesamt soll es den Dokumenten zufolge darum gegangen sein, innerhalb weniger Monate bis zu 20 Millionen Bücher zu beschaffen und einzuscannen.</p><p>Besonders im Visier seien Bücher aus den sogenannten Mint-Fächern (Mathematik, Informatik, Naturwissenschaften und Technik) gewesen. Das Einscannen der Seiten hätte so umfangreich sein sollen, dass Meta und seine Dienstleister den Markt für die dafür notwendigen Scanner leergekauft haben sollen.</p><p>Außerdem war ein eigener Standort in Texas geplant, an dem es nur um das Einscannen von Büchern gehen sollte. Mit den schon digitalisierten Inhalten soll Meta sein KI-Modell und den KI-Agenten Muse (Spark) trainiert haben.</p><p>Die klagenden Verlage und Autor:innen werfen Meta laut Politico vor, über das Einscannen und Vernichten der Originale lediglich die Kosten für das Erwerben entsprechender Lizenzen sparen zu wollen. Dabei handelt es sich bei dem oben erwähnten Anthropic-Urteil, das als Vorlage für die Fair-Use-Hoffnung der KI-Anbieter gilt, lediglich um eine erstinstanzliche Entscheidung.</p><p>Das Urteil könnte entsprechend noch gekippt werden. Klar scheint dagegen zu sein, dass die Beschaffung von Inhalten von Piraterie-Seiten illegal ist. Hier hatte sich Anthropic 2025 außergerichtlich zur Zahlung eines Vergleichs in Höhe von 1,5 Milliarden Dollar geeinigt. Die Konkurrenz war daraufhin auf das Einscannen und Vernichten von physischen Büchern umgeschwenkt.</p></div>
 <div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://t3n.de/news/project-vellum-meta-ki-buch-1778629/?utm_source=rss&amp;amp;utm_medium=newsFeed&amp;amp;utm_campaign=newsFeed" target="_blank" rel="noopener">t3n — orijinal haberi aç</a></div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="https://papixnews.de/bulten/2026-12-14-24/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/2026-12-15/">← Günün bülteni</a>
 </div></body></html>

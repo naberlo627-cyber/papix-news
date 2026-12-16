@@ -7,44 +7,57 @@
 <meta property="og:url" content="https://papixnews.de/bulten/2026-12-14-24/">
 <meta property="og:image" content="https://cdn.prod.www.spiegel.de/images/1b36902c-0df8-4d7e-a9f1-95d1309aab40_w1200_r1.778_fpx33.34_fpy50.jpg">
 <link rel="canonical" href="https://papixnews.de/bulten/2026-12-14-24/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -52,7 +65,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -64,112 +77,125 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.de/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
+<div class="ulkeler"><a class="" href="../../tr/">TR</a><a class="on" href="../../de/">DE</a><a class="" href="../../nl/">NL</a></div>
 <span class="tarih">Pazartesi, 14 Aralık</span></div></header>
-<nav><div class="ic"><button data-t="deutschland" onclick="bolumAc('deutschland')">Deutschland</button><button data-t="ki-technik" onclick="bolumAc('ki-technik')">Kı &amp; Technık</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen')">Weıtere Meldungen</button></div></nav>
-<div class="dilimler"><a class="dilim on" href="https://papixnews.de/bulten/2026-12-14-24/">24:00</a></div>
-<div class="wrap">
+<nav><div class="ic"><button class="on" data-t="deutschland" onclick="bolumAc('deutschland')">Deutschland</button><button data-t="ki-technik" onclick="bolumAc('ki-technik')">Kı &amp; Technık</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen')">Weıtere Meldungen</button></div></nav>
+<div class="dilimler"><a class="dilim" href="../../bulten/2026-12-14-08/">08:00</a><a class="dilim" href="../../bulten/2026-12-14-12/">12:00</a><a class="dilim" href="../../bulten/2026-12-14-19/">19:00</a><a class="dilim on" href="../../bulten/2026-12-14-24/">24:00</a></div>
+<div class="wrap bolumlu"><main>
+<div class="secim"><b>Sizin için seçtik</b> — 23 haber, 3 alan</div>
 <div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="https://papixnews.de/haber/99bf723a22/">G20-Gipfel in Miami: Wladimir Putin und Europäer durchkreuzen Trumps Pläne</a></h1>
+<h1><a href="../../haber/99bf723a22/">G20-Gipfel in Miami: Wladimir Putin und Europäer durchkreuzen Trumps Pläne</a></h1>
 <p>Donald Trump wollte Russlands Krieg gegen die Ukraine eigentlich aus seinem Protz-Gipfel in Florida heraushalten. Dass es ganz anders kam, hat vor allem mit dem per Video zugeschalteten Kremlchef zu tun.</p>
 <span class="kaynak">Spiegel</span>
 <img class="gorsel" src="https://cdn.prod.www.spiegel.de/images/1b36902c-0df8-4d7e-a9f1-95d1309aab40_w1200_r1.778_fpx33.34_fpy50.jpg" alt="G20-Gipfel in Miami: Wladimir Putin und Europäer durchkreuzen Trumps Pläne" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-<section class="bolum" id="b-deutschland"><button onclick="ac('deutschland')">DEUTSCHLAND<span class="adet">10 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/ba6241516c/">
+<section class="bolum acik" id="b-deutschland"><button onclick="ac('deutschland')">DEUTSCHLAND<span class="adet">10 haber</span></button><div class="onizleme"><b>Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben</b><b>Selenskyj dankt Europäern für Kritik an Putin</b><b>Wohnungen an der Rigaer Straße 94 in Berlin sollen geräumt werden</b></div><div class="liste">
+<a class="haber" href="../../haber/ba6241516c/">
 <div class="metin"><h3>Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben</h3>
 <span class="alt">Spiegel · 2 kaynak</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/77440959-d374-498c-9789-a9c1bdb5dcdf_w520_r2.08_fpx58.67_fpy50.jpg" alt="Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/284060c7d9/">
+<a class="haber" href="../../haber/284060c7d9/">
 <div class="metin"><h3>Selenskyj dankt Europäern für Kritik an Putin</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/3e463e4e-73c8-41eb-85c7-6767442eafa8_w1200_r1.778_fpx40_fpy29.jpg" alt="Selenskyj dankt Europäern für Kritik an Putin" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/444737db55/">
+<a class="haber" href="../../haber/444737db55/">
 <div class="metin"><h3>Wohnungen an der Rigaer Straße 94 in Berlin sollen geräumt werden</h3>
 <span class="alt">tagesschau</span></div>
 <img class="" src="https://images.tagesschau.de/image/e12897a6-06ba-40d3-bb93-f198aa3d963d/AAABonT0JXY/AAABnSSvrFg/16x9-big/rbb-video-rbb24-28-08-2025-material-dslr-news-100.jpg?width=1280" alt="Wohnungen an der Rigaer Straße 94 in Berlin sollen geräumt werden" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/81804c11aa/">
+<a class="haber" href="../../haber/81804c11aa/">
 <div class="metin"><h3>G20-Gipfel in Miami: Opulenter Auftakt, umstrittene Tagesordnung</h3>
 <span class="alt">tagesschau</span></div>
 <img class="" src="https://images.tagesschau.de/image/4faecf2f-b3de-4ad5-ba8c-6ab8bbcc3adb/AAABonXUvS8/AAABnSSvrFg/16x9-big/g20-gruppenfoto-100.jpg?width=1280" alt="G20-Gipfel in Miami: Opulenter Auftakt, umstrittene Tagesordnung" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/919cdc013e/">
+<a class="haber" href="../../haber/919cdc013e/">
 <div class="metin"><h3>Industrie: EU-Abgeordnete stimmen für »Made in Europe«-Vorgaben</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/29c39f3d-01e5-4146-9773-6ddd23cce62f_w1200_r1.778_fpx55_fpy49.jpg" alt="Industrie: EU-Abgeordnete stimmen für »Made in Europe«-Vorgaben" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
 <p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.de/haber/671e66315d/">
+<a class="haber" href="../../haber/671e66315d/">
 <div class="metin"><h3>Holocaust-Gedenkstätte Yad Vashem errichtet Zentrum in München</h3>
 <span class="alt">tagesschau</span></div>
 <img class="" src="https://images.tagesschau.de/image/b25ccf85-03b6-4720-8221-aaa9039e300f/AAABonX4F2M/AAABnSSvrFg/16x9-big/br-symbolbild-die-holocaust-gedenkstaette-yad-vashem-wird-in-muenchen-ihr-erstes-bildungszentrum-ausserhalb-israels-errichten-100.jpg?width=1280" alt="Holocaust-Gedenkstätte Yad Vashem errichtet Zentrum in München" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/e885dfad86/">
+<a class="haber" href="../../haber/e885dfad86/">
 <div class="metin"><h3>Europäische Zentralbank: Vögel bald auf Euro-Scheinen</h3>
 <span class="alt">tagesschau</span></div>
 <img class="" src="https://images.tagesschau.de/image/56e814d1-3b27-45e5-92b7-7b21995d4ee1/AAABonX7a0U/AAABnSSvrFg/16x9-big/ezb-lagarde-eroscheine-100.jpg?width=1280" alt="Europäische Zentralbank: Vögel bald auf Euro-Scheinen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/e7f4adcae7/">
+<a class="haber" href="../../haber/e7f4adcae7/">
 <div class="metin"><h3>Gerhard Schröder: Altkanzler im Fokus neuer EU-Strafmaßnahmen gegen Russland</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/180353dd-1a4b-44e9-a764-caede01619a9_w520_r2.08_fpx38.09_fpy44.99.jpg" alt="Gerhard Schröder: Altkanzler im Fokus neuer EU-Strafmaßnahmen gegen Russland" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/44767eddf8/">
+<a class="haber" href="../../haber/44767eddf8/">
 <div class="metin"><h3>Warren Buffett: Verstorbener Milliardär vermacht engen Mitarbeitern Millionen</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/cc71ff15-f468-4fc5-9776-5fe0576ab7a3_w520_r2.08_fpx33.33_fpy49.99.jpg" alt="Warren Buffett: Verstorbener Milliardär vermacht engen Mitarbeitern Millionen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/f8d035fd46/">
+<a class="haber" href="../../haber/f8d035fd46/">
 <div class="metin"><h3>Sachsen-Anhalt: Herbert Grönemeyer ruft nach AfD-Wahl zu Widerstand auf</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/35704d2d-bb3d-4864-8408-898aa0aaea2a_w520_r2.08_fpx54.63_fpy49.97.jpg" alt="Sachsen-Anhalt: Herbert Grönemeyer ruft nach AfD-Wahl zu Widerstand auf" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-ki-technik"><button onclick="ac('ki-technik')">KI &amp; TECHNIK<span class="adet">2 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/9690edb60d/">
+<section class="bolum" id="b-ki-technik"><button onclick="ac('ki-technik')">KI &amp; TECHNIK<span class="adet">2 haber</span></button><div class="onizleme"><b>Die 10 besten In-Ear-Kopfhörer im Test – Technics vor Airpods Pro 3, Sony &amp; JBL</b><b>Project Vellum: Was hinter Metas geheimem KI-Buchprojekt steckt</b></div><div class="liste">
+<a class="haber" href="../../haber/9690edb60d/">
 <div class="metin"><h3>Die 10 besten In-Ear-Kopfhörer im Test – Technics vor Airpods Pro 3, Sony &amp; JBL</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://ocdn.eu/pulscms-transforms/1/gmok9kpTURBXy8xZWQ2Zjg4NDk4MTZmYTFjYmMzZTIyN2UxOTFkYjMwMi5qcGeSlQPNAuXNBEnNB_fNBByVAs0EsM0CdsPD3gABoTAC" alt="Die 10 besten In-Ear-Kopfhörer im Test – Technics vor Airpods Pro 3, Sony &amp; JBL" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/77539cd469/">
+<a class="haber" href="../../haber/77539cd469/">
 <div class="metin"><h3>Project Vellum: Was hinter Metas geheimem KI-Buchprojekt steckt</h3>
 <span class="alt">t3n</span></div>
 <img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/10/meta-muse-wonder.jpg?class=og" alt="Project Vellum: Was hinter Metas geheimem KI-Buchprojekt steckt" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-weitere-meldungen"><button onclick="ac('weitere-meldungen')">WEITERE MELDUNGEN<span class="adet">10 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.de/haber/54aac3c369/">
+<section class="bolum" id="b-weitere-meldungen"><button onclick="ac('weitere-meldungen')">WEITERE MELDUNGEN<span class="adet">10 haber</span></button><div class="onizleme"><b>12V-2x-6-Kabel mit Lastverteilung und Notabschaltung</b><b>Design für die nächste Serie von Euro-Banknoten steht fest</b><b>iOS 27.3 ist da: Die neuen Funktionen im Überblick</b></div><div class="liste">
+<a class="haber" href="../../haber/54aac3c369/">
 <div class="metin"><h3>12V-2x-6-Kabel mit Lastverteilung und Notabschaltung</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/5/0/4/WireBalance-Aufrmacher-e5302e9e86b2317b.png?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="12V-2x-6-Kabel mit Lastverteilung und Notabschaltung" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/04ad9a4c8f/">
+<a class="haber" href="../../haber/04ad9a4c8f/">
 <div class="metin"><h3>Design für die nächste Serie von Euro-Banknoten steht fest</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/6/1/2/20261214_Banknotes-design-reveal__FXA2564-d718a04efd90b72b.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="Design für die nächste Serie von Euro-Banknoten steht fest" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/e2ca0d92a0/">
+<a class="haber" href="../../haber/e2ca0d92a0/">
 <div class="metin"><h3>iOS 27.3 ist da: Die neuen Funktionen im Überblick</h3>
 <span class="alt">t3n</span></div>
 <img class="" src="https://cdn.t3n.de/news/wp-content/uploads/2026/07/ios-27-beta.jpeg?class=hero" alt="iOS 27.3 ist da: Die neuen Funktionen im Überblick" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/a0713e012e/">
+<a class="haber" href="../../haber/a0713e012e/">
 <div class="metin"><h3>Was sich im Mietrecht ändern soll - und was nicht</h3>
 <span class="alt">tagesschau</span></div>
 <img class="" src="https://images.tagesschau.de/image/fab6cd49-951e-439b-b2b7-48f4b8eed1b8/AAABnfK5-Sc/AAABnSSvrFg/16x9-big/wohnhaeuser-berlin-104.jpg?width=1280" alt="Was sich im Mietrecht ändern soll - und was nicht" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/dc561fd1ec/">
+<a class="haber" href="../../haber/dc561fd1ec/">
 <div class="metin"><h3>Google Shopping: „Todesurteil“ für unabhängige Preisvergleichsportale?</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/5/8/7/shutterstock_1711140016-5f7e852e0ba02825.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="Google Shopping: „Todesurteil“ für unabhängige Preisvergleichsportale?" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
 <p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.de/haber/86ca7a3606/">
+<a class="haber" href="../../haber/86ca7a3606/">
 <div class="metin"><h3>iOS 27.3: Diese Neuerungen gibt es jetzt für iPhone &amp; Co.</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/5/1/2/shutterstock_1739408351-a3e075244d073095.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="iOS 27.3: Diese Neuerungen gibt es jetzt für iPhone &amp; Co." loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/8ad3552da3/">
+<a class="haber" href="../../haber/8ad3552da3/">
 <div class="metin"><h3>Niederlage für Apple: Oberstes Gericht der USA lehnt Einspruch ab</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/5/8/9/United_States_Supreme_Court_Building_on_a_Clear_Day-f2e17da5577f18ad.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="Niederlage für Apple: Oberstes Gericht der USA lehnt Einspruch ab" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/7d90fcff5f/">
+<a class="haber" href="../../haber/7d90fcff5f/">
 <div class="metin"><h3>heise+ | Expertentalk: Lokale KI einrichten</h3>
 <span class="alt">heise online</span></div>
 <img class="" src="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/5/8/7/6/Thumbnail_Exp_Lokale_KI_V2-d247e242fec20deb.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200" alt="heise+ | Expertentalk: Lokale KI einrichten" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/32a15cb1bf/">
+<a class="haber" href="../../haber/32a15cb1bf/">
 <div class="metin"><h3>G20-Gipfel in Miami: Kanzler Friedrich Merz kritisiert fehlende Verhandlungsbereitschaft von Wladimir Putin</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/3d49dfad-3567-49da-9fe2-c0fbe46a29f9_w520_r2.08_fpx45.26_fpy49.98.jpg" alt="G20-Gipfel in Miami: Kanzler Friedrich Merz kritisiert fehlende Verhandlungsbereitschaft von Wladimir Putin" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.de/haber/fa00ad86d1/">
+<a class="haber" href="../../haber/fa00ad86d1/">
 <div class="metin"><h3>Berlin-Friedrichshain: Großeinsatz der Polizei soll Räumung der »Rigaer 94« begleiten</h3>
 <span class="alt">Spiegel</span></div>
 <img class="" src="https://cdn.prod.www.spiegel.de/images/ce349b87-1544-4539-8634-1593de404c53_w520_r2.08_fpx65.32_fpy49.99.jpg" alt="Berlin-Friedrichshain: Großeinsatz der Polizei soll Räumung der »Rigaer 94« begleiten" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
@@ -186,8 +212,11 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="haber"><div class="metin"><h3>recep ivedik 8 tek parça</h3><span class="alt">Google Trends · Türkiye</span></div></div>
 <div class="haber"><div class="metin"><h3>serdar ali çelikler</h3><span class="alt">Google Trends · Türkiye</span></div></div>
 </div></section>
-<footer>Papix News · her sabah 08:00 · <a href="https://papixnews.de/">papixnews</a><br>
+<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00 · <a href="../../">papixnews</a><br>
 Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+</main>
+<aside><h2>Bölümler</h2><a href="#b-deutschland">Deutschland<span>10</span></a><a href="#b-ki-technik">Kı &amp; Technık<span>2</span></a><a href="#b-weitere-meldungen">Weıtere Meldungen<span>10</span></a>
+<div class="not">Her gün 4 bülten: 08:00 · 12:00 · 19:00 · 24:00</div></aside>
 </div><script>
 function ac(id){var b=document.getElementById('b-'+id);if(!b)return;
 var a=b.classList.contains('acik');

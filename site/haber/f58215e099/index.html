@@ -4,47 +4,57 @@
 <meta name="description" content="Dolar bazında kira geliri elde etmek ve gelecekteki yaşamlarını planlamak isteyen Türk aileler, ABD’deki konut piyasasını yakından takip ediyor. Yaban">
 <meta property="og:image" content="https://cdn.karar.com/news/1954479.jpg">
 <meta property="og:url" content="https://papixnews.com.tr/haber/f58215e099/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .secim b{color:var(--accent);font-weight:600}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -52,7 +62,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -64,9 +74,20 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.com.tr/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">2026-12-15</span></div></header>
 <div class="wrap">
 <div class="etiket">KALAN EN İYİ HABERLER</div>
@@ -76,5 +97,5 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="icerik"><p><b>Dolar bazında kira geliri elde etmek ve gelecekteki yaşamlarını planlamak isteyen Türk aileler, ABD’deki konut piyasasını yakından takip ediyor. Yabancı yatırımcılara yönelik kredi modelleri de satın alma kararlarında etkili oluyor.</b></p><p>Türkiye’de konut fiyatları son beş yılda TL bazında katlanırken, yurt dışı gayrimenkul yatırımları da önemli bir ivme kazandı. Türkiye Cumhuriyet Merkez Bankası’nın Konut Fiyat Endeksi ’ne göre, Ekim 2021’den Ekim 2026’ya kadar ülkemizdeki konut fiyatları 11,1 katına çıktı. Türkiye’de yerleşik kişilerin yurt dışındaki gayrimenkul alımları için yaptığı yıllık harcama ise 2021 ’deki 216 milyon dolardan 2025 ’te 2 milyar 675 milyon dolara yükseldi. ABD de son beş yılda Türk yatırımcıların konut edinmeye yönelik ilgisinin arttığı pazarlardan biri oldu. Türklerin ülkedeki konut tercihlerinde Florida, New Jersey ve Kuzey Carolina eyaletleri öne çıktı.</p><p>ABD’de konut ve yatırım amaçlı gayrimenkul finansmanı alanında faaliyet gösteren Mortgage Turk’ün kurucusu Tunçtan Ayan, Türk yatırımcıların ABD’ye yönelmesini şöyle değerlendirdi: “Türkiye’de konut fiyatlarının hızla yükselmesiyle birlikte Türklerin ABD’de mülk edinmeye ilgisi arttı. Son 5 yıldır özellikle ailelerden yoğun talep görüyoruz. Dolar cinsinden yatırım yapmak, mülkün zaman içinde değer kazanmasından yararlanmak ve düzenli kira geliri elde etmek, bu ailelerin başlıca motivasyonlarını oluşturuyor. İleride ABD’ye taşınmayı düşünenler de bugünden bir ev sahibi olmak istiyor.”</p><p>Yurt dışı gayrimenkul alımları 2026’nın ilk 10 ayında 1 milyar 844 milyon dolar olarak ger ç ekle ş ti . ABD’deki sektörel araştırmalar ise Türk alıcıların özellikle Florida’da artan görünürlüğünü ortaya koydu. Florida Realtors’ın 2026 araştırmasına göre, Türklerin eyaletteki yabancı konut alıcıları içindeki payı, 2022’de yaklaşık %1 iken 2026’da %2’ye ulaştı. Miami Realtors’ın Kasım 2025 ’te yayımladığı araştırmada ise Türkiye, yeni konut projelerinden mülk alan 73 ülke arasında %4’lük payla 5. sırada gösterildi.</p><p>Türk müşterilerinin bütçelerinin 250 bin dolardan başladığını belirten Tunçtan Ayan, “Bazı aileler ABD’ye geldiklerinde kendi evlerinde kalmak, ülkede bulunmadıkları dönemlerde ise kısa dönemli kiralama yoluyla gelir elde etmek istiyor. Uygun kredi koşullarını sağlayan alıcılar, konut bedelinin %25 ila %35’ini peşinat olarak ödeyerek, 30 yıla varan vadelerle finansman kullanabiliyor” dedi.</p><p>ABD’de yabancı uyruklu alıcılara yönelik “foreign national” olarak adlandırılan kredi programları bulunuyor. Bu programlar, gerekli koşulları sağlayan turist vizesi sahiplerinin de ABD’de kredi geçmişi veya sosyal güvenlik numarası (SSN) olmadan mortgage kullanmasına olanak tanıyor.</p><p>Tunçtan Ayan, “ABD vatandaşı olmak ya da Green Card sahibi olmak gerektiğini düşünen pek çok kişi var. Oysa yabancı alıcılara yönelik farklı finansman modelleri bulunuyor. Başvurularda pasaport, peşinatı ve gerekli nakit rezervlerini karşılayacak birikimi gösteren banka hesap dökümleri gibi belgeler isteniyor. Kredi türüne göre gelir belgeleri de talep edilebiliyor. Koşullar finansman kuruluşuna göre değişiyor” ifadelerini kullandı.</p><p>ABD’de yatırım amaçlı konut edinmek isteyenler için bir diğer seçeneği de borcu karşılama oranına (Debt Service Coverage Ratio | DSCR) dayalı krediler oluşturuyor. Bu modelde finansman kuruluşu, kredi değerlendirmesinde ağırlıklı olarak mülkün beklenen kira gelirinin kredi ödemelerini karşılama kapasitesini esas alıyor.</p><p>Tunçtan Ayan, sözlerini şöyle tamamlıyor: “DSCR kredilerinde yatırımcının kişisel gelirini belgelemesi gerekmeyebiliyor. Türkiye’de ise bu tür bir konut finansmanı modeli bulunmuyor. ABD’de bu program kapsamında bireysel olarak ya da şirket üzerinden mülk edinmek mümkün. Birden fazla kiralık konut edinmek isteyen yatırımcılar da programın koşullarını karşıladıkları takdirde bu finansman modelinden yararlanabiliyor.”</p></div>
 <div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://www.karar.com/ekonomi-haberleri/turkiyede-fiyatlar-11-katina-cikti-konut-yatiriminin-rotasi-abdye-2090492" target="_blank" rel="noopener">Karar — orijinal haberi aç</a></div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="https://papixnews.com.tr/bulten/2026-12-15-24/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/2026-12-15-24/">← Günün bülteni</a>
 </div></body></html>

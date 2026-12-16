@@ -4,44 +4,57 @@
 <meta name="description" content="Der EZB-Rat entscheidet sich für den Entwurf eines Regensburger Designerpaars. Die ersten neuen Banknoten sollen Anfang der 2030er Jahre in Umlauf kom">
 <meta property="og:image" content="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/9/6/1/2/20261214_Banknotes-design-reveal__FXA2564-d718a04efd90b72b.jpg?func=bound&amp;height=1200&amp;org_if_sml=1&amp;q=85&amp;width=1200">
 <meta property="og:url" content="https://papixnews.de/haber/04ad9a4c8f/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -49,7 +62,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -61,10 +74,21 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.de/"><span class="dot"></span>Papix <b>News</b></a>
-<span class="tarih">2026-12-14</span></div></header>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
+<span class="tarih">2026-12-15</span></div></header>
 <div class="wrap">
 <div class="etiket">WEITERE MELDUNGEN</div>
 <h1>Design für die nächste Serie von Euro-Banknoten steht fest</h1>
@@ -73,5 +97,5 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="icerik"><p><b>Der EZB-Rat entscheidet sich für den Entwurf eines Regensburger Designerpaars. Die ersten neuen Banknoten sollen Anfang der 2030er Jahre in Umlauf kommen.</b></p><p>This article is also available in English . It was translated with technical assistance and editorially reviewed before publication.</p><p>Die Euro-Banknoten erhalten ein neues Design. Künftig werden Vögel die neuen Scheine zieren. Wie die Europäische Zentralbank (EZB) am Montag mitteilte, hat sie den Gestaltungsentwurf für die nächste Serie von Euro-Banknoten ausgewählt. Den Zuschlag erhielt das vom Regensburger Atelier Goppel-Toperngpong entworfene Design . Es zeigt auf der Vorderseite der Scheine Vögel und Flüsse in lebendigen Farben; auf der Rückseite werden EU-Institutionen abgebildet sein wie das Europäische Parlament, die Europäische Kommission und die EZB.</p><p>Die Euro-Banknoten „sind das greifbarste Symbol der europäischen Integration und verbinden uns über Grenzen und Generationen hinweg“, erklärte EZB-Präsidentin Christine Lagarde . „Flüsse und Vögel symbolisieren Freiheit und unsere Verbindung zur Natur. Die europäischen Institutionen bringen unsere Einheit zum Ausdruck: ein gemeinsames Zuhause, das auf geteilten Werten beruht.“</p><p>Der EZB-Rat hat das Design aus den zehn Vorschlägen ausgewählt, die im Juli 2026 im Anschluss an einen EU-weiten Wettbewerb vorgestellt worden waren. Berücksichtigt wurden das Urteil der unabhängigen Jury des Designwettbewerbs sowie die Ergebnisse zweier öffentlicher Umfragen. An der öffentlichen Online-Umfrage beteiligten sich fast zehn Millionen Menschen ; zusätzlich wurden 21.000 repräsentativ ausgewählte Bürgerinnen und Bürgern des Euroraums befragt. Die EZB hat über die Umfrageergebnisse einen ausführlichen Bericht ( PDF ) veröffentlicht.</p><p>heise online Mediathek Peertube Neue Sicherheitsmerkmale, ökologisch nachhaltiger Den Prozess zur jüngsten Neugestaltung hatte die EZB Ende 2021 angestoßen . Um Geldfälschung zu erschweren, werden die neuen Banknoten mit verbesserten Sicherheitsmerkmale ausgestattet, heißt es vonseiten der EZB. Obendrein sollen die neuen Scheine länger halten, also ökologisch nachhaltiger werden, und für Menschen mit Sehbeeinträchtigungen leichter zu erkennen sein.</p><p>Bis die neuen Euro-Banknoten in den Umlauf kommen, wird daher noch etwas Zeit vergehen. Demnach werden die ersten Banknoten der neuen Serie voraussichtlich Anfang der 2030er Jahre ausgegeben. Die Banknoten der vorherigen Serien behalten ihren Wert und bleiben neben der neuen Serie in Umlauf.</p><p>Erst in der vergangenen Woche hat EU den Weg für den digitalen Euro freigemacht . EU-Parlament und Mitgliedstaaten einigten sich auf einen entsprechenden Rechtsrahmen für die Einführung des neuen Zahlungsmittels. Zugleich stärkte die EU das Euro-Bargeld. Mit der Einigung wird festgeschrieben, dass Geschäfte und Unternehmen Euro-Bargeld bis auf wenige Ausnahmen annehmen müssen; Schilder wie „No cash“ werden verboten. Bargeld wird also weiterhin breit akzeptiert – künftig dann in einem neuen Design.</p><p>Dieser Link ist leider nicht mehr gültig. Links zu verschenkten Artikeln werden ungültig, wenn diese älter als 7 Tage sind oder zu oft aufgerufen wurden. Sie benötigen ein heise+ Paket, um diesen Artikel zu lesen. Jetzt eine Woche unverbindlich testen – ohne Verpflichtung! Wochenpass bestellen Sie haben heise+ bereits abonniert? Hier anmelden. Oder benötigen Sie mehr Informationen zum heise+ Abo comments_outline_white Kommentare lesen (134) Zur Startseite heise online Newsletter Keine News verpassen! Jeden Morgen der frische Nachrichtenüberblick von heise online</p><h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px">Halk ne arıyor</h2><p>Aramalar konuya göre dağınık.</p><p><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">design für die reale welt</span><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">design für die küche</span><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">design für die wand</span><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">design für die zukunft</span><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">design für die wohnung</span><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">design hocker für die dusche</span></p></div>
 <div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://www.heise.de/news/Design-fuer-die-naechste-Serie-von-Euro-Banknoten-steht-fest-11560691.html?wt_mc=rss.red.ho.ho.atom.beitrag.beitrag" target="_blank" rel="noopener">heise online — orijinal haberi aç</a></div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="https://papixnews.de/bulten/2026-12-14-24/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/2026-12-15/">← Günün bülteni</a>
 </div></body></html>

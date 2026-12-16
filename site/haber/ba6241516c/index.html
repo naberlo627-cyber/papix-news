@@ -4,44 +4,57 @@
 <meta name="description" content="Er tourte mit Sting, traf Päpste und legte sich mit Jair Bolsonaro an: Raoni Metuktire setzte sich jahrzehntelang für den Schutz des Regenwalds und di">
 <meta property="og:image" content="https://cdn.prod.www.spiegel.de/images/77440959-d374-498c-9789-a9c1bdb5dcdf_w520_r2.08_fpx58.67_fpy50.jpg">
 <meta property="og:url" content="https://papixnews.de/haber/ba6241516c/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -49,7 +62,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -61,17 +74,28 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.de/"><span class="dot"></span>Papix <b>News</b></a>
-<span class="tarih">2026-12-14</span></div></header>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
+<span class="tarih">2026-12-15</span></div></header>
 <div class="wrap">
 <div class="etiket">DEUTSCHLAND</div>
 <h1>Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben</h1>
 <span class="kaynak">2 kaynak: Spiegel, tagesschau</span>
 <img class="gorsel" src="https://cdn.prod.www.spiegel.de/images/77440959-d374-498c-9789-a9c1bdb5dcdf_w520_r2.08_fpx58.67_fpy50.jpg" alt="Brasilien: Indigenenanführer Raoni Metuktire mit 94 Jahren gestorben" loading="lazy" decoding="async" onerror="this.style.display='none'">
-<div class="icerik"><p><b>Er tourte mit Sting, traf Päpste und legte sich mit Jair Bolsonaro an: Raoni Metuktire setzte sich jahrzehntelang für den Schutz des Regenwalds und die Rechte indigener Völker ein. Nun ist er im Alter von 94 Jahren gestorben. Sein Engagement für den Regenwald machte ihn weltbekannt. Indigenen-Anführer Raoni Metuktire traf Päpste, Monarchen und legte sich mit manchem Politiker an. Nun starb er im Alter von 94 Jahren.</b></p><p>Der brasilianische Indigenen-Anführer und Umweltaktivist Raoni Metuktire ist tot. Der an Krebs erkrankte 94-Jährige sei am Montag in einem Krankenhaus gestorben, teilte sein Enkel Roiti Metuktire der Nachrichtenagentur AFP mit. Raoni hatte sich durch sein jahrzehntelanges Engagement für den Regenwald des Amazonas und für einen achtsamen Umgang mit der Umwelt einen Namen gemacht.</p><p>Die Organisation des Umweltaktivisten hatte im September dessen Krebserkrankung bekannt gegeben. Demnach war der Magen-Darm-Trakt Raonis von Krebs befallen. Seitdem wurde der Aktivist zu Hause palliativmedizinisch behandelt. Er starb, kurz nachdem er am Samstag wegen einer Lungenentzündung und Nierenversagens in ein Krankenhaus eingeliefert worden war.</p><p>»Nur wenige Menschen haben so viel dazu beigetragen, indigene Völker weltweit sichtbar zu machen, oder so beharrlich vor den Folgen der Zerstörung des Amazonas für die Welt gewarnt«, sagte Caroline Pearce von der Menschenrechtsorganisation Survival International. Raonis Leben sei von Widerstand und Entschlossenheit geprägt gewesen – von seiner Kindheit ohne Kontakt zur nichtindigenen Gesellschaft bis zu seinem jahrzehntelangen Engagement für den Schutz indigener Gebiete.</p><p>Auch der brasilianische Dachverband indigener Völker (APIB) würdigte Raonis Lebenswerk. Er habe sein Leben der Verteidigung indigener Gebiete, des Amazonas und des Lebens selbst gewidmet. »Er ist zu einem Ahnen geworden, doch sein Kampf lebt in jedem von uns weiter.«</p><p>Bekanntheit erlangte Raoni erstmals in den Siebzigerjahren, als er sich während der brasilianischen Militärdiktatur gegen den Bau einer Fernstraße durch den Amazonas-Regenwald einsetzte. Ein Dokumentarfilm über seinen Kampf machte ihn 1978 auch international bekannt.</p><p>1989 traf Raoni im Amazonasgebiet den britischen Musiker Sting , mit dem er anschließend auf internationale Tournee ging. In den folgenden Jahrzehnten begegnete der Indigenenanführer zahlreichen Staats- und Regierungschefs, Monarchen und Päpsten.</p><p>Immer wieder geriet Raoni mit Brasiliens damaligem Präsidenten Jair Bolsonaro aneinander, der sich für die wirtschaftliche Erschließung indigener Gebiete ausgesprochen hatte. Vor der Uno -Generalversammlung behauptete Bolsonaro 2019, Raoni werde von ausländischen Regierungen instrumentalisiert, um deren Interessen im Amazonasgebiet durchzusetzen.</p><p>3 Min Zur Merkliste hinzufügen 3 Min Zur Merkliste hinzufügen Indigene in Brasilien: Wer ist die Frau, die den Planeten retten soll? Aus Brasília berichtet Marian Blasberg 12 Min Zur Merkliste hinzufügen 12 Min Zur Merkliste hinzufügen Umweltschutz: So wenig sind die Klimaversprechen der Deutschen Bank wert 15 Min Zur Merkliste hinzufügen 15 Min Zur Merkliste hinzufügen Als Raoni im selben Jahr durch Europa reiste, um für den Schutz des Regenwalds zu werben, forderte Frankreichs Präsident Emmanuel Macron seinen brasilianischen Amtskollegen zu einem Treffen mit dem Aktivisten auf. Bolsonaro lehnte ab und behauptete, Raoni repräsentiere niemanden.</p><h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px">Kaynaklar ne diyor</h2><p><b>Spiegel:</b> Er tourte mit Sting, traf Päpste und legte sich mit Jair Bolsonaro an: Raoni Metuktire setzte sich jahrzehntelang für den Schutz des Regenwalds und die Rechte indigener Völker ein. Nun ist er im Alter von 94 Jahren gestorben.</p><p><b>tagesschau:</b> Sein Engagement für den Regenwald machte ihn weltbekannt. Indigenen-Anführer Raoni Metuktire traf Päpste, Monarchen und legte sich mit manchem Politiker an. Nun starb er im Alter von 94 Jahren.</p></div>
+<div class="icerik"><p>Brezilya&#x27;nın önde gelen yerli liderlerinden Raoni Metuktire 94 yaşında hayatını kaybetti. Spiegel&#x27;in haberine göre Metuktire, onlarca yıl boyunca ormanların korunması ve yerli halkların hakları için mücadele etti. Bu uzun soluklu mücadelesi onu dünya çapında tanınan bir figür haline getirdi.</p><p>Tagesschau&#x27;nun aktardığına göre Metuktire, çevre koruma konusundaki kararlı duruşuyla uluslararası alanda büyük bir etki yarattı. Spiegel&#x27;in de belirttiği gibi, ünlü müzisyen Sting ile birlikte turnelere çıktı. Ayrıca çeşitli papalar ve monarşilerle görüşmeler gerçekleştirdi.</p><p>Lider, siyasi arenada da dikkat çekici bir isim oldu. Spiegel&#x27;in haberine göre Metuktire, Brezilyalı eski başkan Jair Bolsonaro ile de karşı karşıya geldi. Bu çatışmalar, onun sadece çevre aktivisti değil, aynı zamanda güçlü bir siyasi muhalif olarak da tanınmasını sağladı. Kaynaklarda, Bolsonaro ile yaşanan bu gerilimin detaylarına dair ek bir bilgi paylaşılmadı.</p><p>Şu an bilinen, Raoni Metuktire&#x27;nin 94 yaşında vefat ettiği ve Brezilya&#x27;nın yerli halkları ile orman koruma hareketi için kritik bir rol üstlendiğidir. Spiegel ve Tagesschau, onun Sting ile ortak çalışmaları, dini ve kraliyet liderleriyle temasları ve Bolsonaro ile olan siyasi mücadelesini vurguluyor. Ayrıntılar henüz netleşmedi.</p></div>
 <div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://www.spiegel.de/ausland/brasilien-indigenenanfuehrer-raoni-metuktire-mit-94-jahren-gestorben-a-2bd338be-828a-48ff-bcda-2f1c04747cb2#ref=rss" target="_blank" rel="noopener">Spiegel — orijinal haberi aç</a><a href="https://www.tagesschau.de/ausland/amerika/brasilien-metuktire-amazonas-100.html" target="_blank" rel="noopener">tagesschau — orijinal haberi aç</a></div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="https://papixnews.de/bulten/2026-12-14-24/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/2026-12-15/">← Günün bülteni</a>
 </div></body></html>

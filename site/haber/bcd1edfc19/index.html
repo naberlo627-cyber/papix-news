@@ -4,47 +4,57 @@
 <meta name="description" content="Sayıştay raporunda, İstanbul genelinde taşınan hafriyatın yaklaşık yüzde 44&#x27;üne denk gelen 133 milyon metreküpten fazla atığın Cebeci Maden Bölgesi&#x27;ne">
 <meta property="og:image" content="https://image.hurimg.com/i/hurriyet/90/620x350/6b1fb5799a7be0d9c9faa488.jpg">
 <meta property="og:url" content="https://papixnews.com.tr/haber/bcd1edfc19/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .secim b{color:var(--accent);font-weight:600}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -52,7 +62,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -64,9 +74,20 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.com.tr/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">2026-12-14</span></div></header>
 <div class="wrap">
 <div class="etiket">TÜRKİYE</div>
@@ -76,5 +97,5 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="icerik"><p><b>Sayıştay raporunda, İstanbul genelinde taşınan hafriyatın yaklaşık yüzde 44&#x27;üne denk gelen 133 milyon metreküpten fazla atığın Cebeci Maden Bölgesi&#x27;ne kontrolsüzce boşaltıldığı, İBB&#x27;nin denetim yapmayarak kamu zararına yol açtığı belirtildi.</b></p><p>İBB iştiraki İstanbul Asfalt Fabrikaları Sanayi ve Ticaret Anonim Şirketinin (İSFALT AŞ) yüklenicisi olduğu proje kapsamında, Cebeci Maden Bölgesi &#x27;nde 15 Haziran 2021&#x27;de özel bir şirket tarafından dolgu ve döküm izni başvurusu yapıldığı aktarılan raporda, bunun üzerine 178 bin 401 metreküpü geçmemesi şartıyla 22 Haziran 2022&#x27;ye kadar uygun dolgu malzemesi kullanımına izin verildiği kaydedildi.</p><p>&quot;Ancak, idare tarafından 178 bin 401 metreküp nitelikli dolgu malzemesi izni verilmişken henüz 2021&#x27;de izin verilen miktarın 47 katı olan 8 milyon 431 bin 398 metreküp ve sonraki yıllar da dahil olmak üzere toplam 133 milyon 815 bin 794 metreküp çeşitli hafriyat toprağı ve inşaat yıkıntı götürülmesine ilişkin Atık Taşıma ve Kabul Belgelerinin düzenlendiği anlaşılmıştır. İzni aşan miktar ve nitelikte yapılan döküm faaliyetlerinin önlenmediği, bahse konu alanın döküm sahası olmamasına rağmen fiili olarak hafriyat döküm sahası olarak kullanılmasına müsaade edildiği tespit edilmiştir.&quot;</p><p>Raporda, İBB tarafından verilen izinde miktar, nitelik ve süre açısından sınırlandırılmış olmasına rağmen herhangi bir kontrol ve denetim yapılmadığı için ilgili sahanın tamamının fiili olarak hafriyat döküm sahası kullanımının önünün açıldığı değerlendirilerek, &quot;Bu durum sınırlı dolgu izniyle başlatılan uygulama kontrolsüz bir şekilde hafriyat dökümlerine sebep olmuş, dolayısıyla idareye ait resmi hafriyat döküm sahalarına götürülmesi gereken hafriyat atıklarının bu alana yönlendirilmesi suretiyle hafriyat dökümlerinden elde edilecek gelirden mahrum kalındığı anlaşılmıştır.&quot; denildi.</p><p>Sayıştayın raporunda, dolgu alanına taşınan 133 milyon 815 bin 794 metreküp hafriyatın, aynı dönemde İstanbul genelinde taşınan toplam hafriyat miktarının yaklaşık yüzde 44&#x27;üne de karşılık geldiği kaydedildi.</p><p>İlgili şirketle yapılan sözleşmede, İSTAÇ AŞ&#x27;nin proje konusu dolgu ve rehabilitasyon faaliyetlerinin mevzuata uygun yapılıp yapılmadığını kontrol edeceği, dolgu ve düzenleme çalışmalarında tespit edeceği eksiklikleri raporlayacağı, ölçüm sonuçlarını İBB Çevre Koruma ve Kontrol Dairesi Başkanlığına ileteceğine ilişkin düzenleme yapıldığı vurgulanan raporda, ancak İSTAÇ AŞ tarafından düzenlenen herhangi bir rapor olmadığı, döküm yapılan alanlara ilişkin bilgilendirme yapılmadığı, Çevre Koruma ve Kontrol Dairesi Başkanlığınca da bu durumun takip edilmediği aktarıldı.</p><p>Raporda, dolgu ile hafriyat döküm işleminin fiyat tarifesinin farklı olduğu belirtilerek, İBB&#x27;nin 2021&#x27;deki başvurusuna istinaden 178 bin 401 metreküp üzerinden 2021 tarife cetvelinde yer alan &quot;tekrar kullanım için metreküp başına 1,1 lira&quot; olmak üzere 196 bin 241 lira tahsilat yapılmasının da hatalı olduğu vurgulandı.</p><p>Şirketin dolgu değil, fiilen hafriyat döküm işi yaptığına işaret edilen raporda, bu nedenle kantarı bulunan depolama sahalarında uygulanan ton başına ücret tarifesinin esas alınması gerektiği belirtildi. İlgili tarifelere göre ton başına ücretin 2021&#x27;de 9,5 lira, 2022&#x27;de 19 lira, 2023&#x27;te 24 lira, 2024&#x27;te 98 lira ve 2025&#x27;te 150 lira olduğu kaydedildi.</p><p>Raporda, İSFALT AŞ&#x27;nin devre dışı bırakılmasına rağmen hafriyat döküm faaliyetlerinin artarak devam etmesinin idarenin bu süreci kontrol edemediğini teyit ettiği kaydedildi.</p></div>
 <div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://www.hurriyet.com.tr/gundem/sayistaydan-ibbye-cebeci-raporu-178-bin-metrekupluk-izin-verildi-133-milyon-metrekup-hafriyat-dokuldu-43413725" target="_blank" rel="noopener">Hürriyet — orijinal haberi aç</a></div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="https://papixnews.com.tr/bulten/2026-12-14-19/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/2026-12-14-19/">← Günün bülteni</a>
 </div></body></html>

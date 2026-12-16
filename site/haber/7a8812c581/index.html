@@ -4,44 +4,57 @@
 <meta name="description" content="Google&#x27;ın yeni açık ağırlıklı yapay zekâ modeli Magenta RealTime 3, enstrümanlardan veya mikrofondan gelen sesleri anlık olarak analiz ederek müzisyen">
 <meta property="og:image" content="https://www.donanimhaber.com/images/images/haber/214151/1200x675yapay-zeka-artik-muzisyenlerle-birlikte-dogaclama-yapabiliyor.jpg">
 <meta property="og:url" content="https://papixnews.com.tr/haber/7a8812c581/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -49,7 +62,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -61,9 +74,20 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.com.tr/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">2026-12-14</span></div></header>
 <div class="wrap">
 <div class="etiket">YAPAY ZEKÂ</div>
@@ -73,5 +97,5 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="icerik"><p><b>Google&#x27;ın yeni açık ağırlıklı yapay zekâ modeli Magenta RealTime 3, enstrümanlardan veya mikrofondan gelen sesleri anlık olarak analiz ederek müzisyenlere eşlik edebiliyor.</b></p><p>a&#x27;).click(); event.preventDefault();&quot;&gt; Tam Boyutta Gör Yapay zekâ destekli müzik üretim araçları son yıllarda önemli ölçüde gelişirken, bu araçlar artık yalnızca metin komutlarıyla müzik oluşturmanın da ötesine geçmeye başladı. Nitekim bu hafta müzik yapma konusunda yapay zekânın yeteneklerini genişleten dikkat çekici bir model daha geldi. Google bünyesinde çalışan Magenta ekibi, müzisyenlere canlı olarak eşlik edebilen bir yapay zekâ geliştirdi. Magenta RealTime 3 (MRT3) adı verilen açık ağırlıklı model, herhangi bir canlı ses akışını dinleyerek müzisyene gerçek zamanlı olarak eşlik edebiliyor. Üstelik bunu yalnızca önceden belirlenmiş bir ritmi takip ederek değil, çalınan müziğin armoni ve ritmindeki değişikliklere uyum sağlayarak yapıyor.</p><p>Magenta RealTime 3, önceki modellerden farklı olarak doğrudan canlı ses akışını kontrol girdisi olarak kullanıyor. Kullanıcılar bir enstrümanı bilgisayara bağlayabiliyor, mikrofon aracılığıyla bir melodi mırıldanabiliyor ya da kullandıkları dijital ses işleme yazılımının (DAW) çıktısını modele aktarabiliyor. Model de bu sesleri sürekli analiz ederek seçilen müzik tarzına ve üstlendiği role uygun biçimde eşlik ediyor. Böylece bir müzisyen, önceden hazırlanmış bir altyapıya bağlı kalmadan doğaçlama yaparken yapay zekâyla birlikte müzik üretebiliyor. MRT3&#x27;ün kullanım alanları yalnızca eşlik etmekle de sınırlı değil. Model, mevcut performansın üzerine yeni müzik katmanları eklemek veya farklı müzikal fikirleri hızlıca denemek için de kullanılabiliyor.</p><p>MRT3, önceki sürümlerdeki 40 milisaniyelik işlem penceresini korurken 2,3 milyar parametreli tek bir modelle çalışıyor. Önceki sürümde 2,4 milyar ve 230 milyon parametreli iki ayrı model bulunuyordu.</p><p>Magenta RealTime 3&#x27;ün dikkat çekici özelliklerinden biri de müziğin ritmini takip etme şekli. Google araştırmacıları, modelin çalışma mekanizmasını incelemek için mekanistik yorumlanabilirlik (mechanistic interpretability) adı verilen bir yöntem kullandı. Bu yöntem, modelin yalnızca kendisine aktarılan müziğin ritmini taklit etmediğini, aynı zamanda kendi ürettiği müziğin zamanlamasını da ayrı olarak takip ettiğini ortaya çıkardı. Bunun için modelin 3072 boyutlu iç temsilinde, birbirine neredeyse dik iki boyutlu alt uzay tespit edildi. Bu alanlardan biri modele gelen sesin ritmini, diğeri ise modelin kendi ürettiği müziğin ritmini takip ediyor. Her iki alt uzayda da müziğin temposuyla uyumlu biçimde döngüsel olarak değişen aktivasyonlar oluşuyor. Gelen sesin ritmini takip eden iç saat, modelin ses girişini analiz eden çapraz dikkat (cross-attention) mekanizması tarafından; modelin kendi ritmini takip eden iç saat ise önceki üretimlerini değerlendiren öz dikkat (self-attention) mekanizması tarafından yönlendiriliyor.</p><p>Gerçek zamanlı müzik üretiminde karşılaşılan en önemli sorunlardan biri gecikme. Mikrofon veya ses arayüzünden gelen sesin toplanması, kodlanması, model tarafından işlenmesi ve yeniden sese dönüştürülmesi belirli bir zaman alıyor. Bu da yapay zekânın performansa sürekli geriden eşlik etmesine neden oluyor. MRT3 bu sorunu, gelen sesin 320 milisaniye ilerisine yönelik tahminler yaparak çözüyor. Model, her adımda üreteceği ses karesini (frame), kendisine ulaşan son ses karesinden sekiz adım önceki girdiye göre hesaplıyor. Her bir karenin 40 milisaniyeye karşılık gelmesi, bu sekiz adımlık farkın 320 milisaniyelik bir öngörü penceresi oluşturmasını sağlıyor. Böylece model, ses işleme sürecinde yaşanan gecikmeyi hesaba katarak çıktısını müzisyenin performansıyla aynı zamana denk getirebiliyor. Bunun için harici bir metronoma veya tempo saatine ihtiyaç duyulmuyor.</p><p>Modelin müzisyeni fazla taklit etmesi ya da tam tersine gelen sesi yeterince dikkate almadan kendi üretimine odaklanması da geliştiricilerin çözmeye çalıştığı bir diğer sorun olmuş. Google, bunu aşmak için eğitim sırasında Distance-Aware Dropout (DAD) adı verilen bir yöntem kullanıyor. Bu yöntemde modelin geçmişte ürettiği ses karelerine erişimi, aradaki mesafe arttıkça belirli olasılıklarla engelleniyor. Böylece model, kendi önceki çıktılarından hareket ederek müziği sürdürmek yerine canlı ses girişine daha fazla dikkat etmek zorunda kalıyor. Eğitim sırasında uygulanan bu yöntem sayesinde modelin gerçek kullanımda da müzisyenin performansındaki değişikliklere daha duyarlı olması hedefleniyor.</p><p>Kovulan yazılımcılar yapay zekayla şirketlere meydan okuyor 1 gün önce eklendi Magenta RealTime 3 MacBook&#x27;larda Yerel Olarak Çalışabiliyor MRT3&#x27;ün bir diğer önemli özelliği, bulut sunucularına ihtiyaç duymadan doğrudan bilgisayarda çalışabilmesi. Model, Apple Silicon işlemcili Mac&#x27;ler için geliştirilen açık kaynaklı C++/MLX akış motorunu kullanıyor. Bu altyapı sayesinde her 40 milisaniyede bir ses karesi işleyebiliyor. Modelin gerçek zamanlı çalışabilmesi için sabit boyutlu kayan pencere KV önbelleği (KV cache), 8 bit nicemleme (quantization) ve tek geçişli CFG damıtma (single-pass CFG distillation) gibi tekniklerden yararlanılıyor.</p><p>Burada özellikle KV önbelleği, modelin önceki ses karelerine ait hesaplamaları yeniden yapmak zorunda kalmadan çalışmasını sağlıyor. Sabit boyutlu kayan pencere yaklaşımı ise geçmiş veriler biriktikçe bellek kullanımının sınırsız biçimde artmasını önlüyor. 8 bit nicemleme, modelin ağırlıklarının daha düşük hassasiyetle temsil edilmesini sağlayarak bellek ve hesaplama gereksinimlerini azaltıyor. Tek geçişli CFG damıtma ise normalde dört ayrı yönlendirme geçişi gerektiren işlemi tek geçişe indirerek çıkarım sürecini hızlandırıyor. Modelin 320 milisaniyelik öngörü penceresinin 160 milisaniyesi bu işlemlere ayrılırken kalan 160 milisaniye mikrofon, kulaklık ve ses arayüzlerinden kaynaklanan değişken gecikmeleri karşılamak için kullanılıyor. Kullanıcılar ayrıca bir kalibrasyon ayarıyla bu gecikmeyi kullandıkları donanıma göre düzenleyebiliyor.</p><h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px">Halk ne arıyor</h2><p>Aramalar konuya göre dağınık.</p><p><span style="display:inline-block;background:#f2f2f7;border-radius:14px;padding:6px 12px;margin:0 6px 6px 0;font-size:13px">yapay zeka müzisyenleri</span></p></div>
 <div class="kaynaklar"><h2>Kaynaklar</h2><a href="https://www.donanimhaber.com/yapay-zeka-artik-muzisyenlerle-birlikte-dogaclama-yapabiliyor--214151" target="_blank" rel="noopener">DonanımHaber — orijinal haberi aç</a></div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="https://papixnews.com.tr/bulten/2026-12-14-08/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/2026-12-14-08/">← Günün bülteni</a>
 </div></body></html>

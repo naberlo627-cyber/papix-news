@@ -12,47 +12,57 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
          "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
-CSS = """
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+CSS = """*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
 padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
 .secim b{color:var(--accent);font-weight:600}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -60,7 +70,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -72,6 +82,17 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 """
 
@@ -115,7 +136,7 @@ def _dilimler(paket, ulke):
     for d, etiket in (("08", "08:00"), ("12", "12:00"), ("19", "19:00"), ("24", "24:00")):
         if Path(f"site/bulten/{paket['gun']}-{d}").exists():
             sinif = "dilim on" if paket.get("dilim") == d else "dilim"
-            cipler.append(f'<a class="{sinif}" href="{ulke["domain"]}/bulten/{paket["gun"]}-{d}/">'
+            cipler.append(f'<a class="{sinif}" href="../../bulten/{paket["gun"]}-{d}/">'
                           f'{etiket}</a>')
     return "".join(cipler)
 
@@ -125,19 +146,24 @@ def sayfa(paket, ulke):
     yol = paket.get("yol") or paket["gun"]
     dilim = paket.get("dilim") or ""
     saat = f" — {dilim}:00 bülteni" if dilim else ""
+    kok = "../../"
     bolumler = paket["bolumler"]
     manset = bolumler[0] if bolumler else None
     gruplar = {}
     for b in bolumler:
         gruplar.setdefault(b["bolum"], []).append(b)
+    bolum_adlari = [b for b in gruplar if b != "MANŞET"]
 
     nav = ['<nav><div class="ic">']
-    for i, bolum in enumerate(gruplar):
-        if bolum == "MANŞET":
-            continue
-        nav.append(f'<button data-t="{_kimlik(bolum)}" onclick="bolumAc(\'{_kimlik(bolum)}\')">'
+    for i, bolum in enumerate(bolum_adlari):
+        sinif = ' class="on"' if i == 0 else ""
+        nav.append(f'<button{sinif} data-t="{_kimlik(bolum)}" onclick="bolumAc(\'{_kimlik(bolum)}\')">'
                    f'{html.escape(_baslik(bolum))}</button>')
     nav.append("</div></nav>")
+
+    ulkeler = "".join(
+        f'<a class="{"on" if k == ulke["kod"] else ""}" href="{kok}{k}/">{k.upper()}</a>'
+        for k in ("tr", "de", "nl"))
 
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -149,31 +175,34 @@ def sayfa(paket, ulke):
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <style>{CSS}</style></head><body>
-<header><div class="bar"><a class="brand" href="{ulke['domain']}/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="{kok}"><span class="dot"></span>Papix <b>News</b></a>
+<div class="ulkeler">{ulkeler}</div>
 <span class="tarih">{GUNLER[d.weekday()]}, {d.day} {AYLAR[d.month - 1]}</span></div></header>
 {''.join(nav)}
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
-<div class="wrap">
+<div class="wrap bolumlu"><main>
 <div class="secim"><b>Sizin için seçtik</b> — {len(bolumler)} haber, {len(gruplar) - 1} alan</div>"""]
 
     if manset:
         parca.append(f"""<div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="{ulke['domain']}/haber/{manset['slug']}/">{html.escape(manset['baslik'])}</a></h1>
+<h1><a href="{kok}haber/{manset['slug']}/">{html.escape(manset['baslik'])}</a></h1>
 <p>{html.escape(manset.get('ozet') or '')}</p>
 <span class="kaynak">{html.escape(manset['kaynak'])}</span>
 {_img(manset.get('gorsel', ''), 'gorsel', manset['baslik'])}</div>""")
 
-    for bolum, items in gruplar.items():
-        if bolum == "MANŞET":
-            continue
+    for i, bolum in enumerate(bolum_adlari):
+        items = gruplar[bolum]
         kim = _kimlik(bolum)
-        parca.append(f'<section class="bolum" id="b-{kim}">'
+        acik = " acik" if i == 0 else ""
+        onizleme = "".join(f'<b>{html.escape(x["baslik"])}</b>' for x in items[:3])
+        parca.append(f'<section class="bolum{acik}" id="b-{kim}">'
                      f'<button onclick="ac(\'{kim}\')">{html.escape(bolum)}'
-                     f'<span class="adet">{len(items)} haber</span></button><div class="liste">')
+                     f'<span class="adet">{len(items)} haber</span></button>'
+                     f'<div class="onizleme">{onizleme}</div><div class="liste">')
         for j, b in enumerate(items, 1):
             ek = len(set(b.get("kaynaklar") or [b["kaynak"]]))
             alt = html.escape(b["kaynak"]) + (f" · {ek} kaynak" if ek > 1 else "")
-            parca.append(f"""<a class="haber" href="{ulke['domain']}/haber/{b['slug']}/">
+            parca.append(f"""<a class="haber" href="{kok}haber/{b['slug']}/">
 <div class="metin"><h3>{html.escape(b['baslik'])}</h3>
 <span class="alt">{alt}</span></div>
 {_img(b.get('gorsel', ''), '', b['baslik'])}</a>""")
@@ -191,8 +220,14 @@ def sayfa(paket, ulke):
                          '<span class="alt">Google Trends · Türkiye</span></div></div>')
         parca.append("</div></section>")
 
-    parca.append(f"""<footer>Papix News · her sabah 08:00 · <a href="{ulke['domain']}/">papixnews</a><br>
+    parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00 · <a href="{kok}">papixnews</a><br>
 Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+</main>""")
+
+    toc = "".join(f'<a href="#b-{_kimlik(b)}">{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
+                  for b in bolum_adlari)
+    parca.append(f"""<aside><h2>Bölümler</h2>{toc}
+<div class="not">Her gün 4 bülten: 08:00 · 12:00 · 19:00 · 24:00</div></aside>
 </div><script>{JS}</script></body></html>""")
     return "\n".join(parca)
 
@@ -256,7 +291,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 {f'<meta property="og:image" content="{html.escape(b["gorsel"], quote=True)}">' if b.get('gorsel') else ''}
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
 <style>{CSS}</style></head><body>
-<header><div class="bar"><a class="brand" href="{ulke['domain']}/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">{gun}</span></div></header>
 <div class="wrap">
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
@@ -266,7 +301,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <div class="icerik">{_govde(b)}</div>
 <div class="kaynaklar"><h2>Kaynaklar</h2>{''.join(satirlar)}</div>
 <div class="reklam"><div class="r">Reklam</div><p>Burada markanız olabilir.</p></div>
-<a class="geri" href="{ulke['domain']}/bulten/{yol or gun}/">← Günün bülteni</a>
+<a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
 </div></body></html>"""
 
 
@@ -304,7 +339,7 @@ def _gun_yonlendir(gun, ulke):
             hedef = Path(f"site/bulten/{gun}")
             hedef.mkdir(parents=True, exist_ok=True)
             html_metin = (f'<!DOCTYPE html><meta charset="utf-8">'
-                          f'<meta http-equiv="refresh" content="0;url={ulke["domain"]}/bulten/{gun}-{d}/">'
+                          f'<meta http-equiv="refresh" content="0;url=../{gun}-{d}/">'
                           f'<link rel="canonical" href="{ulke["domain"]}/bulten/{gun}-{d}/">')
             (hedef / f"{ulke['kod']}.html").write_text(html_metin, encoding="utf-8")
             if ulke["kod"] == "tr":

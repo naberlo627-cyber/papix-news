@@ -7,44 +7,57 @@
 <meta property="og:url" content="https://papixnews.nl/bulten/2026-12-14-12/">
 <meta property="og:image" content="https://images.nu.nl/m/v87xrlza7a8s_sqr256/155/1/5414/5414/ferrari-teambaas-vasseur-stapt-op-na-turbulent-formule-1-seizoen.jpg">
 <link rel="canonical" href="https://papixnews.nl/bulten/2026-12-14-12/">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed}
-body{background:var(--bg);color:var(--ink);line-height:1.45;
+<style>*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff;--ink:#111;--muted:#6e6e73;--accent:#E0431F;--line:#e8e8ed;--soft:#fafafa}
+body{background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+.wrap.bolumlu{max-width:1040px}
+aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:20}
-.bar{display:flex;align-items:center;justify-content:space-between;height:50px;max-width:680px;margin:0 auto;padding:0 20px}
+.bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--accent)}
-.dilimler{max-width:680px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;overflow-x:auto}
+.ulkeler{display:flex;gap:6px;margin-left:auto}
+.ulkeler a{font-size:11px;letter-spacing:.1em;text-decoration:none;color:var(--muted);
+border:1px solid var(--line);border-radius:12px;padding:4px 9px}
+.ulkeler a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.secim{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.secim b{color:var(--accent);font-weight:600}
+.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:50px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
+nav{position:sticky;top:52px;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(14px);
 border-bottom:1px solid var(--line);z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:680px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
+nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
 nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
 cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
 nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 .ust{padding:24px 0 18px;border-bottom:1px solid var(--line)}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,38px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
+letter-spacing:-.022em;margin-bottom:12px}
 h1 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:14px 0 0;background:#f2f2f7;display:block}
+.ust .gorsel{max-height:400px}
 .bolum{margin-top:8px;border-top:1px solid var(--line)}
 .bolum>button{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;
 font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:700;
-padding:18px 0 14px;cursor:pointer}
+padding:18px 0 12px;cursor:pointer}
 .bolum>button .adet{color:var(--muted);font-weight:500;letter-spacing:0}
 .bolum .liste{display:none;padding-bottom:10px}
 .bolum.acik .liste{display:block}
+.onizleme{display:block;padding-bottom:14px}
+.onizleme b{display:block;font-size:15.5px;font-weight:500;line-height:1.38;padding:5px 0;color:#2b2b2e}
+.bolum.acik .onizleme{display:none}
 .haber{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);
 text-decoration:none;color:inherit}
 .haber:last-child{border-bottom:0}
@@ -52,7 +65,7 @@ text-decoration:none;color:inherit}
 .haber h3{font-size:16.5px;font-weight:600;line-height:1.32;margin-bottom:5px}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:86px;height:86px;border-radius:8px;object-fit:cover;flex:0 0 86px;background:#f2f2f7}
-.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fafafa}
+.reklam{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
 .reklam .r{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a1a1a6;margin-bottom:6px}
 .reklam p{font-size:13.5px;color:#3a3a3c}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
@@ -64,142 +77,155 @@ footer a{color:var(--accent);text-decoration:none}
 .kaynaklar h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .kaynaklar a{display:block;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .kaynaklar a:hover{color:var(--accent)}
+aside h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+aside a{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--ink);
+text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line)}
+aside a:hover{color:var(--accent)}
+aside a span{color:var(--muted);font-size:12px}
+aside .not{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:16px}
+@media (min-width:1000px){
+.wrap.bolumlu{display:grid;grid-template-columns:minmax(0,660px) 232px;gap:46px;align-items:start}
+.wrap.bolumlu>main{min-width:0}
+aside{display:block;position:sticky;top:118px}
+}
 @media (max-width:420px){.haber img{width:74px;height:74px;flex-basis:74px}}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="https://papixnews.nl/"><span class="dot"></span>Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
+<div class="ulkeler"><a class="" href="../../tr/">TR</a><a class="" href="../../de/">DE</a><a class="on" href="../../nl/">NL</a></div>
 <span class="tarih">Pazartesi, 14 Aralık</span></div></header>
-<nav><div class="ic"><button data-t="nederland" onclick="bolumAc('nederland')">Nederland</button><button data-t="economie" onclick="bolumAc('economie')">Economıe</button><button data-t="ai-tech" onclick="bolumAc('ai-tech')">Aı &amp; Tech</button><button data-t="sport" onclick="bolumAc('sport')">Sport</button><button data-t="meer-nieuws" onclick="bolumAc('meer-nieuws')">Meer Nıeuws</button></div></nav>
-<div class="dilimler"><a class="dilim" href="https://papixnews.nl/bulten/2026-12-14-08/">08:00</a><a class="dilim on" href="https://papixnews.nl/bulten/2026-12-14-12/">12:00</a><a class="dilim" href="https://papixnews.nl/bulten/2026-12-14-24/">24:00</a></div>
-<div class="wrap">
+<nav><div class="ic"><button class="on" data-t="nederland" onclick="bolumAc('nederland')">Nederland</button><button data-t="economie" onclick="bolumAc('economie')">Economıe</button><button data-t="ai-tech" onclick="bolumAc('ai-tech')">Aı &amp; Tech</button><button data-t="sport" onclick="bolumAc('sport')">Sport</button><button data-t="meer-nieuws" onclick="bolumAc('meer-nieuws')">Meer Nıeuws</button></div></nav>
+<div class="dilimler"><a class="dilim" href="../../bulten/2026-12-14-08/">08:00</a><a class="dilim on" href="../../bulten/2026-12-14-12/">12:00</a><a class="dilim" href="../../bulten/2026-12-14-19/">19:00</a><a class="dilim" href="../../bulten/2026-12-14-24/">24:00</a></div>
+<div class="wrap bolumlu"><main>
+<div class="secim"><b>Sizin için seçtik</b> — 29 haber, 5 alan</div>
 <div class="ust"><div class="etiket">Manşet</div>
-<h1><a href="https://papixnews.nl/haber/12c7026e5c/">Ferrari-teambaas Vasseur stapt op na turbulent Formule 1-seizoen</a></h1>
+<h1><a href="../../haber/12c7026e5c/">Ferrari-teambaas Vasseur stapt op na turbulent Formule 1-seizoen</a></h1>
 <p>Teambaas Fred Vasseur is maandag na een turbulent Formule 1-seizoen opgestapt bij Ferrari. Directeur Benedetto Vigna is aangesteld als interim-teambaas. Ferrari wil voor de start van het nieuwe seizoen een definitieve opvolger van Vasseur hebben aangesteld.</p>
 <span class="kaynak">NU.nl</span>
 <img class="gorsel" src="https://images.nu.nl/m/v87xrlza7a8s_sqr256/155/1/5414/5414/ferrari-teambaas-vasseur-stapt-op-na-turbulent-formule-1-seizoen.jpg" alt="Ferrari-teambaas Vasseur stapt op na turbulent Formule 1-seizoen" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
-<section class="bolum" id="b-nederland"><button onclick="ac('nederland')">NEDERLAND<span class="adet">5 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.nl/haber/c00d35cd9a/">
+<section class="bolum acik" id="b-nederland"><button onclick="ac('nederland')">NEDERLAND<span class="adet">5 haber</span></button><div class="onizleme"><b>Ajax-coach Míchel zegt toch sorry voor boze handdruk na gesprek met zijn vrouw</b><b>Gasprijs zakt snel door milde temperaturen en vloeibaar gas uit VS</b><b>Britten weten &#x27;vrijwel zeker&#x27; dat Rusland probeerde hun stroom uit te schakelen</b></div><div class="liste">
+<a class="haber" href="../../haber/c00d35cd9a/">
 <div class="metin"><h3>Ajax-coach Míchel zegt toch sorry voor boze handdruk na gesprek met zijn vrouw</h3>
 <span class="alt">NU.nl</span></div>
 <img class="" src="https://images.nu.nl/m/lo0xm3tau9xa_sqr256/0/0/2359/2359/ajax-coach-michel-zegt-toch-sorry-voor-boze-handdruk-na-gesprek-met-zijn-vrouw.jpg" alt="Ajax-coach Míchel zegt toch sorry voor boze handdruk na gesprek met zijn vrouw" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/9bc58d2e3b/">
+<a class="haber" href="../../haber/9bc58d2e3b/">
 <div class="metin"><h3>Gasprijs zakt snel door milde temperaturen en vloeibaar gas uit VS</h3>
 <span class="alt">NU.nl</span></div>
 <img class="" src="https://images.nu.nl/m/cvhxe9daeuby_sqr256/2369/0/3034/3034/gasprijs-zakt-snel-door-milde-temperaturen-en-vloeibaar-gas-uit-vs.jpg" alt="Gasprijs zakt snel door milde temperaturen en vloeibaar gas uit VS" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/e5eb9cfe1e/">
+<a class="haber" href="../../haber/e5eb9cfe1e/">
 <div class="metin"><h3>Britten weten &#x27;vrijwel zeker&#x27; dat Rusland probeerde hun stroom uit te schakelen</h3>
 <span class="alt">NU.nl</span></div>
 </a>
-<a class="haber" href="https://papixnews.nl/haber/37eef51d90/">
+<a class="haber" href="../../haber/37eef51d90/">
 <div class="metin"><h3>DigiD-storing opgelost: inloggen is voor iedereen weer mogelijk</h3>
 <span class="alt">NU.nl</span></div>
 <img class="" src="https://images.nu.nl/m/kk0xkcmavoms_sqr256/388/0/3269/3269/digid-storing-opgelost-inloggen-is-voor-iedereen-weer-mogelijk.jpg" alt="DigiD-storing opgelost: inloggen is voor iedereen weer mogelijk" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/4b9db89c26/">
+<a class="haber" href="../../haber/4b9db89c26/">
 <div class="metin"><h3>Wetenschappers tonen aan hoe &#x27;onsterfelijke&#x27; kwal zijn eigen cellen verjongt</h3>
 <span class="alt">NU.nl</span></div>
 <img class="" src="https://images.nu.nl/m/ncvx3p0a41xk_sqr256/141/0/447/447/wetenschappers-tonen-aan-hoe-onsterfelijke-kwal-zijn-eigen-cellen-verjongt.jpg" alt="Wetenschappers tonen aan hoe &#x27;onsterfelijke&#x27; kwal zijn eigen cellen verjongt" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
 <p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
 </div></section>
-<section class="bolum" id="b-economie"><button onclick="ac('economie')">ECONOMIE<span class="adet">3 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.nl/haber/98727c8a52/">
+<section class="bolum" id="b-economie"><button onclick="ac('economie')">ECONOMIE<span class="adet">3 haber</span></button><div class="onizleme"><b>Wereldwijde storing bij Instagram, WhatsApp en Facebook na uren voorbij</b><b>Omwonenden Schiphol tegenover Staat in hoger beroep over geluidsoverlast</b><b>Olie- en gasbedrijf BP vertrekt na zestig jaar uit Noordzee</b></div><div class="liste">
+<a class="haber" href="../../haber/98727c8a52/">
 <div class="metin"><h3>Wereldwijde storing bij Instagram, WhatsApp en Facebook na uren voorbij</h3>
 <span class="alt">NU.nl Economie · 2 kaynak</span></div>
 <img class="" src="https://images.nu.nl/m/6iox2pvab1lq_sqr256/860/0/3022/3022/wereldwijde-storing-bij-instagram-whatsapp-en-facebook-na-uren-voorbij.jpg" alt="Wereldwijde storing bij Instagram, WhatsApp en Facebook na uren voorbij" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/8487fb987b/">
+<a class="haber" href="../../haber/8487fb987b/">
 <div class="metin"><h3>Omwonenden Schiphol tegenover Staat in hoger beroep over geluidsoverlast</h3>
 <span class="alt">NU.nl Economie</span></div>
 <img class="" src="https://images.nu.nl/m/k85xagaa3xwj_sqr256/0/0/4208/4208/omwonenden-schiphol-tegenover-staat-in-hoger-beroep-over-geluidsoverlast.jpg" alt="Omwonenden Schiphol tegenover Staat in hoger beroep over geluidsoverlast" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/7aaa3f333e/">
+<a class="haber" href="../../haber/7aaa3f333e/">
 <div class="metin"><h3>Olie- en gasbedrijf BP vertrekt na zestig jaar uit Noordzee</h3>
 <span class="alt">NU.nl Economie</span></div>
 <img class="" src="https://images.nu.nl/m/5f0xsyua7d0c_sqr256/142/4/2618/2618/olie-en-gasbedrijf-bp-vertrekt-na-zestig-jaar-uit-noordzee.jpg" alt="Olie- en gasbedrijf BP vertrekt na zestig jaar uit Noordzee" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-ai-tech"><button onclick="ac('ai-tech')">AI &amp; TECH<span class="adet">6 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.nl/haber/5a1eefc68b/">
+<section class="bolum" id="b-ai-tech"><button onclick="ac('ai-tech')">AI &amp; TECH<span class="adet">6 haber</span></button><div class="onizleme"><b>GPT-6.3 Astra geeft OpenAI een zetje, maar het krijgt zelf een financiële klap</b><b>Apple slaat M6 Pro en Max over en komt in 2027 met deze nieuwe Macs</b><b>Anthropic CEO zegt dat geen van hun AI-modellen te gevaarlijk is om uit te brengen</b></div><div class="liste">
+<a class="haber" href="../../haber/5a1eefc68b/">
 <div class="metin"><h3>GPT-6.3 Astra geeft OpenAI een zetje, maar het krijgt zelf een financiële klap</h3>
 <span class="alt">Techzine</span></div>
 <img class="" src="https://www.techzine.nl/wp-content/uploads/2026/12/Screenshot-2026-12-14-135839.png" alt="GPT-6.3 Astra geeft OpenAI een zetje, maar het krijgt zelf een financiële klap" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/b3606140d9/">
+<a class="haber" href="../../haber/b3606140d9/">
 <div class="metin"><h3>Apple slaat M6 Pro en Max over en komt in 2027 met deze nieuwe Macs</h3>
 <span class="alt">Bright</span></div>
 <img class="" src="https://webp.br.cdn.pxr.nl/news/2026/12/14/92e18f3ee4b2b8ff888814968699d487c7e54da0.jpg?width=1200" alt="Apple slaat M6 Pro en Max over en komt in 2027 met deze nieuwe Macs" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/a15c12fc60/">
+<a class="haber" href="../../haber/a15c12fc60/">
 <div class="metin"><h3>Anthropic CEO zegt dat geen van hun AI-modellen te gevaarlijk is om uit te brengen</h3>
 <span class="alt">Bright</span></div>
 <img class="" src="https://webp.br.cdn.pxr.nl/news/2026/12/14/5db83fa3bfd70c687f6d4c725bad22d53c5e65f1.jpg?width=1200" alt="Anthropic CEO zegt dat geen van hun AI-modellen te gevaarlijk is om uit te brengen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/1a87da9087/">
+<a class="haber" href="../../haber/1a87da9087/">
 <div class="metin"><h3>Kort: Icecat sleept OpenAI voor de rechter, ruim 7 miljoen voor InSpace (en meer)</h3>
 <span class="alt">Computable</span></div>
 <img class="" src="https://www.computable.nl/wp-content/uploads/2025/09/shutterstock_2478909667.jpg" alt="Kort: Icecat sleept OpenAI voor de rechter, ruim 7 miljoen voor InSpace (en meer)" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/230e788231/">
+<a class="haber" href="../../haber/230e788231/">
 <div class="metin"><h3>Op zoek naar de softwarebug die niemand zag</h3>
 <span class="alt">Computable</span></div>
 <img class="" src="https://www.computable.nl/wp-content/uploads/2026/12/RIV26_D2_Keynote_2736a-1536x1024-1.jpg" alt="Op zoek naar de softwarebug die niemand zag" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
 <p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.nl/haber/1f8dbe67bd/">
+<a class="haber" href="../../haber/1f8dbe67bd/">
 <div class="metin"><h3>Ai verdringt webontwikkelaar en tester, vraag naar security-expert explodeert</h3>
 <span class="alt">Computable</span></div>
 <img class="" src="https://www.computable.nl/wp-content/uploads/2026/01/0825-09-1920x1080-1.jpg" alt="Ai verdringt webontwikkelaar en tester, vraag naar security-expert explodeert" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-sport"><button onclick="ac('sport')">SPORT<span class="adet">4 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.nl/haber/a491e47266/">
+<section class="bolum" id="b-sport"><button onclick="ac('sport')">SPORT<span class="adet">4 haber</span></button><div class="onizleme"><b>Aston Martin stopt F1-contract met sponsor die drones maakt voor leger Israël</b><b>Dolend Feyenoord wacht duel met topamateurs in KNVB-beker: het programma</b><b>Ontslag Van Bronckhorst zou ook nederlaag voor directie Feyenoord betekenen</b></div><div class="liste">
+<a class="haber" href="../../haber/a491e47266/">
 <div class="metin"><h3>Aston Martin stopt F1-contract met sponsor die drones maakt voor leger Israël</h3>
 <span class="alt">NU.nl Sport</span></div>
 <img class="" src="https://images.nu.nl/m/owjxa98amc1b_sqr256/1451/4/3562/3562/aston-martin-stopt-f1-contract-met-sponsor-die-drones-maakt-voor-leger-israel.jpg" alt="Aston Martin stopt F1-contract met sponsor die drones maakt voor leger Israël" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/b9a22c7a0e/">
+<a class="haber" href="../../haber/b9a22c7a0e/">
 <div class="metin"><h3>Dolend Feyenoord wacht duel met topamateurs in KNVB-beker: het programma</h3>
 <span class="alt">NU.nl Sport</span></div>
 <img class="" src="https://images.nu.nl/m/7daxreqae590_sqr256/587/0/2358/2358/dolend-feyenoord-wacht-duel-met-topamateurs-in-knvb-beker-het-programma.jpg" alt="Dolend Feyenoord wacht duel met topamateurs in KNVB-beker: het programma" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/4e909dc875/">
+<a class="haber" href="../../haber/4e909dc875/">
 <div class="metin"><h3>Ontslag Van Bronckhorst zou ook nederlaag voor directie Feyenoord betekenen</h3>
 <span class="alt">NU.nl Sport</span></div>
 <img class="" src="https://images.nu.nl/m/epixjm6aqbuw_sqr256/0/368/3627/3627/ontslag-van-bronckhorst-zou-ook-nederlaag-voor-directie-feyenoord-betekenen.jpg" alt="Ontslag Van Bronckhorst zou ook nederlaag voor directie Feyenoord betekenen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/216fd3309c/">
+<a class="haber" href="../../haber/216fd3309c/">
 <div class="metin"><h3>Vermoeid Ajax ontsnapt tegen Cambuur: &#x27;We snakken naar de winterstop&#x27;</h3>
 <span class="alt">NU.nl Sport</span></div>
 <img class="" src="https://images.nu.nl/m/5cdxvygafmt4_sqr256/952/0/2351/2351/vermoeid-ajax-ontsnapt-tegen-cambuur-we-snakken-naar-de-winterstop.jpg" alt="Vermoeid Ajax ontsnapt tegen Cambuur: &#x27;We snakken naar de winterstop&#x27;" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 </div></section>
-<section class="bolum" id="b-meer-nieuws"><button onclick="ac('meer-nieuws')">MEER NIEUWS<span class="adet">10 haber</span></button><div class="liste">
-<a class="haber" href="https://papixnews.nl/haber/ac177d8bdb/">
+<section class="bolum" id="b-meer-nieuws"><button onclick="ac('meer-nieuws')">MEER NIEUWS<span class="adet">10 haber</span></button><div class="onizleme"><b>Hoe Apple met iOS 28 multitasken beter aan wil pakken</b><b>Apple gaat zijn smartwatches veranderen</b><b>Broadcom schermt VMware Knowledge Base af om misbruik te voorkomen</b></div><div class="liste">
+<a class="haber" href="../../haber/ac177d8bdb/">
 <div class="metin"><h3>Hoe Apple met iOS 28 multitasken beter aan wil pakken</h3>
 <span class="alt">Bright</span></div>
 <img class="" src="https://webp.br.cdn.pxr.nl/news/2026/12/14/7ec2114f7d17f6957a56eb42ac838bcb46d5a9e2.jpg?width=1200" alt="Hoe Apple met iOS 28 multitasken beter aan wil pakken" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/491a7669c2/">
+<a class="haber" href="../../haber/491a7669c2/">
 <div class="metin"><h3>Apple gaat zijn smartwatches veranderen</h3>
 <span class="alt">Bright</span></div>
 <img class="" src="https://webp.br.cdn.pxr.nl/news/2026/10/26/72d2065d1ecd6ba81a56864e83fb3789dfef874c.jpg?width=1200" alt="Apple gaat zijn smartwatches veranderen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/4f1b6fb9de/">
+<a class="haber" href="../../haber/4f1b6fb9de/">
 <div class="metin"><h3>Broadcom schermt VMware Knowledge Base af om misbruik te voorkomen</h3>
 <span class="alt">Techzine</span></div>
 <img class="" src="https://www.techzine.nl/wp-content/uploads/2024/05/vmware-by-broadcom.jpg" alt="Broadcom schermt VMware Knowledge Base af om misbruik te voorkomen" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/2fd364adea/">
+<a class="haber" href="../../haber/2fd364adea/">
 <div class="metin"><h3>Apple maakt zich op voor grootste iPhone make-over in jaren</h3>
 <span class="alt">Bright</span></div>
 <img class="" src="https://webp.br.cdn.pxr.nl/news/2026/12/14/79537b8e3f488edd41481de35a1b1d66d63a01b8.jpg?width=1200" alt="Apple maakt zich op voor grootste iPhone make-over in jaren" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/f4a38eac6f/">
+<a class="haber" href="../../haber/f4a38eac6f/">
 <div class="metin"><h3>China heft sancties op tegen Duits bedrijf in supply chain ASML</h3>
 <span class="alt">Techzine</span></div>
 <img class="" src="https://www.techzine.nl/wp-content/uploads/2018/06/shutterstock_587263847.jpg" alt="China heft sancties op tegen Duits bedrijf in supply chain ASML" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
 <div class="reklam"><div class="r">Reklam</div>
 <p>Burada markanız olabilir. Papix News her sabah binlerce kişiye ulaşır.</p></div>
-<a class="haber" href="https://papixnews.nl/haber/596f98f097/">
+<a class="haber" href="../../haber/596f98f097/">
 <div class="metin"><h3>Nieuwe Azure-storing is volgende dreun voor Microsoft-uptime</h3>
 <span class="alt">Techzine</span></div>
 <img class="" src="https://www.techzine.nl/wp-content/uploads/2025/09/shutterstock_2659171287.jpg" alt="Nieuwe Azure-storing is volgende dreun voor Microsoft-uptime" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/d83d9bb578/">
+<a class="haber" href="../../haber/d83d9bb578/">
 <div class="metin"><h3>Europa heeft meer aan digitale soevereiniteit dan puur controle</h3>
 <span class="alt">Techzine</span></div>
 <img class="" src="https://www.techzine.nl/wp-content/uploads/2026/12/Image-2.jpg" alt="Europa heeft meer aan digitale soevereiniteit dan puur controle" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/8dd03f3a79/">
+<a class="haber" href="../../haber/8dd03f3a79/">
 <div class="metin"><h3>Nederlandse R&amp;D Top 50: ASML grote ster, daarna weinig gefonkel</h3>
 <span class="alt">Computable</span></div>
 <img class="" src="https://www.computable.nl/wp-content/uploads/2026/12/shutterstock_2573012429.jpg" alt="Nederlandse R&amp;D Top 50: ASML grote ster, daarna weinig gefonkel" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/6cba64cd5a/">
+<a class="haber" href="../../haber/6cba64cd5a/">
 <div class="metin"><h3>Maak haast met post-quantumcryptografie</h3>
 <span class="alt">Computable</span></div>
 <img class="" src="https://www.computable.nl/wp-content/uploads/2026/12/shutterstock_2728992681.jpg" alt="Maak haast met post-quantumcryptografie" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
-<a class="haber" href="https://papixnews.nl/haber/2141b320e3/">
+<a class="haber" href="../../haber/2141b320e3/">
 <div class="metin"><h3>Huawei bouwt een ai-fabriek met tot wel een miljoen npu’s</h3>
 <span class="alt">Computable</span></div>
 <img class="" src="https://www.computable.nl/wp-content/uploads/2026/12/Huawei-2-comp-afb-1.jpg" alt="Huawei bouwt een ai-fabriek met tot wel een miljoen npu’s" loading="lazy" decoding="async" onerror="this.style.display='none'"></a>
@@ -216,8 +242,11 @@ footer a{color:var(--accent);text-decoration:none}
 <div class="haber"><div class="metin"><h3>pkk</h3><span class="alt">Google Trends · Türkiye</span></div></div>
 <div class="haber"><div class="metin"><h3>deniz undav</h3><span class="alt">Google Trends · Türkiye</span></div></div>
 </div></section>
-<footer>Papix News · her sabah 08:00 · <a href="https://papixnews.nl/">papixnews</a><br>
+<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00 · <a href="../../">papixnews</a><br>
 Haberler birden çok kaynaktan derlenir; ayrıntı için kaynak bağlantıları verilir.</footer>
+</main>
+<aside><h2>Bölümler</h2><a href="#b-nederland">Nederland<span>5</span></a><a href="#b-economie">Economıe<span>3</span></a><a href="#b-ai-tech">Aı &amp; Tech<span>6</span></a><a href="#b-sport">Sport<span>4</span></a><a href="#b-meer-nieuws">Meer Nıeuws<span>10</span></a>
+<div class="not">Her gün 4 bülten: 08:00 · 12:00 · 19:00 · 24:00</div></aside>
 </div><script>
 function ac(id){var b=document.getElementById('b-'+id);if(!b)return;
 var a=b.classList.contains('acik');
