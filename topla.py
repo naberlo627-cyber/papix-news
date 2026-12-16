@@ -177,6 +177,22 @@ def uygun_mu(h):
     return len(baslik) >= 25
 
 
+ING = set("""a an the and or but of to in on at by for with from that this these those
+is are was were be been has have had will would can could should not no it its he she
+they them his her their who which what when where why how as if than then so up out
+about over into after before more most also one two new says said""".split())
+
+
+def dil_uygun(h):
+    """Turkce bultende Ingilizce metin tasima."""
+    metin = (h.get("baslik", "") + " " + h.get("ozet", "")).lower()
+    kelimeler = re.findall(r"[a-z]+", metin)
+    if len(kelimeler) < 6:
+        return True
+    oran = sum(1 for k in kelimeler if k in ING) / len(kelimeler)
+    return oran < 0.12
+
+
 def puan(h, bas=None, bit=None):
     s = 0.0
     t = h.get("tarih")
@@ -424,8 +440,10 @@ def sec(kayitlar, ulke, limit=None, bas=None, bit=None):
         for v in {h, h[6:] if h.startswith("feeds.") else h, h.replace("bbci.", "bbc.")}:
             izinli.add(kok_alan(v))
 
+    turkce = ulke.get("dil") == "tr"
     aday = [h for h in kayitlar
-            if link_gecerli(h["link"], izinli) and uygun_mu(h)]
+            if link_gecerli(h["link"], izinli) and uygun_mu(h)
+            and (not turkce or dil_uygun(h))]
 
     anahtar = lambda h: puan(h, bas, bit)
     tekil = kumele(aday)

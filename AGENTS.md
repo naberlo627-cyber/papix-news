@@ -221,3 +221,11 @@ Gorsel onbellegi `gorsel_v2` tablosunda (eski kayitlar yeniden denetlenir).
 760px altinda ust sekmeler gizlenir, yerine tam genislikte `<select id="bolumSec">`
 gelir. Secim `bolumAc`/`bolumGeri` ile iki yonlu esitlenir. Masaustunde select
 gizli, sekme seridi aynen durur.
+
+### Bolum secici basliga tasindi (16 Aralik)
+
+Sekme seridi tamamen kaldirildi. Basligin saginda sade "Bolum adi ⌄" dugmesi
+var; tiklayinca sagdan hizali panel acilir (ad + haber sayisi). Yan kolondaki
+"Bolumler" listesi de kaldirildi, ayni isi iki yerde yapmiyoruz.
+Ingilizce metin filtresi: `topla.dil_uygun()` TR bulteninde Ingilizce orani
+%12'yi gecen haberleri eler (BBC/Sky spor kaynaklari icin).

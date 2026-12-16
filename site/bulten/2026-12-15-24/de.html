@@ -8,8 +8,7 @@
 <meta property="og:image" content="https://www.n-tv.de/img/31648672/1797363889/Img_4_3/250/image.jpg">
 <link rel="canonical" href="https://papixnews.de/bulten/2026-12-15-24/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
-<header><div class="bar"><a class="brand" href="../../bulten/2026-12-15-24/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a></div></header>
-<nav><div class="ic"><button class="on" data-t="deutschland" onclick="bolumAc('deutschland',this)">Deutschland</button><button data-t="wirtschaft" onclick="bolumAc('wirtschaft',this)">Wırtschaft</button><button data-t="ki-technik" onclick="bolumAc('ki-technik',this)">Kı &amp; Technık</button><button data-t="weitere-meldungen" onclick="bolumAc('weitere-meldungen',this)">Weıtere Meldungen</button><select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)"><option value="deutschland">Deutschland</option><option value="wirtschaft">Wırtschaft</option><option value="ki-technik">Kı &amp; Technık</option><option value="weitere-meldungen">Weıtere Meldungen</option></select></div></nav>
+<header><div class="bar"><a class="brand" href="../../bulten/2026-12-15-24/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a><button class="sec-pick" id="secBtn" aria-expanded="false" onclick="secAc(event)"><b id="secAd">Deutschland</b><span class="sec-ok" aria-hidden="true"></span></button><div class="sec-panel"><a href="#b-deutschland" class="on" data-b="deutschland" data-ad="Deutschland" onclick="bolumAc('deutschland');return false;">Deutschland<em>6</em></a><a href="#b-wirtschaft" data-b="wirtschaft" data-ad="Wırtschaft" onclick="bolumAc('wirtschaft');return false;">Wırtschaft<em>3</em></a><a href="#b-ki-technik" data-b="ki-technik" data-ad="Kı &amp; Technık" onclick="bolumAc('ki-technik');return false;">Kı &amp; Technık<em>1</em></a><a href="#b-weitere-meldungen" data-b="weitere-meldungen" data-ad="Weıtere Meldungen" onclick="bolumAc('weitere-meldungen');return false;">Weıtere Meldungen<em>6</em></a></div></div></header>
 <div class="dilimler"><a class="dilim" href="../../bulten/2026-12-15-19/">19:00</a><a class="dilim on" href="../../bulten/2026-12-15-24/">24:00</a></div>
 <div class="wrap bolumlu"><main>
 <div class="reklam ust"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
@@ -81,28 +80,37 @@
 <footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 </main>
-<aside><h2>Bölümler</h2><a href="#b-deutschland" onclick="bolumAc('deutschland');return false;">Deutschland<span>6</span></a><a href="#b-wirtschaft" onclick="bolumAc('wirtschaft');return false;">Wırtschaft<span>3</span></a><a href="#b-ki-technik" onclick="bolumAc('ki-technik');return false;">Kı &amp; Technık<span>1</span></a><a href="#b-weitere-meldungen" onclick="bolumAc('weitere-meldungen');return false;">Weıtere Meldungen<span>6</span></a><div class="reklam yan"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
+<aside><div class="reklam yan"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
 </aside>
 </div><script>
-function bolumAc(id,el){
+function secIsaretle(id){
+document.querySelectorAll('.sec-panel a').forEach(function(x){x.classList.remove('on')});
+var l=document.querySelector('.sec-panel a[data-b="'+id+'"]');if(!l)return;
+l.classList.add('on');
+var ad=document.getElementById('secAd');if(ad)ad.textContent=l.getAttribute('data-ad');
+var say=document.getElementById('secSay');var e=l.querySelector('em');
+if(say&&e)say.textContent=e.textContent;}
+function bolumAc(id){
 var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-b.classList.add('acik');
-if(!el)el=document.querySelector('[data-t="'+id+'"]');
-if(el)el.classList.add('on');
-var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
+b.classList.add('acik');secIsaretle(id);
+var sb=document.querySelector('header');if(sb)sb.classList.remove('acik');
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
 var id=(location.hash||'').replace('#b-','');
 var b=id?document.getElementById('b-'+id):null;if(!b)return false;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-b.classList.add('acik');
-var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
-var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
-return true;}
+b.classList.add('acik');secIsaretle(id);return true;}
+function secAc(e){
+if(e)e.stopPropagation();
+var b=document.querySelector('header');if(!b)return;
+var a=b.classList.toggle('acik');
+var t=document.getElementById('secBtn');if(t)t.setAttribute('aria-expanded',a?'true':'false');}
+document.addEventListener('click',function(e){
+var b=document.querySelector('header');if(b&&!b.contains(e.target))b.classList.remove('acik');});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){var b=document.querySelector('header');if(b)b.classList.remove('acik');}});
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();
 </script></body></html>

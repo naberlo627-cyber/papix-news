@@ -8,8 +8,7 @@
 <meta property="og:image" content="https://prod-img.telegraaf.nl/public/incoming/2s6cgd-kunnen-we-friends-with-benefits-worden-is-er-een-van-ons-verliefd-ik-weet-het-niet.-ik-ben-vooral/alternates/BASE_SIXTEEN_NINE/Kunnen%20we%20friends%20with%20benefits%20worden%20%20Is%20er%20een%20van%20ons%20verliefd%20%20Ik%20weet%20het%20niet.%20Ik%20ben%20vooral">
 <link rel="canonical" href="https://papixnews.nl/bulten/2026-12-15-19/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css"></head><body>
-<header><div class="bar"><a class="brand" href="../../bulten/2026-12-15-19/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a></div></header>
-<nav><div class="ic"><button class="on" data-t="nederland" onclick="bolumAc('nederland',this)">Nederland</button><button data-t="economie" onclick="bolumAc('economie',this)">Economıe</button><button data-t="ai-tech" onclick="bolumAc('ai-tech',this)">Aı &amp; Tech</button><button data-t="sport" onclick="bolumAc('sport',this)">Sport</button><button data-t="meer-nieuws" onclick="bolumAc('meer-nieuws',this)">Meer Nıeuws</button><select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)"><option value="nederland">Nederland</option><option value="economie">Economıe</option><option value="ai-tech">Aı &amp; Tech</option><option value="sport">Sport</option><option value="meer-nieuws">Meer Nıeuws</option></select></div></nav>
+<header><div class="bar"><a class="brand" href="../../bulten/2026-12-15-19/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a><button class="sec-pick" id="secBtn" aria-expanded="false" onclick="secAc(event)"><b id="secAd">Nederland</b><span class="sec-ok" aria-hidden="true"></span></button><div class="sec-panel"><a href="#b-nederland" class="on" data-b="nederland" data-ad="Nederland" onclick="bolumAc('nederland');return false;">Nederland<em>6</em></a><a href="#b-economie" data-b="economie" data-ad="Economıe" onclick="bolumAc('economie');return false;">Economıe<em>4</em></a><a href="#b-ai-tech" data-b="ai-tech" data-ad="Aı &amp; Tech" onclick="bolumAc('ai-tech');return false;">Aı &amp; Tech<em>5</em></a><a href="#b-sport" data-b="sport" data-ad="Sport" onclick="bolumAc('sport');return false;">Sport<em>6</em></a><a href="#b-meer-nieuws" data-b="meer-nieuws" data-ad="Meer Nıeuws" onclick="bolumAc('meer-nieuws');return false;">Meer Nıeuws<em>6</em></a></div></div></header>
 <div class="dilimler"><a class="dilim on" href="../../bulten/2026-12-15-19/">19:00</a><a class="dilim" href="../../bulten/2026-12-15-24/">24:00</a></div>
 <div class="wrap bolumlu"><main>
 <div class="reklam ust"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
@@ -109,28 +108,37 @@
 <footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
 Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 </main>
-<aside><h2>Bölümler</h2><a href="#b-nederland" onclick="bolumAc('nederland');return false;">Nederland<span>6</span></a><a href="#b-economie" onclick="bolumAc('economie');return false;">Economıe<span>4</span></a><a href="#b-ai-tech" onclick="bolumAc('ai-tech');return false;">Aı &amp; Tech<span>5</span></a><a href="#b-sport" onclick="bolumAc('sport');return false;">Sport<span>6</span></a><a href="#b-meer-nieuws" onclick="bolumAc('meer-nieuws');return false;">Meer Nıeuws<span>6</span></a><div class="reklam yan"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
+<aside><div class="reklam yan"><span class="retiket">Reklam</span><span class="rbos">Reklam alanı</span></div>
 </aside>
 </div><script>
-function bolumAc(id,el){
+function secIsaretle(id){
+document.querySelectorAll('.sec-panel a').forEach(function(x){x.classList.remove('on')});
+var l=document.querySelector('.sec-panel a[data-b="'+id+'"]');if(!l)return;
+l.classList.add('on');
+var ad=document.getElementById('secAd');if(ad)ad.textContent=l.getAttribute('data-ad');
+var say=document.getElementById('secSay');var e=l.querySelector('em');
+if(say&&e)say.textContent=e.textContent;}
+function bolumAc(id){
 var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-b.classList.add('acik');
-if(!el)el=document.querySelector('[data-t="'+id+'"]');
-if(el)el.classList.add('on');
-var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
+b.classList.add('acik');secIsaretle(id);
+var sb=document.querySelector('header');if(sb)sb.classList.remove('acik');
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
 var id=(location.hash||'').replace('#b-','');
 var b=id?document.getElementById('b-'+id):null;if(!b)return false;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-b.classList.add('acik');
-var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
-var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
-return true;}
+b.classList.add('acik');secIsaretle(id);return true;}
+function secAc(e){
+if(e)e.stopPropagation();
+var b=document.querySelector('header');if(!b)return;
+var a=b.classList.toggle('acik');
+var t=document.getElementById('secBtn');if(t)t.setAttribute('aria-expanded',a?'true':'false');}
+document.addEventListener('click',function(e){
+var b=document.querySelector('header');if(b&&!b.contains(e.target))b.classList.remove('acik');});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){var b=document.querySelector('header');if(b)b.classList.remove('acik');}});
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();
 </script></body></html>

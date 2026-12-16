@@ -29,24 +29,24 @@ border-radius:14px;padding:5px 12px;white-space:nowrap}
 .dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
-nav{position:sticky;top:52px;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);
-z-index:19;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav .ic{max-width:1040px;margin:0 auto;padding:0 14px;display:flex;gap:6px}
-nav button{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);padding:11px 10px;
-cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-.bolum-sec{display:none;flex:1 1 auto;width:100%;margin:8px 0;padding:12px 14px;font:inherit;font-size:14.5px;
-color:var(--ink);background:#fff;border:1px solid rgba(20,17,14,.16);border-radius:12px;
-appearance:none;-webkit-appearance:none;
-background-image:linear-gradient(45deg,transparent 50%,#6B6357 50%),linear-gradient(135deg,#6B6357 50%,transparent 50%);
-background-position:calc(100% - 19px) 21px,calc(100% - 14px) 21px;background-size:5px 5px,5px 5px;
-background-repeat:no-repeat}
-@media(max-width:760px){
-nav{overflow:visible;white-space:normal}
-nav button{display:none}
-.bolum-sec{display:block}
-}
+.bar{position:relative}
+.sec-pick{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:none;border:0;
+font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer;padding:6px 2px;transition:color .15s ease}
+.sec-pick:hover,.sec-pick b{color:var(--ink)}
+.sec-pick b{font-weight:600}
+.sec-ok{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+header.acik .sec-ok{transform:rotate(-135deg) translateY(-2px)}
+.sec-panel{display:none;position:absolute;right:14px;top:48px;width:248px;max-height:70vh;overflow:auto;
+background:#fff;border:1px solid rgba(20,17,14,.12);border-radius:14px;
+box-shadow:0 20px 44px rgba(20,17,14,.15);padding:6px;z-index:40}
+header.acik .sec-panel{display:block}
+.sec-panel a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;
+border-radius:9px;color:var(--ink);text-decoration:none;font-size:14px}
+.sec-panel a:hover{background:#F7F4EC}
+.sec-panel a em{font-style:normal;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.sec-panel a.on{background:#F7F4EC;font-weight:600}
+.sec-panel a.on em{color:var(--accent)}
 .ust{padding:26px 0 8px}
 .etiket{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
 h1,.ust h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,6vw,40px);line-height:1.08;
@@ -58,7 +58,7 @@ h1 a,.ust h2 a{color:var(--ink);text-decoration:none}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
 margin:14px 0 20px;background:#f2f2f7;display:block}
 .ust .gorsel{max-height:400px;aspect-ratio:16/9}
-.bolum{display:none;margin-top:30px;scroll-margin-top:112px}
+.bolum{display:none;margin-top:26px;scroll-margin-top:128px}
 .bolum.acik{display:block}
 .bolumler-alt h2{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
 color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
@@ -122,25 +122,34 @@ aside{display:block;position:sticky;top:118px}
 """
 
 JS = """
-function bolumAc(id,el){
+function secIsaretle(id){
+document.querySelectorAll('.sec-panel a').forEach(function(x){x.classList.remove('on')});
+var l=document.querySelector('.sec-panel a[data-b="'+id+'"]');if(!l)return;
+l.classList.add('on');
+var ad=document.getElementById('secAd');if(ad)ad.textContent=l.getAttribute('data-ad');
+var say=document.getElementById('secSay');var e=l.querySelector('em');
+if(say&&e)say.textContent=e.textContent;}
+function bolumAc(id){
 var b=document.getElementById('b-'+id);if(!b)return;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-b.classList.add('acik');
-if(!el)el=document.querySelector('[data-t="'+id+'"]');
-if(el)el.classList.add('on');
-var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
+b.classList.add('acik');secIsaretle(id);
+var sb=document.querySelector('header');if(sb)sb.classList.remove('acik');
 if(history.replaceState)history.replaceState(null,'','#b-'+id);
 b.scrollIntoView({behavior:'smooth',block:'start'});}
 function bolumGeri(){
 var id=(location.hash||'').replace('#b-','');
 var b=id?document.getElementById('b-'+id):null;if(!b)return false;
 document.querySelectorAll('.bolum').forEach(function(x){x.classList.remove('acik')});
-document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on')});
-b.classList.add('acik');
-var t=document.querySelector('[data-t="'+id+'"]');if(t)t.classList.add('on');
-var sc=document.getElementById('bolumSec');if(sc)sc.value=id;
-return true;}
+b.classList.add('acik');secIsaretle(id);return true;}
+function secAc(e){
+if(e)e.stopPropagation();
+var b=document.querySelector('header');if(!b)return;
+var a=b.classList.toggle('acik');
+var t=document.getElementById('secBtn');if(t)t.setAttribute('aria-expanded',a?'true':'false');}
+document.addEventListener('click',function(e){
+var b=document.querySelector('header');if(b&&!b.contains(e.target))b.classList.remove('acik');});
+document.addEventListener('keydown',function(e){
+if(e.key==='Escape'){var b=document.querySelector('header');if(b)b.classList.remove('acik');}});
 window.addEventListener('hashchange',function(){if(bolumGeri())window.scrollTo({top:0});});
 bolumGeri();
 """
@@ -285,17 +294,19 @@ def sayfa(paket, ulke):
         gruplar.setdefault(b["bolum"], []).append(b)
     bolum_adlari = [b for b in gruplar if b != "MANŞET"]
 
-    nav = ['<nav><div class="ic">']
+    ilk = bolum_adlari[0]
+    nav = ['<button class="sec-pick" id="secBtn" aria-expanded="false" onclick="secAc(event)">'
+           f'<b id="secAd">{html.escape(_baslik(ilk))}</b>'
+           '<span class="sec-ok" aria-hidden="true"></span></button>',
+           '<div class="sec-panel">']
     for i, bolum in enumerate(bolum_adlari):
+        k = _kimlik(bolum)
         sinif = ' class="on"' if i == 0 else ""
-        nav.append(f'<button{sinif} data-t="{_kimlik(bolum)}" onclick="bolumAc(\'{_kimlik(bolum)}\',this)">'
-                   f'{html.escape(_baslik(bolum))}</button>')
-    nav.append('<select class="bolum-sec" id="bolumSec" aria-label="Bölüm seç" onchange="bolumAc(this.value)">')
-    for bolum in bolum_adlari:
-        nav.append(f'<option value="{_kimlik(bolum)}">{html.escape(_baslik(bolum))}</option>')
-    nav.append("</select>")
-    nav.append("</div></nav>")
-
+        ad = html.escape(_baslik(bolum), quote=True)
+        nav.append(f'<a href="#b-{k}"{sinif} data-b="{k}" data-ad="{ad}" '
+                   f'onclick="bolumAc(\'{k}\');return false;">'
+                   f'{html.escape(_baslik(bolum))}<em>{len(gruplar[bolum])}</em></a>')
+    nav.append("</div>")
 
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -307,8 +318,7 @@ def sayfa(paket, ulke):
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css"></head><body>
-<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a></div></header>
-{''.join(nav)}
+<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{''.join(nav)}</div></header>
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
 <div class="wrap bolumlu"><main>
 {_reklam("ust")}
@@ -372,7 +382,7 @@ Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
     toc = "".join(f'<a href="#b-{_kimlik(b)}" onclick="bolumAc(\'{_kimlik(b)}\');return false;">'
                   f'{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
                   for b in bolum_adlari)
-    parca.append(f"""<aside><h2>Bölümler</h2>{toc}{_reklam("yan")}
+    parca.append(f"""<aside>{_reklam("yan")}
 </aside>
 </div><script>{JS}</script></body></html>""")
     return "\n".join(parca)
