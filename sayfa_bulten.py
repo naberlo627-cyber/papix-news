@@ -176,6 +176,26 @@ def _yayin_temizle(s):
     return s
 
 
+def _ozet_temiz(s, cumle=2, azami=300):
+    """Ozeti ilk cumlelerde topla; baslik yigini halinde gelirse kes."""
+    s = " ".join((s or "").split())
+    if not s:
+        return ""
+    parcalar = re.split(r"(?<=[.!?])\s+", s)
+    sec, alinan, kesik = "", 0, False
+    for p in parcalar[:cumle]:
+        aday = (sec + " " + p).strip()
+        if sec and len(aday) > azami:
+            kesik = True
+            break
+        sec, alinan = aday, alinan + 1
+    if len(sec) > azami:
+        sec, kesik = sec[:azami].rsplit(" ", 1)[0].rstrip(" ,;:—-"), True
+    if kesik or alinan < len(parcalar):
+        sec = sec.rstrip(".") + "…"
+    return sec
+
+
 def _t(metin):
     """Metinde 'kaynak' ve yayin adlari geçmesin."""
     s = _yayin_temizle(metin or "")
@@ -282,7 +302,7 @@ def sayfa(paket, ulke):
         if one:
             parca.append(f"""<div class="ust"><div class="etiket">{html.escape(etiket)}</div>
 <h2><a href="{kok}haber/{one['slug']}/">{html.escape(one['baslik'])}</a></h2>
-<p>{_t(one.get('ozet') or '')}</p>
+<p>{_t(_ozet_temiz(one.get('ozet')))}</p>
 {_img(one.get('gorsel', ''), 'gorsel', one['baslik'])}</div>""")
         kartli = []
         if len(items) >= 4:
@@ -376,7 +396,7 @@ def _govde(b):
         for p in [x.strip() for x in b["ai_metin"].split("\n") if x.strip()]:
             parcalar.append(f"<p>{_t(p)}</p>")
         return "".join(parcalar)
-    ozet = (b.get("ozet") or "").strip()
+    ozet = _ozet_temiz(b.get("ozet"), cumle=3, azami=320)
     if ozet:
         parcalar.append(f"<p><b>{_t(ozet)}</b></p>")
     for p in b.get("paragraflar") or []:

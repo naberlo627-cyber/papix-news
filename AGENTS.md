@@ -196,3 +196,9 @@ Bolum 4'ten az habere sahipse blok basilmaz.
 Sekme secilince `history.replaceState` ile `#b-<kimlik>` yazilir; sayfa acilisinda
 `bolumGeri()` hash'i okuyup o bolumu acar. `hashchange` de dinlenir (geri/ileri).
 Yenileme artik Turkiye'ye atmiyor.
+
+### Ozet temizligi (16 Aralik)
+
+`_ozet_temiz()`: ozet ilk 2 cumlede toplanir, 300 karakteri asarsa kelime
+sinirinda kesilip "…" eklenir. Baslik yigini halinde gelen ozetler boylece
+tek paragrafa iner. Manset 2 cumle, haber sayfasi 3 cumle (320 karakter).
