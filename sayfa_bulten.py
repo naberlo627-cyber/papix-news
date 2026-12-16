@@ -157,8 +157,7 @@ def sayfa(paket, ulke):
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <link rel="stylesheet" href="{kok}style.css"></head><body>
-<header><div class="bar"><a class="brand" href="{kok}"><span class="dot"></span>Papix <b>News</b></a>
-<span class="tarih">{GUNLER[d.weekday()]}, {d.day} {AYLAR[d.month - 1]}</span></div></header>
+<header><div class="bar"><a class="brand" href="{kok}"><span class="dot"></span>Papix <b>News</b></a></div></header>
 {''.join(nav)}
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
 <div class="wrap bolumlu"><main>
@@ -270,7 +269,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
 <link rel="stylesheet" href="../../style.css"></head><body>
 <header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
-<span class="tarih">{gun}</span></div></header>
+</div></header>
 <div class="wrap">
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
 <h1>{html.escape(b['baslik'])}</h1>
