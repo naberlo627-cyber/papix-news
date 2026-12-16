@@ -251,3 +251,11 @@ og:url artik gercek adresi gosteriyor: `https://naberlo627-cyber.github.io/papix
 `site/ads.txt`, `site/robots.txt`, `site/sitemap.xml` eklendi. AdSense'te
 dogrulanacak adres canli olan github.io adresi olmali; alan adi alinirsa
 ulkeler.json'daki `domain` tek satirda geri cevrilir.
+
+### Kok alan adi acildi (16 Aralik)
+
+`naberlo627-cyber/naberlo627-cyber.github.io` deposu acildi; artik
+`https://naberlo627-cyber.github.io/` adresi bize ait: AdSense kodu kok
+sayfada, `ads.txt` alan adinin kokunde (`/ads.txt`). AdSense'te dogrulanacak
+site `naberlo627-cyber.github.io` (kok), `.../papix-news` degil.
+Icerik hala `/papix-news/` altinda.
