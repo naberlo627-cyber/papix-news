@@ -152,3 +152,10 @@ için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların 
 2. Yoksa haber sayfasindan `og:image` cekilir (topla.og_gorsel, 6 sn, papix.db `gorsel` tablosunda onbellek).
 3. Ikisi de yoksa ajans gorseli bile kabul (kullanici karari).
 4. 403 veren siteler (orn. dunya.com) gorsel vermez; o haber gorselsiz kalir.
+
+### Logo ve altbilgi (16 Aralik)
+
+- Logo: kirmizi kare icinde "P" + serif "Papix" + kirmizi italik "News".
+- Logo tiklaninca o ulkenin guncel bulteni acilir (`../../bulten/<yol>/`).
+  Onceden kok dizine (`site/index.html` = "ulke sec") gidiyordu; kullanici istemedi.
+- Altbilgi notu: "Haberler olusturulurken butun yayinlara soz hakki taninir."

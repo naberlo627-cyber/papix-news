@@ -21,9 +21,11 @@ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,s
 aside{display:none}
 header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);z-index:20}
 .bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
-.brand{display:inline-flex;align-items:baseline;gap:5px;font-family:Georgia,serif;font-size:18px;
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:Georgia,serif;font-size:19px;
 font-weight:400;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
-.brand b{color:var(--accent);font-weight:400}
+.brand b{color:var(--accent);font-weight:400;font-style:italic}
+.mark{width:24px;height:24px;border-radius:7px;background:var(--accent);color:#fff;display:grid;
+place-items:center;font-family:Georgia,serif;font-size:14px;font-weight:700;font-style:normal}
 .dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
 .dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
 border-radius:14px;padding:5px 12px;white-space:nowrap}
@@ -230,7 +232,7 @@ def sayfa(paket, ulke):
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <link rel="stylesheet" href="{kok}style.css"></head><body>
-<header><div class="bar"><a class="brand" href="{kok}">Papix <b>News</b></a></div></header>
+<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><span class="mark">P</span>Papix <b>News</b></a></div></header>
 {''.join(nav)}
 {('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
 <div class="wrap bolumlu"><main>
@@ -288,8 +290,8 @@ def sayfa(paket, ulke):
                          '<span class="alt">Google Trends · Türkiye</span></div></div>')
         parca.append("</div></section>")
 
-    parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00 · <a href="{kok}">papixnews</a><br>
-Haberler birden çok yayından derlenir.</footer>
+    parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
+Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
 </main>""")
 
     toc = "".join(f'<a href="#b-{_kimlik(b)}">{html.escape(_baslik(b))}<span>{len(gruplar[b])}</span></a>'
@@ -394,7 +396,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 {f'<meta property="og:image" content="{html.escape(b["gorsel"], quote=True)}">' if b.get('gorsel') else ''}
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
 <link rel="stylesheet" href="../../style.css"></head><body>
-<header><div class="bar"><a class="brand" href="../../">Papix <b>News</b></a>
+<header><div class="bar"><a class="brand" href="../../bulten/{yol or gun}/"><span class="mark">P</span>Papix <b>News</b></a>
 </div></header>
 <div class="wrap">
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
