@@ -14,6 +14,7 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{TITLE}}</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>
 <meta name="description" content="{{ALT}}">
 <link rel="canonical" href="{{CANONICAL}}">
 <meta property="og:type" content="website">
