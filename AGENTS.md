@@ -89,3 +89,15 @@ Bülten sayfası düzeni:
 
 Dilim eşlemesi (TR saati): 08-11 → `08`, 12-18 → `12`, 19-23 → `19`, diğer → `24`.
 Elle tetiklemede de son tamamlanmış dilim seçilir.
+
+## Tasarım sadeleştirmesi (16 Aralık 2026, ikinci tur)
+
+Kullanıcı isteğiyle kaldırıldı:
+- "Sizin için seçtik — N haber" satırı
+- Bölüm başlıklarındaki "6 haber" sayaçları
+- Ülke seçici (TR/DE/NL) — üç ülke ayrı site olarak duruyor, sayfa içi geçiş yok
+- Reklam yer tutucuları
+- Yan sütundaki "Her gün 4 bülten" notu
+- Tüm ince ayırıcı çizgiler (header, nav, bölüm, haber, aside, footer, kaynaklar)
+
+Kalan küçük yazılar bilinçli: kaynak adı (güvenilirlik) ve yan sütun haber sayıları.
