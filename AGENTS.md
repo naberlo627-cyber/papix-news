@@ -101,3 +101,19 @@ Kullanıcı isteğiyle kaldırıldı:
 - Tüm ince ayırıcı çizgiler (header, nav, bölüm, haber, aside, footer, kaynaklar)
 
 Kalan küçük yazılar bilinçli: kaynak adı (güvenilirlik) ve yan sütun haber sayıları.
+
+## Yayın yöntemi değişti: gh-pages dalı
+
+`actions/deploy-pages` artefakt yarışı yüzünden rastgele düşüyordu ("Found 0 artifacts").
+Yeni düzen:
+
+- Yayın işi `peaceiris/actions-gh-pages@v4` ile `site/` klasörünü `gh-pages` dalına atıyor.
+- Pages kaynağı: `gh-pages` dalı, kök dizin, `build_type: legacy`.
+  (build_type "workflow" kalırsa dal içeriği yayınlanmaz — bu tuzağa dikkat.)
+- `.nojekyll` var; Jekyll çalışmıyor.
+- Push adımına 3 denemeli tekrar eklendi (GitHub ara sıra "commit_refs_rules" hatası veriyor).
+
+## Stil tek dosyada
+
+Tüm sayfalar `site/style.css` dosyasını kullanıyor (`../../style.css`). Tasarım değişikliği
+için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların içine CSS gömülmüyor.
