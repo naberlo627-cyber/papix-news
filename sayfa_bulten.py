@@ -28,14 +28,18 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:sa
 .bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:inline-flex;align-items:center;text-decoration:none}
 .logo{height:28px;width:auto;display:block}
-.dilimler{max-width:1040px;margin:0 auto;padding:10px 20px 2px;display:flex;gap:8px;overflow-x:auto}
-.dilim{font-size:13px;text-decoration:none;color:var(--muted);border:1px solid var(--line);
-border-radius:14px;padding:5px 12px;white-space:nowrap}
-.dilim.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dilimler{margin-left:auto;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.dilim{font-size:12.5px;text-decoration:none;color:var(--muted);padding:6px 2px;white-space:nowrap;
+transition:color .15s ease}
+.dilim:hover{color:var(--ink)}
+.dilim.on{color:var(--ink);font-weight:600}
+.dilim + .dilim::before{content:"\00b7";color:#C4BCAD;margin:0 7px}
+.sec-ayrac{width:1px;height:13px;background:var(--line);margin:0 10px 0 4px}
+@media(max-width:430px){.dilim{font-size:12px}.dilim + .dilim::before{margin:0 4px}.sec-ayrac{margin:0 6px 0 2px}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .tarih{font-size:12px;color:var(--muted)}
 .bar{position:relative}
-.sec-pick{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:none;border:0;
+.sec-pick{margin-left:0;display:inline-flex;align-items:center;gap:8px;background:none;border:0;
 font:inherit;font-size:13.5px;color:var(--muted);cursor:pointer;padding:6px 2px;transition:color .15s ease}
 .sec-pick:hover,.sec-pick b{color:var(--ink)}
 .sec-pick b{font-weight:600}
@@ -314,6 +318,9 @@ def sayfa(paket, ulke):
                    f'{html.escape(_baslik(bolum))}</a>')
     nav.append("</div>")
 
+    dilim_html = (f'<div class="dilimler">{_dilimler(paket, ulke)}</div>'
+                  f'<span class="sec-ayrac"></span>') if dilim else ""
+
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Papix News — {d.day} {AYLAR[d.month - 1]}{saat}</title>
@@ -324,8 +331,7 @@ def sayfa(paket, ulke):
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css">{ADSENSE}</head><body>
-<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{''.join(nav)}</div></header>
-{('<div class="dilimler">' + _dilimler(paket, ulke) + '</div>') if dilim else ''}
+<header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{dilim_html}{''.join(nav)}</div></header>
 <div class="wrap bolumlu"><main>
 {_reklam("ust")}
 """]
