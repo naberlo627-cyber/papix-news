@@ -33,7 +33,7 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:sa
 transition:color .15s ease}
 .dilim:hover{color:var(--ink)}
 .dilim.on{color:var(--ink);font-weight:600}
-.dilim + .dilim::before{content:"\00b7";color:#C4BCAD;margin:0 7px}
+.dilim + .dilim::before{content:"·";color:#C4BCAD;margin:0 7px}
 .sec-ayrac{width:1px;height:13px;background:var(--line);margin:0 10px 0 4px}
 @media(max-width:430px){.dilim{font-size:12px}.dilim + .dilim::before{margin:0 4px}.sec-ayrac{margin:0 6px 0 2px}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
