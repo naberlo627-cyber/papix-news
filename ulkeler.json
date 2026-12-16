@@ -171,12 +171,12 @@
             "url": "https://www.ntv.com.tr/sporskor.rss"
           },
           {
-            "ad": "BBC Sport",
-            "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+            "ad": "Fotomaç",
+            "url": "https://www.fotomac.com.tr/rss/anasayfa.xml"
           },
           {
-            "ad": "Sky Sports",
-            "url": "https://www.skysports.com/rss/12040"
+            "ad": "Hürriyet Spor",
+            "url": "https://www.hurriyet.com.tr/rss/spor"
           }
         ],
         "agirlik": 2,
