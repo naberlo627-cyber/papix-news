@@ -127,3 +127,18 @@ için tek dosya yeterli; arşiv sayfaları da anında güncellenir. Sayfaların 
   Kapsam şu an düşük (%7): kümeleme 2+ yayın bulmayı gerektiriyor.
 - "kaynak" kelimesi görünen metinden kaldırıldı (`_t()` sözlüğü). CSS sınıf adlarında
   (`class="kaynak"`) duruyor, görünmüyor.
+
+## Yol haritasi (durum)
+
+| # | Adim | Durum |
+|---|------|-------|
+| 1 | Tasarim temizligi (kucuk yazilar, cizgiler, ulke secici) | bitti |
+| 2 | "Gozden Kacmasin" kartlari + "Haberi goruntule" dugmesi | bitti |
+| 3 | "kaynak" kelimesinin gorunen metinden kaldirilmasi | bitti |
+| 4 | "Gorusler ne dedi" (iki yayin yan yana) | bitti, kapsam %7 |
+| 5 | Logo: nokta yerine serif kelime markasi | bitti |
+| 6 | Gorsel boyutlari (kart 150px, kucuk gorsel 86px, manset 400px) | bitti |
+| 7 | Tam metin cekme (RSS ozeti yerine sayfa metni) | bekliyor |
+| 8 | Gorsel arama (og:image) | bekliyor |
+| 9 | Kumeleme gevsetme ("Gorusler" kapsamini artirmak icin) | bekliyor |
+| 10 | Video eslestirme (YouTube anahtari gerek) | bekliyor |
