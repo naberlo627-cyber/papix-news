@@ -129,13 +129,13 @@ def switch(cur, items):
     out = []
     for c in items:
         cls = ' class="on"' if c["kod"] == cur["kod"] else ""
-        out.append(f'<a href="{c["domain"]}/"{cls}>{c["bayrak"]}</a>')
+        out.append(f'<a href="{c["domain"]}/{c["kod"]}/"{cls}>{c["bayrak"]}</a>')
     return "".join(out)
 
 
 def hreflang(items):
-    out = [f'<link rel="alternate" hreflang="{c["dil"]}" href="{c["domain"]}/">' for c in items]
-    out.append(f'<link rel="alternate" hreflang="x-default" href="{items[0]["domain"]}/">')
+    out = [f'<link rel="alternate" hreflang="{c["dil"]}" href="{c["domain"]}/{c["kod"]}/">' for c in items]
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{items[0]["domain"]}/{items[0]["kod"]}/">')
     return "\n".join(out)
 
 
@@ -162,7 +162,7 @@ def render(cur, items):
         "{{MADDELER}}": maddeler,
         "{{ORNEK}}": ornek,
         "{{SWITCH}}": switch(cur, items),
-        "{{CANONICAL}}": cur["domain"] + "/",
+        "{{CANONICAL}}": cur["domain"] + "/" + cur["kod"] + "/",
         "{{HREFLANG}}": hreflang(items),
         "{{KAYNAKLAR}}": kaynak_ozeti(cur),
     }.items():

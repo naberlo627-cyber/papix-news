@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naberlo627-cyber.github.io/papix-news/sitemap.xml

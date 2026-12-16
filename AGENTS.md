@@ -243,3 +243,11 @@ bulten sayfalari ve haber sayfalari (`sayfa_bulten.py`, `ADSENSE` sabiti),
 ulke giris sayfalari ve kok index (`sayfa_uret.py`). Reklam kutulari hala
 yer tutucu; gercek reklam icin ya AdSense panelinden "Auto ads" acilir ya da
 slot kimligi (`data-ad-slot`) verilip `<ins class="adsbygoogle">` yazilir.
+
+### AdSense dogrulama (16 Aralik)
+
+`papixnews.com.tr/.de/.nl` alan adlari kayitli degil, DNS yok. Canonical ve
+og:url artik gercek adresi gosteriyor: `https://naberlo627-cyber.github.io/papix-news`.
+`site/ads.txt`, `site/robots.txt`, `site/sitemap.xml` eklendi. AdSense'te
+dogrulanacak adres canli olan github.io adresi olmali; alan adi alinirsa
+ulkeler.json'daki `domain` tek satirda geri cevrilir.
