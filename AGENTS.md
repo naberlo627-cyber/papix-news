@@ -259,3 +259,9 @@ ulkeler.json'daki `domain` tek satirda geri cevrilir.
 sayfada, `ads.txt` alan adinin kokunde (`/ads.txt`). AdSense'te dogrulanacak
 site `naberlo627-cyber.github.io` (kok), `.../papix-news` degil.
 Icerik hala `/papix-news/` altinda.
+
+### Politika sayfalari (16 Aralik)
+
+Kok depoda `hakkinda.html`, `gizlilik.html`, `iletisim.html` var; hepsi
+`https://naberlo627-cyber.github.io/...` altinda. Bulten ve ulke sayfalarinda
+altbilgi bu uc sayfaya baglaniyor. AdSense onayi icin gerekli.

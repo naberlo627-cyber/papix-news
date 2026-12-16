@@ -79,7 +79,7 @@ footer.wrap{margin-top:0;padding:22px 0 46px;font-size:12.5px;color:var(--muted)
   <div class="list">{{ORNEK}}</div>
 </main>
 <footer class="wrap">
-  <span>{{NOT}}</span>
+  <span>{{NOT}}<br><a href="https://naberlo627-cyber.github.io/hakkinda.html">Hakkında</a> · <a href="https://naberlo627-cyber.github.io/gizlilik.html">Gizlilik</a> · <a href="https://naberlo627-cyber.github.io/iletisim.html">İletişim</a></span>
   <span>Kaynaklar: {{KAYNAKLAR}}</span>
   <span>Papix News</span>
 </footer>

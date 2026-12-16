@@ -12,6 +12,8 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
          "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
+KOK = "https://naberlo627-cyber.github.io"
+
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
 
@@ -376,7 +378,8 @@ def sayfa(paket, ulke):
                      + "</div></section>")
 
     parca.append(f"""<footer>Papix News · 4 bülten: 08:00 · 12:00 · 19:00 · 24:00<br>
-Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.</footer>
+Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.<br>
+<a href="{KOK}/hakkinda.html">Hakkında</a> · <a href="{KOK}/gizlilik.html">Gizlilik</a> · <a href="{KOK}/iletisim.html">İletişim</a></footer>
 </main>""")
 
     toc = "".join(f'<a href="#b-{_kimlik(b)}" onclick="bolumAc(\'{_kimlik(b)}\');return false;">'
