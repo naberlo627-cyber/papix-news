@@ -156,7 +156,7 @@ def sayfa(paket, ulke):
 <meta property="og:url" content="{ulke['domain']}/bulten/{yol}/">
 {f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
-<style>{CSS}</style></head><body>
+<link rel="stylesheet" href="{kok}style.css"></head><body>
 <header><div class="bar"><a class="brand" href="{kok}"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">{GUNLER[d.weekday()]}, {d.day} {AYLAR[d.month - 1]}</span></div></header>
 {''.join(nav)}
@@ -268,7 +268,7 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <meta name="description" content="{html.escape((b.get('ozet') or '')[:150], quote=True)}">
 {f'<meta property="og:image" content="{html.escape(b["gorsel"], quote=True)}">' if b.get('gorsel') else ''}
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
-<style>{CSS}</style></head><body>
+<link rel="stylesheet" href="../../style.css"></head><body>
 <header><div class="bar"><a class="brand" href="../../"><span class="dot"></span>Papix <b>News</b></a>
 <span class="tarih">{gun}</span></div></header>
 <div class="wrap">
@@ -280,6 +280,14 @@ def haber_sayfasi(b, ulke, gun, yol=None):
 <div class="kaynaklar"><h2>Kaynaklar</h2>{''.join(satirlar)}</div>
 <a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
 </div></body></html>"""
+
+
+def stil_yaz():
+    hedef = Path("site/style.css")
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    if not hedef.exists() or hedef.read_text(encoding="utf-8") != CSS:
+        hedef.write_text(CSS, encoding="utf-8")
+    return hedef
 
 
 def yaz(ulke_kod, gun=None, dilim=None):
@@ -295,6 +303,7 @@ def yaz(ulke_kod, gun=None, dilim=None):
     paket["yol"] = f"{gun}-{dilim}" if dilim else gun
     hedef = Path(f"site/bulten/{paket['yol']}")
     hedef.mkdir(parents=True, exist_ok=True)
+    stil_yaz()
     icerik = sayfa(paket, ulke)
     (hedef / f"{ulke_kod}.html").write_text(icerik, encoding="utf-8")
     if ulke_kod == "tr":
