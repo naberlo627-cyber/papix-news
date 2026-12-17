@@ -280,3 +280,21 @@ ve ` - ` uzun tireye cevriliyor.
 
 `CSS_SURUM` 6. Sayfalar statik uretildigi icin bugunun dosyalari da ayni
 duzene elle cevrildi (`/tmp/gundem_cevir.py`).
+
+### Metin duzeltmesi (17 Aralik)
+
+Altbilgideki "butun yayinlara soz hakki taninir" cumlesi kaldirildi; yerine
+"Haberler kamuya acik yayinlardan derlenir, yapay zeka ile ozetlenir; her
+haberde kaynak baglantisi verilir." geldi. 40 bulten sayfasinda ayni sekilde
+degistirildi.
+
+Makale icindeki "Halk ne ariyor" bolumu "Ilgili aramalar" oldu: uydurma ozet
+cumlesi ("Halk en cok ... diye ariyor") atildi, gri hap cipler yerine tek
+satir, orta noktayla ayrilmis sade liste (`.aramalar`, `.alt-baslik`).
+88 + 40 haber sayfasi elle cevrildi. Yer tutucu gorsel rengi #f2f2f7 yerine
+palete uygun #EDE8DC. CSS_SURUM 7.
+
+Kok depoda `hakkinda.html` ve `iletisim.html` bastan yazildi: somut bilgi
+(kac bulletin, hangi ulke, kaynaklar nereden, yapay zeka ne yapiyor, gelir
+modeli). "Neler icin yazabilirsiniz" basligi "Konular" oldu. `gizlilik.html`
+ve kok `index.html` icindeki jargon cumleleri duzeltildi.
