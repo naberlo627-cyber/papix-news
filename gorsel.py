@@ -13,7 +13,9 @@ from pathlib import Path
 KONULAR = [
     ("spor", ("futbol", "mac ", "gol ", "lig", "takim", "teknik direktor",
               "transfer", "basketbol", "tenis", "olimpiyat", "sampiyon",
-              "fussball", "voetbal", "handball", "formel 1")),
+              "fussball", "voetbal", "handball", "formel 1", "fenerbahce",
+              "galatasaray", "besiktas", "trabzonspor", "maci ", "maclar",
+              "golcu", "penalti", "derbi")),
     ("savunma", ("siper", "fuze", "iha", "drone", "savunma", "asker", "nato ",
                  "ordu", "savas ucur", "verteidigung", "defensie", "military")),
     ("yapay_zeka", ("yapay zeka", "yapay zekâ", "chatgpt", "openai", "gemini",
@@ -23,7 +25,7 @@ KONULAR = [
                    "samsung", "android", "yazilim", "cip", "yonga", "teknoloji",
                    "internet", "sosyal medya", "uygulama", "veri merkezi",
                    "youtube", "meta ", "tiktok", "software")),
-    ("ekonomi", ("borsa", "enflasyon", "faiz", "dolar", "euro", "altin", "butce",
+    ("ekonomi", ("borsa", "enflasyon", "faiz", "dolar", "euro", "gram altin", "butce",
                  "ihracat", "ithalat", "ekonomi", "piyasa", "hisse", "banka",
                  "kripto", "bitcoin", "zinsen", "inflatie", "beurs", "markt")),
     ("otomotiv", ("otomobil", "arac", "tesla", "togg", "chery", "bmw", "mercedes",
@@ -83,9 +85,11 @@ def konu(paket):
         return KATEGORI[kategori]
     metin = " " + _sade(paket.get("baslik") or "") + " "
     for ad, kelimeler in KONULAR:
-        if any(re.search(r"\b" + re.escape(_sade(k).strip()) + r"\b", metin)
-               for k in kelimeler):
-            return ad
+        for k in kelimeler:
+            k = _sade(k).strip()
+            son = r"\b" if len(k) <= 4 else ""
+            if re.search(r"\b" + re.escape(k) + son, metin):
+                return ad
     return "genel"
 
 
