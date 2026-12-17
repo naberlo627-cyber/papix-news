@@ -225,6 +225,8 @@ def main():
     ap.add_argument("--yayinla", action="store_true")
     ap.add_argument("--dilim", choices=["08", "12", "19", "24"], default=None)
     ap.add_argument("--gun", default=None)
+    ap.add_argument("--sessiz", action="store_true",
+                    help="Telegram'a gonderme, sadece sayfa uret")
     ap.add_argument("--durum", action="store_true")
     a = ap.parse_args()
 
@@ -240,7 +242,7 @@ def main():
         return
     if a.yayinla:
         for u in ulkeler():
-            yayinla(con, u, dilim=a.dilim, gun=a.gun)
+            yayinla(con, u, gonder=not a.sessiz, dilim=a.dilim, gun=a.gun)
         return
 
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))

@@ -6,6 +6,7 @@ import re
 import sys
 
 import alinti as alinti_mod
+import gorsel as gorsel_mod
 from datetime import date, datetime
 from pathlib import Path
 
@@ -15,7 +16,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "12"
+CSS_SURUM = "14"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -275,7 +276,9 @@ GORSEL_KOTU = ("dummy", "default", "placeholder", "no-image", "noimage",
 def _gorsel_uygun(url):
     """Kanal logosu / yer tutucu gorselleri gosterme."""
     a = (url or "").lower()
-    return a.startswith("http") and not any(k in a for k in GORSEL_KOTU)
+    if not (a.startswith("http") or a.startswith("../") or a.startswith("gorseller/")):
+        return False
+    return not any(k in a for k in GORSEL_KOTU)
 
 
 REKLAM = {"ust": "", "liste": "", "yan": "", "haber": ""}
@@ -287,6 +290,15 @@ def _reklam(konum):
     ic = kod or '<span class="rbos">Reklam alanı</span>'
     return (f'<div class="reklam {konum}"><span class="retiket">Reklam</span>'
             f'{ic}</div>')
+
+
+def _gorsel_url(b, kok=""):
+    url, tip = gorsel_mod.sec(b)
+    return url if tip != "konu" else f"{kok}{url}"
+
+
+def _img_b(b, sinif="", kok=""):
+    return _img(_gorsel_url(b, kok), sinif, b.get("baslik") or "")
 
 
 def _img(url, sinif="", alt=""):
@@ -368,7 +380,7 @@ def sayfa(paket, ulke):
 <meta property="og:title" content="Papix News — {d.day} {AYLAR[d.month - 1]} bülteni">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{ulke['domain']}/bulten/{yol}/">
-{f'<meta property="og:image" content="{html.escape(manset["gorsel"], quote=True)}">' if manset and manset.get("gorsel") else ''}
+{f'<meta property="og:image" content="{html.escape(manset["gorsel"] if gorsel_mod.sec(manset)[1] != "konu" else ulke["domain"] + "/" + gorsel_mod.sec(manset)[0], quote=True)}">' if manset else ''}
 <link rel="canonical" href="{ulke['domain']}/bulten/{yol}/">
 <link rel="icon" href="{kok}favicon.png"><link rel="stylesheet" href="{kok}style.css?v={CSS_SURUM}">{ADSENSE}</head><body>
 <header><div class="bar"><a class="brand" href="{kok}bulten/{yol}/"><img class="logo" src="{kok}logo.png" srcset="{kok}logo.png 1x, {kok}logo@2x.png 2x" alt="Papix News" height="28"></a>{''.join(nav)}</div></header>
@@ -389,7 +401,7 @@ def sayfa(paket, ulke):
             parca.append(f"""<div class="ust"><div class="etiket">{html.escape(etiket)}</div>
 <h2><a href="{kok}haber/{one['slug']}/">{html.escape(one['baslik'])}</a></h2>
 <p>{_t(_ozet_temiz(one.get('ozet')))}</p>
-{_img(one.get('gorsel', ''), 'gorsel', one['baslik'])}</div>""")
+{_img_b(one, 'gorsel', kok)}</div>""")
         kartli = []
         if len(items) >= 4:
             for b in reversed(items):
@@ -401,14 +413,14 @@ def sayfa(paket, ulke):
             ek = len(set(b.get("kaynaklar") or [b["kaynak"]]))
             alt = html.escape(b["kaynak"])
             parca.append(f"""<a class="haber" href="{kok}haber/{b['slug']}/">
-{_img(b.get('gorsel', ''), '', b['baslik'])}
+{_img_b(b, '', kok)}
 <div class="metin"><h3>{html.escape(b['baslik'])}</h3></div></a>""")
         parca.append("</div>")
         if kartli:
             parca.append('<section class="kacmasin"><h2>Gözden Kaçmasın</h2><div class="kartlar">'
                          + "".join(
                              f'<a class="kart" href="{kok}haber/{b["slug"]}/">'
-                             f'{_img(b.get("gorsel", ""), "", b["baslik"])}'
+                             f'{_img_b(b, "", kok)}'
                              f'<div class="km"><h3>{html.escape(b["baslik"])}</h3>'
                              '<span class="dugme">Haberi görüntüle →</span></div></a>'
                              for b in kartli)
@@ -582,7 +594,7 @@ def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(b['baslik'])} — Papix News</title>
 <meta name="description" content="{html.escape((b.get('ozet') or '')[:150], quote=True)}">
-{f'<meta property="og:image" content="{html.escape(b["gorsel"], quote=True)}">' if b.get('gorsel') else ''}
+{f'<meta property="og:image" content="{html.escape(_gorsel_url(b, ulke["domain"] + "/"), quote=True)}">'}
 <meta property="og:url" content="{ulke['domain']}/haber/{b['slug']}/">
 <link rel="icon" href="../../favicon.png"><link rel="stylesheet" href="../../style.css?v={CSS_SURUM}">{ADSENSE}</head><body>
 <header><div class="bar"><a class="brand" href="../../bulten/{yol or gun}/"><img class="logo" src="../../logo.png" srcset="../../logo.png 1x, ../../logo@2x.png 2x" alt="Papix News" height="28"></a>
@@ -590,7 +602,7 @@ def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
 <div class="wrap">
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
 <h1>{html.escape(b['baslik'])}</h1>
-{_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
+{_img_b(b, 'gorsel', '../../')}
 <div class="icerik">{_makale_govde(b)}</div>
 {_alinti(b, ulke["dil"])}
 {_gorusler(b)}
@@ -618,6 +630,7 @@ def yaz(ulke_kod, gun=None, dilim=None):
     paket["gun"] = gun
     paket["dilim"] = dilim or ""
     paket["yol"] = f"{gun}-{dilim}" if dilim else gun
+    gorsel_mod.yaz()
     hedef = Path(f"site/bulten/{paket['yol']}")
     hedef.mkdir(parents=True, exist_ok=True)
     stil_yaz()

@@ -338,3 +338,17 @@ italik dahil), govde ve arayuz Inter (400-600). Ikisi de `site/fonts/` altinda
 woff2 olarak barindiriliyor (latin + latin-ext alt kumeleri, toplam ~246 KB);
 Google Fonts'a calisma aninda istek atilmiyor. `style.css` basinda @font-face
 kurallari, `:root` icinde `--serif` / `--sans` degiskenleri var. CSS_SURUM 12.
+
+### Haber gorselleri (17 Aralik)
+`gorsel.py` uc kademeli seciyor: elle eslesme -> kaynak fotografi -> kendi konu
+kapagimiz. Kendi kapaklar `gorseller/*.svg` (14 konu: spor, savunma, ekonomi,
+teknoloji, yapay_zeka, otomotiv, enerji, saglik, egitim, siyaset, dunya, kultur,
+bilim, genel); krem zemin, ince izgara, kirmizi serit ve cizgi ikon. Konu once
+`kategori_ad` ile, yoksa basliktaki kelimelerle (kelime sinirli) bulunuyor.
+
+Kendi fotografi koymak icin: dosyayi `gorseller/` icine at (jpg/png/svg/webp),
+`gorseller/eslesme.json` icine `{"apple": "gorseller/apple.jpg"}` ekle. Anahtar
+baslik/ozette geciyorsa o gorsel kullanilir; slug ile de eslesir
+(`{"3e418f6890": "gorseller/siper.jpg"}`). `_kural` anahtari varsayilani
+belirler: `"konu"` (kendi kapaklarimiz, mevcut) veya `"kaynak"` (buyuk ve yer
+tutucu olmayan kaynak fotografi varsa onu kullan).

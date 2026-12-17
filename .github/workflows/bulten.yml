@@ -12,6 +12,9 @@ on:
       dilim:
         description: "Elle yayinla: 08 / 12 / 19 / 24 / all (bos = sadece tarama)"
         required: false
+      sessiz:
+        description: "1 = Telegram'a gonderme, sadece sayfa uret"
+        required: false
 
 permissions:
   contents: write
@@ -81,9 +84,11 @@ jobs:
           AI_LIMIT: "15"
         run: |
           g=$(TZ=Europe/Istanbul date +%F)
+          ek=""
+          if [ "${{ github.event.inputs.sessiz }}" = "1" ]; then ek="--sessiz"; fi
           for d in ${{ steps.dilim.outputs.kod }}; do
             if [ -d "site/bulten/$g-$d" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-              python3 sistem.py --yayinla --dilim "$d"
+              python3 sistem.py --yayinla --dilim "$d" $ek
             else
               echo "$d dilimi bugun yok, atlandi"
             fi
