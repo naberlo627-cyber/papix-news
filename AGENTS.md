@@ -331,3 +331,10 @@ Kapsami buyutmek icin kaynak sayfanin tam metni cekilmeli.
 
 Bu sirada `_t()` icindeki kaynak->haber degisimi kelime sinirina alindi;
 "kaynaklanabiliyor" gibi kelimeler "haberlanabiliyor" oluyordu.
+
+### Tipografi (17 Aralik)
+Masthead ile uyum icin basliklar ve alintilar Playfair Display (variable, 400-700,
+italik dahil), govde ve arayuz Inter (400-600). Ikisi de `site/fonts/` altinda
+woff2 olarak barindiriliyor (latin + latin-ext alt kumeleri, toplam ~246 KB);
+Google Fonts'a calisma aninda istek atilmiyor. `style.css` basinda @font-face
+kurallari, `:root` icinde `--serif` / `--sans` degiskenleri var. CSS_SURUM 12.
