@@ -15,6 +15,7 @@ TIRNAK = (
     re.compile(r"“([^“”]{40,400})”"),
     re.compile(r"„([^„“]{40,400})“"),
     re.compile(r"«([^«»]{40,400})»"),
+    re.compile(r'"([^"]{40,400})"'),
 )
 
 FIIL = ("dedi", "söyledi", "belirtti", "kaydetti", "ifade etti", "ifadelerini",
@@ -27,8 +28,9 @@ UNVAN = {"başkanı", "başkan", "bakanı", "bakan", "sözcüsü", "sözcü", "p
          "vali", "valisi", "rektör", "rektörü", "şefi", "direktörü", "vekili",
          "temsilcisi", "kurucusu", "avukatı", "sekreteri", "danışmanı",
          "editörü", "yazarı", "ekonomisti", "analisti", "uzmanı",
-         "araştırmacısı", "minister", "sprecher", "chef", "voorzitter",
-         "woordvoerder"}
+         "araştırmacısı", "yardımcısı", "sorumlusu", "yönetmeni",
+         "koordinatörü", "müdür", "genel", "minister", "sprecher", "chef",
+         "voorzitter", "woordvoerder"}
 
 KURUM = ("bakanlığı", "belediyesi", "üniversitesi", "şirketi", "kulübü",
          "partisi", "bankası", "merkezi", "ajansı", "kurumu", "vakfı",
@@ -36,17 +38,24 @@ KURUM = ("bakanlığı", "belediyesi", "üniversitesi", "şirketi", "kulübü",
 
 BAGLAC = {"ve", "ile", "için"}
 
-SISTEM = """Haber metninden, konusunda yetkin bir kisinin dogrudan sozunu cikar.
+DURAK = {"ancak", "ayrıca", "böylece", "bu", "öte", "dün", "bugün", "işte",
+         "son", "yeni", "yine", "önce", "şimdi", "halbuki", "çünkü", "yani"}
+
+SISTEM = """Haber metninde konusunda yetkin bir kisinin aciklamasini bul.
+
+Iki tur olabilir:
+1. Dogrudan soz: metinde tirnak icinde gecen cumle. "tip": "soz".
+2. Dolayli aciklama: "Bakan X, ... dedi/acikladi" diye verilen cumle. "tip": "ifade".
 
 Kurallar:
-- Soz metinde tirnak icinde gecmeli; kelimesi kelimesine aynen kopyala.
+- Metni kelimesi kelimesine kopyala, tek kelime degistirme.
 - Kisi gercek bir insan olmali (kurum, sirket, ulke degil).
 - Konusunda yetkili biri olmali: bakan, baskan, yonetici, uzman, profesor,
-  sozc u, oyuncu, teknik direktor gibi.
-- Uygun soz yoksa sadece YOK yaz.
+  sozcu, oyuncu, teknik direktor gibi.
+- Uygun aciklama yoksa sadece YOK yaz.
 
 Sadece su JSON'u dondur:
-{"ad": "Ad Soyad", "rol": "Gorevi", "alinti": "sozun tamami"}
+{"ad": "Ad Soyad", "rol": "Gorevi", "tip": "soz", "alinti": "cumlenin tamami"}
 """
 
 
@@ -78,13 +87,15 @@ def _kisi(once):
         return None
     rol = []
     j = i
-    while j > 0 and len(rol) < 4:
+    while j > 0 and len(rol) < 5:
         t = kelimeler[j - 1].strip(".,;:()\"'’")
         if t[:1].isupper() or _sade(t) in BAG_S:
             rol.insert(0, t)
             j -= 1
         else:
             break
+    while rol and _sade(rol[0]) in DURAK:
+        rol.pop(0)
     if rol and _sade(rol[-1]) not in UNVAN_S:
         rol = []
     return " ".join(ad), " ".join(rol)
@@ -98,7 +109,11 @@ def _cumle(metin, bas, son):
     return metin[b:min(s) if s else len(metin)], b
 
 
-def kural_ile(metin, giris=""):
+def _baslikta(ad, baslik):
+    return bool(baslik) and _sade(ad.split()[-1]) in _sade(baslik)
+
+
+def kural_ile(metin, giris="", baslik=""):
     adaylar = []
     for kalip in TIRNAK:
         for m in kalip.finditer(metin):
@@ -116,12 +131,43 @@ def kural_ile(metin, giris=""):
                 continue
             if giris and alinti[:40] in giris:
                 continue
-            adaylar.append((len(alinti), ad, rol, alinti))
+            puan = len(alinti) + (400 if _baslikta(ad, baslik) else 0)
+            adaylar.append((puan, ad, rol, alinti))
     if not adaylar:
         return None
     adaylar.sort(key=lambda x: -x[0])
     _, ad, rol, alinti = adaylar[0]
-    return {"ad": ad, "rol": rol, "alinti": alinti}
+    return {"ad": ad, "rol": rol, "alinti": alinti, "tip": "soz"}
+
+
+def ifade_ile(metin, giris="", baslik=""):
+    """Tirnaksiz ama kisiye baglanmis aciklama cumlesi."""
+    adaylar = []
+    for m in re.finditer(r",\s", metin):
+        once = metin[max(0, m.start() - 170):m.start()]
+        kisi = _kisi(once)
+        if not kisi:
+            continue
+        ad, rol = kisi
+        if not rol:
+            continue
+        sonra = metin[m.end():m.end() + 320]
+        cumle = re.split(r"(?<=[.!?])\s+", sonra)[0].strip()
+        cumle = cumle[:1].upper() + cumle[1:]
+        if not 45 <= len(cumle) <= 300:
+            continue
+        if not any(f in _sade(cumle) for f in FIIL):
+            continue
+        if giris and cumle[:40] in giris:
+            continue
+        adaylar.append((1 if _baslikta(ad, baslik) else 0, ad, rol, cumle))
+        if len(adaylar) > 12:
+            break
+    if not adaylar:
+        return None
+    adaylar.sort(key=lambda x: -x[0])
+    _, ad, rol, cumle = adaylar[0]
+    return {"ad": ad, "rol": rol, "alinti": cumle, "tip": "ifade"}
 
 
 def _temiz_soz(soz):
@@ -146,6 +192,7 @@ def model_ile(metin, kaynak=""):
         return None
     ad = " ".join(str(veri.get("ad") or "").split())
     rol = " ".join(str(veri.get("rol") or "").split())
+    tip = "soz" if str(veri.get("tip") or "").strip().lower() == "soz" else "ifade"
     soz = _temiz_soz(str(veri.get("alinti") or ""))
     if not ad or not soz or len(soz) < 50 or len(soz) > 360:
         return None
@@ -155,7 +202,7 @@ def model_ile(metin, kaynak=""):
         return None
     if len(rol.split()) > 6:
         rol = ""
-    return {"ad": ad, "rol": rol, "alinti": soz}
+    return {"ad": ad, "rol": rol, "alinti": soz, "tip": tip}
 
 
 def _oku(yol):
@@ -194,23 +241,28 @@ def portre(ad, onbellek=None):
             for veri in sayfalar.values():
                 kaynak = (veri.get("thumbnail") or {}).get("source")
                 if kaynak:
-                    url = kaynak
+                    url = kaynak.split("?")[0]
                     break
         except Exception:
             pass
         if url:
             break
     onbellek[ad] = url
+    _yaz(PORTRE, onbellek)
     return url
 
 
-def bul(paket):
+def bul(paket, dil="tr"):
     """Bulten maddesi icin alinti verisi."""
-    slug = paket.get("slug") or ""
+    slug = (paket.get("slug") or "") + ":" + dil
     onbellek = _oku(ONBELLEK)
-    if slug and slug in onbellek:
+    if paket.get("slug") and slug in onbellek:
         return onbellek[slug] or None
     metin = " ".join([paket.get("ozet") or ""]
+                     + [p for p in (paket.get("paragraflar") or []) if p]
+                     + [(paket.get("ai_metin") or "").replace("\n", " ")]
+                     if dil == "tr" else
+                     [paket.get("ozet") or ""]
                      + [p for p in (paket.get("paragraflar") or []) if p])
     metin = " ".join(metin.split())
     kaynak = " ".join(x.get("ozet") or "" for x in (paket.get("kaynak_ozetleri") or []))
@@ -218,11 +270,20 @@ def bul(paket):
     sonuc = None
     if metin:
         giris = metin[:320]
-        sonuc = (kural_ile(metin, giris) or kural_ile(kaynak, giris)
+        baslik = paket.get("baslik") or ""
+        sonuc = (kural_ile(metin, giris, baslik) or kural_ile(kaynak, giris, baslik)
+                 or ifade_ile(kaynak, giris, baslik) or ifade_ile(metin, giris, baslik)
                  or model_ile(metin, kaynak))
+    if sonuc and sonuc.get("tip") == "ifade":
+        for kalip in TIRNAK:
+            m = kalip.search(sonuc["alinti"])
+            if m and len(m.group(1)) >= 40:
+                sonuc["alinti"] = " ".join(m.group(1).split())
+                sonuc["tip"] = "soz"
+                break
     if sonuc:
         sonuc["foto"] = portre(sonuc["ad"])
-    if slug:
+    if paket.get("slug"):
         onbellek[slug] = sonuc
         _yaz(ONBELLEK, onbellek)
     return sonuc

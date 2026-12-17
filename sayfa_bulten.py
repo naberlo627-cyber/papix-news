@@ -15,7 +15,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "9"
+CSS_SURUM = "10"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -80,6 +80,7 @@ color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
 .aramalar{font-size:14.5px;color:var(--muted);line-height:1.9}
 .alinti{margin:32px 0 6px;padding:20px 0 18px;border-top:1px solid rgba(20,17,14,.16);border-bottom:1px solid rgba(20,17,14,.16)}
 .alinti blockquote{margin:0 0 16px;font-family:Georgia,serif;font-size:20px;line-height:1.55;letter-spacing:-.01em;color:var(--ink)}
+.alinti-etiket{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
 .alinti-kisi{display:flex;align-items:center;gap:12px}
 .alinti-kisi img,.alinti-kisi .harf{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#EDE8DC;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;color:#6B6357}
 .alinti-kisi b{display:block;font-size:15px;line-height:1.3}
@@ -534,11 +535,11 @@ def _ilgili(b, kardesler):
     return f'<div class="ilgili"><div class="ilgili-ad">Bu bültende</div>{satir}</div>'
 
 
-def _alinti(b):
+def _alinti(b, dil="tr"):
     veri = b.get("alinti")
     if veri is None:
         try:
-            veri = alinti_mod.bul(b)
+            veri = alinti_mod.bul(b, dil)
         except Exception:
             veri = None
     if not veri:
@@ -555,7 +556,9 @@ def _alinti(b):
     soz = veri["alinti"].rstrip()
     if soz[-1:] not in ".!?…":
         soz += "…"
-    return (f'<figure class="alinti"><figcaption class="alinti-kisi">{kisi}'
+    etiket = "Alıntı" if veri.get("tip") == "soz" else "Açıklama"
+    return (f'<figure class="alinti"><div class="alinti-etiket">{etiket}</div>'
+            f'<figcaption class="alinti-kisi">{kisi}'
             f'<div><b>{ad}</b>{rol_html}</div></figcaption>'
             f'<blockquote>{_t(soz)}</blockquote></figure>')
 
@@ -583,7 +586,7 @@ def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
 <h1>{html.escape(b['baslik'])}</h1>
 {_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
 <div class="icerik">{_makale_govde(b)}</div>
-{_alinti(b)}
+{_alinti(b, ulke["dil"])}
 {_gorusler(b)}
 {_ilgili(b, kardesler)}
 <a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
