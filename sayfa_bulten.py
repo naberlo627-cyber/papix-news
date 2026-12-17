@@ -13,7 +13,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "6"
+CSS_SURUM = "7"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -67,12 +67,14 @@ h1 a,.ust h2 a{color:var(--ink);text-decoration:none}
 .ust p{color:var(--muted);font-size:15.5px;margin-bottom:10px}
 .kaynak{font-size:12px;color:var(--muted)}
 .gorsel{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:10px;
-margin:14px 0 20px;background:#f2f2f7;display:block}
+margin:14px 0 20px;background:#EDE8DC;display:block}
 .ust .gorsel{max-height:400px;aspect-ratio:16/9}
 .bolum{display:none;margin-top:26px;scroll-margin-top:128px}
 .bolum.acik{display:block}
 .bolumler-alt h2{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;
 color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
+.alt-baslik{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px}
+.aramalar{font-size:14.5px;color:var(--muted);line-height:1.9}
 .gundem{list-style:none;columns:2;column-gap:48px;padding:2px 0 8px}
 .gundem li{display:flex;align-items:baseline;gap:14px;padding:10px 0;break-inside:avoid;
 border-bottom:1px solid rgba(20,17,14,.08)}
@@ -89,7 +91,7 @@ border-radius:14px;background:#FAF8F3;transition:background .15s ease,box-shadow
 .haber h3{font-size:17px;font-weight:600;line-height:1.34}
 .haber .alt{font-size:12px;color:var(--muted)}
 .haber img{width:108px;height:96px;border-radius:10px;object-fit:cover;object-position:center;
-flex:0 0 108px;background:#f2f2f7}
+flex:0 0 108px;background:#EDE8DC}
 @media(max-width:760px){
 .haber{gap:12px;padding:12px 8px}
 .haber h3{font-size:15.5px}
@@ -406,7 +408,7 @@ def sayfa(paket, ulke):
         parca.append(f'<ol class="gundem">{satir}</ol></section>')
 
     parca.append(f"""{dilim_html}<footer>Papix News · günde dört bülten<br>
-Haberler oluşturulurken bütün yayınlara söz hakkı tanınır.<br>
+Haberler kamuya açık yayınlardan derlenir, yapay zekâ ile özetlenir; her haberde kaynak bağlantısı verilir.<br>
 <a href="{KOK}/hakkinda.html">Hakkında</a> · <a href="{KOK}/gizlilik.html">Gizlilik</a> · <a href="{KOK}/iletisim.html">İletişim</a></footer>
 </main>""")
 
@@ -476,14 +478,11 @@ def _govde(b):
         for y in halk:
             parcalar.append(f'<p>— {_t(y.get("metin") or "")}</p>')
     arama = b.get("arama") or {}
-    if arama:
-        parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
-                        'color:var(--accent);margin:26px 0 10px">Halk ne arıyor</h2>')
-        parcalar.append(f'<p>{_t(arama.get("ozet", ""))}</p>')
-        cipler = "".join(f'<span style="display:inline-block;background:#f2f2f7;border-radius:14px;'
-                         f'padding:6px 12px;margin:0 6px 6px 0;font-size:13px">'
-                         f'{html.escape(o)}</span>' for o in arama.get("oneriler", [])[:6])
-        parcalar.append(f'<p>{cipler}</p>')
+    oneriler = [o for o in (arama.get("oneriler") or [])[:6] if o]
+    if oneriler:
+        parcalar.append('<h2 class="alt-baslik">İlgili aramalar</h2>')
+        parcalar.append('<p class="aramalar">'
+                        + " · ".join(html.escape(o) for o in oneriler) + "</p>")
     kaynak_ozetleri = b.get("kaynak_ozetleri") or []
     if len(kaynak_ozetleri) > 1:
         parcalar.append('<h2 style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;'
