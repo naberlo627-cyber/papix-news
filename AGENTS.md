@@ -298,3 +298,12 @@ Kok depoda `hakkinda.html` ve `iletisim.html` bastan yazildi: somut bilgi
 (kac bulletin, hangi ulke, kaynaklar nereden, yapay zeka ne yapiyor, gelir
 modeli). "Neler icin yazabilirsiniz" basligi "Konular" oldu. `gizlilik.html`
 ve kok `index.html` icindeki jargon cumleleri duzeltildi.
+
+### Saat secimi dort dilim (17 Aralik)
+
+`_dilimler()` artik gunun dort dilimini de yaziyor: 08, 12, 19, 24. Sayfasi
+olmayan dilim `<span class="dilim yok">` olarak soluk ve tiklanamaz cikiyor;
+aktif dilim de baglanti degil `<span class="dilim on">`. Blok gorunurluk
+kosulu `count("<a") > 1` yerine `count('class="dilim') > 1`; yoksa tek
+baglanti kalinca blok kayboluyordu. `.dilim.yok` rengi rgba(20,17,14,.28).
+CSS_SURUM 8, eski v5/v7 referanslari topluca 8'e cekildi.
