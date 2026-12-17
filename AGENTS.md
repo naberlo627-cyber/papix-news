@@ -307,3 +307,20 @@ aktif dilim de baglanti degil `<span class="dilim on">`. Blok gorunurluk
 kosulu `count("<a") > 1` yerine `count('class="dilim') > 1`; yoksa tek
 baglanti kalinca blok kayboluyordu. `.dilim.yok` rengi rgba(20,17,14,.28).
 CSS_SURUM 8, eski v5/v7 referanslari topluca 8'e cekildi.
+
+### Alinti blogu (17 Aralik)
+
+Makale altinda, haberin icinde gecen bir soz varsa kisinin vesikaligi, adi,
+gorevi ve sozun kendisi cikiyor (`<figure class="alinti">`). Soz yoksa blok
+yok. Iki yol var: `alinti.kural_ile()` tirnak icindeki sozu ve "Unvan Ad,
+“soz” dedi" kalibini arar; bulamazsa `alinti.model_ile()` ayni isi modele
+sorar. Modelin dondurdugu soz kaynak metinde birebir gecmiyorsa atilir, yani
+uydurma soz giremez. Vesikalik Vikipedi'den, yoksa bas harf rozeti.
+Sonuclar `out/alintilar.json`, vesikaliklar `out/portreler.json` icinde
+tutuluyor (ikisi de depoya girmiyor). CSS_SURUM 9.
+
+Kapsam dusuk: RSS ozetlerinde tirnak icinde soz 563 haberin 31'inde var.
+Kapsami buyutmek icin kaynak sayfanin tam metni cekilmeli.
+
+Bu sirada `_t()` icindeki kaynak->haber degisimi kelime sinirina alindi;
+"kaynaklanabiliyor" gibi kelimeler "haberlanabiliyor" oluyordu.

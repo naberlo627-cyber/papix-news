@@ -56,6 +56,13 @@ margin:14px 0 20px;background:#EDE8DC;display:block}
 color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
 .alt-baslik{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px}
 .aramalar{font-size:14.5px;color:var(--muted);line-height:1.9}
+.alinti{margin:32px 0 6px;padding:20px 0 18px;border-top:1px solid rgba(20,17,14,.16);border-bottom:1px solid rgba(20,17,14,.16)}
+.alinti blockquote{margin:0 0 16px;font-family:Georgia,serif;font-size:20px;line-height:1.55;letter-spacing:-.01em;color:var(--ink)}
+.alinti-kisi{display:flex;align-items:center;gap:12px}
+.alinti-kisi img,.alinti-kisi .harf{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#EDE8DC;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;color:#6B6357}
+.alinti-kisi b{display:block;font-size:15px;line-height:1.3}
+.alinti-kisi span{font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){.alinti blockquote{font-size:18px}}
 .gundem{list-style:none;columns:2;column-gap:48px;padding:2px 0 8px}
 .gundem li{display:flex;align-items:baseline;gap:14px;padding:10px 0;break-inside:avoid;
 border-bottom:1px solid rgba(20,17,14,.08)}

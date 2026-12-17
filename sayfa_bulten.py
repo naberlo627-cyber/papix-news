@@ -4,6 +4,8 @@ import html
 import json
 import re
 import sys
+
+import alinti as alinti_mod
 from datetime import date, datetime
 from pathlib import Path
 
@@ -13,7 +15,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "8"
+CSS_SURUM = "9"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -76,6 +78,13 @@ margin:14px 0 20px;background:#EDE8DC;display:block}
 color:var(--accent);font-weight:700;padding:18px 0 12px;margin:0}
 .alt-baslik{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px}
 .aramalar{font-size:14.5px;color:var(--muted);line-height:1.9}
+.alinti{margin:32px 0 6px;padding:20px 0 18px;border-top:1px solid rgba(20,17,14,.16);border-bottom:1px solid rgba(20,17,14,.16)}
+.alinti blockquote{margin:0 0 16px;font-family:Georgia,serif;font-size:20px;line-height:1.55;letter-spacing:-.01em;color:var(--ink)}
+.alinti-kisi{display:flex;align-items:center;gap:12px}
+.alinti-kisi img,.alinti-kisi .harf{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#EDE8DC;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;color:#6B6357}
+.alinti-kisi b{display:block;font-size:15px;line-height:1.3}
+.alinti-kisi span{font-size:12.5px;color:var(--muted)}
+@media(max-width:640px){.alinti blockquote{font-size:18px}}
 .gundem{list-style:none;columns:2;column-gap:48px;padding:2px 0 8px}
 .gundem li{display:flex;align-items:baseline;gap:14px;padding:10px 0;break-inside:avoid;
 border-bottom:1px solid rgba(20,17,14,.08)}
@@ -244,7 +253,7 @@ def _t(metin):
     """Metinde 'kaynak' ve yayin adlari geçmesin."""
     s = _yayin_temizle(metin or "")
     for a, b in KAYNAK_DEGIS:
-        s = s.replace(a, b)
+        s = re.sub(rf"(?<!\w){re.escape(a)}(?!\w)", b, s)
     return html.escape(s)
 
 
@@ -525,6 +534,32 @@ def _ilgili(b, kardesler):
     return f'<div class="ilgili"><div class="ilgili-ad">Bu bültende</div>{satir}</div>'
 
 
+def _alinti(b):
+    veri = b.get("alinti")
+    if veri is None:
+        try:
+            veri = alinti_mod.bul(b)
+        except Exception:
+            veri = None
+    if not veri:
+        return ""
+    ad = html.escape(veri["ad"])
+    rol = html.escape(veri.get("rol") or "")
+    if veri.get("foto"):
+        kisi = (f'<img src="{html.escape(veri["foto"], quote=True)}" alt="" '
+                f'loading="lazy" decoding="async">')
+    else:
+        harf = "".join(k[0] for k in veri["ad"].split()[:2]).upper()
+        kisi = f'<span class="harf">{html.escape(harf)}</span>'
+    rol_html = f"<span>{rol}</span>" if rol else ""
+    soz = veri["alinti"].rstrip()
+    if soz[-1:] not in ".!?…":
+        soz += "…"
+    return (f'<figure class="alinti"><figcaption class="alinti-kisi">{kisi}'
+            f'<div><b>{ad}</b>{rol_html}</div></figcaption>'
+            f'<blockquote>{_t(soz)}</blockquote></figure>')
+
+
 def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
     kaynaklar = b.get("linkler") or [b["link"]]
     adlar = b.get("kaynaklar") or [b["kaynak"]]
@@ -548,6 +583,7 @@ def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
 <h1>{html.escape(b['baslik'])}</h1>
 {_img(b.get('gorsel', ''), 'gorsel', b['baslik'])}
 <div class="icerik">{_makale_govde(b)}</div>
+{_alinti(b)}
 {_gorusler(b)}
 {_ilgili(b, kardesler)}
 <a class="geri" href="../../bulten/{yol or gun}/">← Günün bülteni</a>
