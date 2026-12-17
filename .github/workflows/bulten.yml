@@ -82,7 +82,7 @@ jobs:
         run: |
           g=$(TZ=Europe/Istanbul date +%F)
           for d in ${{ steps.dilim.outputs.kod }}; do
-            if [ -d "site/bulten/$g-$d" ]; then
+            if [ -d "site/bulten/$g-$d" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
               python3 sistem.py --yayinla --dilim "$d"
             else
               echo "$d dilimi bugun yok, atlandi"
