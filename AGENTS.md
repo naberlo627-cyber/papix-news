@@ -317,9 +317,16 @@ yok. Iki yol var: `alinti.kural_ile()` tirnak icindeki sozu ve "Unvan Ad,
 sorar. Modelin dondurdugu soz kaynak metinde birebir gecmiyorsa atilir, yani
 uydurma soz giremez. Vesikalik Vikipedi'den, yoksa bas harf rozeti.
 Sonuclar `out/alintilar.json`, vesikaliklar `out/portreler.json` icinde
-tutuluyor (ikisi de depoya girmiyor). CSS_SURUM 9.
+tutuluyor (ikisi de depoya girmiyor). CSS_SURUM 10.
 
-Kapsam dusuk: RSS ozetlerinde tirnak icinde soz 563 haberin 31'inde var.
+Iki tur kart var: `soz` (dogrudan alinti, etiket "Alinti") ve `ifade`
+("Bakan X, ... belirtti" gibi dolayli aciklama, etiket "Aciklama"). Tirnak
+kalibi duz `"..."` isaretini de yakalar; cumle icinde gecen uzun alinti
+karta tasinir. Kart, adi baslikta gecen kisiyi tercih eder. DE/NL sayfalarda
+`ai_metin` Turkce oldugu icin oradan alinti alinmaz, yalniz ozet/paragraf/
+kaynak ozetleri kullanilir; onbellek anahtari `slug:dil`.
+
+Kapsam: 17 Aralik kosusunda 4 dilim x 3 ulke ~700 haberde 59 kart (%8).
 Kapsami buyutmek icin kaynak sayfanin tam metni cekilmeli.
 
 Bu sirada `_t()` icindeki kaynak->haber degisimi kelime sinirina alindi;
