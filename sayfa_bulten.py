@@ -408,7 +408,7 @@ def sayfa(paket, ulke):
         parca.append(f'<ol class="gundem">{satir}</ol></section>')
 
     parca.append(f"""{dilim_html}<footer>Papix News · günde dört bülten<br>
-Haberler kamuya açık yayınlardan derlenir, yapay zekâ ile özetlenir; her haberde kaynak bağlantısı verilir.<br>
+Haberler kamuya açık yayınlardan derlenir; her haberde kaynak bağlantısı verilir.<br>
 <a href="{KOK}/hakkinda.html">Hakkında</a> · <a href="{KOK}/gizlilik.html">Gizlilik</a> · <a href="{KOK}/iletisim.html">İletişim</a></footer>
 </main>""")
 
