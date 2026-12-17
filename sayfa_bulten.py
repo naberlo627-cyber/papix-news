@@ -13,7 +13,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "7"
+CSS_SURUM = "8"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -38,6 +38,7 @@ text-decoration:none;color:var(--muted);letter-spacing:.02em;font-variant-numeri
 transition:color .15s ease}
 .dilim:hover{color:var(--ink)}
 .dilim.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.dilim.yok{color:rgba(20,17,14,.28);cursor:default}
 @media(max-width:520px){.dilimler-alt{gap:18px}.dilimler-alt > span{flex:1 1 100%;padding:15px 0 0}
 .dilim{padding-bottom:2px}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
@@ -299,13 +300,17 @@ def _kimlik(ad):
 
 
 def _dilimler(paket, ulke):
-    """Ayni gunun mevcut bulten dilimleri."""
+    """Gunun dort dilimi; yayinlanmamis olan tiklanamaz."""
     cipler = []
     for d, etiket in (("08", "08:00"), ("12", "12:00"), ("19", "19:00"), ("24", "24:00")):
-        if Path(f"site/bulten/{paket['gun']}-{d}").exists():
-            sinif = "dilim on" if paket.get("dilim") == d else "dilim"
-            cipler.append(f'<a class="{sinif}" href="../../bulten/{paket["gun"]}-{d}/">'
+        var = Path(f"site/bulten/{paket['gun']}-{d}").exists()
+        if paket.get("dilim") == d:
+            cipler.append(f'<span class="dilim on">{etiket}</span>')
+        elif var:
+            cipler.append(f'<a class="dilim" href="../../bulten/{paket["gun"]}-{d}/">'
                           f'{etiket}</a>')
+        else:
+            cipler.append(f'<span class="dilim yok" title="Henüz yayınlanmadı">{etiket}</span>')
     return "".join(cipler)
 
 
@@ -338,7 +343,7 @@ def sayfa(paket, ulke):
 
     dilim_link = _dilimler(paket, ulke) if dilim else ""
     dilim_html = (f'<div class="dilimler-alt"><span>G\u00fcn\u00fcn b\u00fcltenleri</span>'
-                  f'{dilim_link}</div>') if dilim_link.count("<a") > 1 else ""
+                  f'{dilim_link}</div>') if dilim_link.count('class="dilim') > 1 else ""
 
     parca = [f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

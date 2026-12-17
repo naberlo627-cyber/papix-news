@@ -18,6 +18,7 @@ text-decoration:none;color:var(--muted);letter-spacing:.02em;font-variant-numeri
 transition:color .15s ease}
 .dilim:hover{color:var(--ink)}
 .dilim.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.dilim.yok{color:rgba(20,17,14,.28);cursor:default}
 @media(max-width:520px){.dilimler-alt{gap:18px}.dilimler-alt > span{flex:1 1 100%;padding:15px 0 0}
 .dilim{padding-bottom:2px}}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
