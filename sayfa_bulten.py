@@ -295,6 +295,7 @@ def _reklam(konum):
 
 def _gorsel_url(b, kok=""):
     url, tip = gorsel_mod.sec(b)
+    url = html.unescape(url)
     return url if tip != "konu" else f"{kok}{url}"
 
 
