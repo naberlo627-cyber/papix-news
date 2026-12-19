@@ -362,3 +362,12 @@ artik kullanilmiyor.
 
 `sayfa_bulten.sitemap()` her yayinda `site/sitemap.xml` dosyasini butun
 sayfalardan yeniden uretir (lastmod dosya tarihinden).
+
+### Gercek fotograf onceligi (19 Aralik)
+`gorsel.sec()` sirasi: elle eslesme -> haberin kaynak gorseli -> basliktaki
+kisi/kurumun Vikipedi fotografi -> kendi konu kapagi. Vikipedi adaylari
+`_adaylar()` ile baslik+ozetten cikarilir; tek kelimelik adlar yalnizca
+apostrof, iki kez gecme veya MARKA listesinde olma kosuluyla kabul edilir.
+Sonuclar `gorseller/varliklar.json` onbelleginde tutulur (depoya girer).
+Gorseller `referrerpolicy="no-referrer"` ile cagrilir, yuklenmezse konu
+kapagina duser.
