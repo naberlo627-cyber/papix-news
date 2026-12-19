@@ -352,3 +352,10 @@ baslik/ozette geciyorsa o gorsel kullanilir; slug ile de eslesir
 (`{"3e418f6890": "gorseller/siper.jpg"}`). `_kural` anahtari varsayilani
 belirler: `"konu"` (kendi kapaklarimiz, mevcut) veya `"kaynak"` (buyuk ve yer
 tutucu olmayan kaynak fotografi varsa onu kullan).
+
+### Gunluk ana sayfa (17 Aralik)
+`sayfa_bulten.anasayfa(ulke, gun)` her yayindan sonra `site/<kod>/index.html`
+dosyasini yeniden uretir: gunun son diliminden manset, gunun butun dilimlerinden
+bolum cesitlendirmeli 9 haber, bulten saati baglantilari ve son 8 gunun arsivi.
+Eski statik tanitim sayfasinin (`sayfa_uret.py`) yerini alir; `sayfa_uret.py`
+artik kullanilmiyor.

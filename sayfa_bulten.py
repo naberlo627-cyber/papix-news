@@ -645,6 +645,112 @@ def yaz(ulke_kod, gun=None, dilim=None):
                                        encoding="utf-8")
     if dilim:
         _gun_yonlendir(gun, ulke)
+    anasayfa(ulke_kod, gun)
+    return hedef
+
+
+GUN_ADI = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
+
+
+def _gun_paketleri(ulke_kod, gun):
+    """Gunun uretilmis dilimleri: [(dilim, paket)]."""
+    bulunan = []
+    for d in ("08", "12", "19", "24"):
+        yol = Path(f"out/bolumler-{gun}-{d}-{ulke_kod}.json")
+        if yol.exists():
+            bulunan.append((d, json.loads(yol.read_text(encoding="utf-8"))))
+    return bulunan
+
+
+def _son_gun(ulke_kod):
+    """Uretilmis en son gun."""
+    gunler = set()
+    for yol in Path("out").glob(f"bolumler-*-{ulke_kod}.json"):
+        m = re.match(rf"bolumler-(\d{{4}}-\d{{2}}-\d{{2}})(?:-\d{{2}})?-{ulke_kod}\.json", yol.name)
+        if m:
+            gunler.add(m.group(1))
+    return max(gunler) if gunler else None
+
+
+def anasayfa(ulke_kod, gun=None):
+    """Gunun bultenlerini tek sayfada toplayan ulke ana sayfasi."""
+    ulke = ULKELER[ulke_kod]
+    gun = gun or _son_gun(ulke_kod)
+    if not gun:
+        return None
+    paketler = _gun_paketleri(ulke_kod, gun)
+    if not paketler:
+        return None
+    dilim, son = paketler[-1]
+    d = date.fromisoformat(gun)
+    tarih = f"{d.day} {AYLAR[d.month - 1]} {d.year}, {GUN_ADI[d.weekday()]}"
+
+    manset = son["bolumler"][0]
+    digerleri, gorulen = [], {manset["slug"]}
+    for _, paket in reversed(paketler):
+        for b in paket["bolumler"]:
+            if b["slug"] in gorulen:
+                continue
+            gorulen.add(b["slug"])
+            digerleri.append(b)
+    kova = {}
+    for b in digerleri:
+        kova.setdefault(b.get("bolum") or "", []).append(b)
+    digerleri = []
+    while len(digerleri) < 9 and any(kova.values()):
+        for b in list(kova.values()):
+            if b and len(digerleri) < 9:
+                digerleri.append(b.pop(0))
+
+    satirlar = "".join(
+        f'<a class="haber" href="../haber/{b["slug"]}/">{_img_b(b, "", "../")}'
+        f'<div class="metin"><h3>{html.escape(b["baslik"])}</h3>'
+        f'<span class="alt">{html.escape(_baslik(b.get("bolum") or ""))}</span></div></a>'
+        for b in digerleri)
+
+    saatler = "".join(
+        f'<a class="dilim{" on" if x == dilim else ""}" href="../bulten/{gun}-{x}/'
+        f'{"index.html" if ulke_kod == "tr" else ulke_kod + ".html"}">{x}:00</a>'
+        for x, _ in paketler)
+
+    arsiv = []
+    for gun_yolu in sorted({p.name[:10] for p in Path("site/bulten").glob("2*-*")
+                            if (p / f"{ulke_kod}.html").exists() or
+                            (ulke_kod == "tr" and (p / "index.html").exists())}, reverse=True)[:8]:
+        ad = date.fromisoformat(gun_yolu)
+        arsiv.append(f'<a href="../bulten/{gun_yolu}/'
+                     f'{"index.html" if ulke_kod == "tr" else ulke_kod + ".html"}">'
+                     f'{ad.day} {AYLAR[ad.month - 1]} {ad.year}</a>')
+    arsiv_html = (f'<div class="bolumler-alt"><h2>Arşiv</h2><div class="ilgili">'
+                  f'{"".join(arsiv)}</div></div>') if arsiv else ""
+
+    icerik = f"""<!DOCTYPE html><html lang="{ulke['dil']}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Papix News — {tarih}</title>
+<meta name="description" content="{html.escape(_ozet_temiz(manset.get('ozet'))[:150], quote=True)}">
+<meta property="og:title" content="Papix News — {tarih}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{ulke['domain']}/{ulke_kod}/">
+<meta property="og:image" content="{html.escape(_gorsel_url(manset, ulke['domain'] + '/'), quote=True)}">
+<link rel="canonical" href="{ulke['domain']}/{ulke_kod}/">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v={CSS_SURUM}">{ADSENSE}</head><body>
+<header><div class="bar"><a class="brand" href="../{ulke_kod}/"><img class="logo" src="../logo.png" srcset="../logo.png 1x, ../logo@2x.png 2x" alt="Papix News" height="28"></a>
+<span class="tarih">{tarih}</span></div></header>
+<div class="wrap">
+<div class="ust"><div class="etiket">Günün manşeti · {dilim}:00</div>
+<h1><a href="../haber/{manset['slug']}/">{html.escape(manset['baslik'])}</a></h1>
+<p>{_t(_ozet_temiz(manset.get('ozet')))}</p>
+{_img_b(manset, 'gorsel', '../')}</div>
+<div class="bolumler-alt"><h2>Bugünün bülteni</h2><div class="liste">{satirlar}</div></div>
+<div class="dilimler-alt"><span>Bülten saatleri</span>{saatler}</div>
+{arsiv_html}
+<footer>Papix News · günde dört bülten<br>
+Haberler kamuya açık yayınlardan derlenir; her haberde kaynak bağlantısı verilir.<br>
+<a href="../hakkinda.html">Hakkında</a> · <a href="../gizlilik.html">Gizlilik</a> · <a href="../iletisim.html">İletişim</a></footer>
+</div></body></html>"""
+    hedef = Path(f"site/{ulke_kod}/index.html")
+    hedef.parent.mkdir(parents=True, exist_ok=True)
+    hedef.write_text(icerik, encoding="utf-8")
     return hedef
 
 
