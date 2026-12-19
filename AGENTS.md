@@ -359,3 +359,6 @@ dosyasini yeniden uretir: gunun son diliminden manset, gunun butun dilimlerinden
 bolum cesitlendirmeli 9 haber, bulten saati baglantilari ve son 8 gunun arsivi.
 Eski statik tanitim sayfasinin (`sayfa_uret.py`) yerini alir; `sayfa_uret.py`
 artik kullanilmiyor.
+
+`sayfa_bulten.sitemap()` her yayinda `site/sitemap.xml` dosyasini butun
+sayfalardan yeniden uretir (lastmod dosya tarihinden).

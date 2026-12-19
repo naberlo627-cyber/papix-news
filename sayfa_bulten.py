@@ -646,6 +646,7 @@ def yaz(ulke_kod, gun=None, dilim=None):
     if dilim:
         _gun_yonlendir(gun, ulke)
     anasayfa(ulke_kod, gun)
+    sitemap()
     return hedef
 
 
@@ -752,6 +753,30 @@ Haberler kamuya açık yayınlardan derlenir; her haberde kaynak bağlantısı v
     hedef.parent.mkdir(parents=True, exist_ok=True)
     hedef.write_text(icerik, encoding="utf-8")
     return hedef
+
+
+def sitemap():
+    """site/ altindaki butun sayfalardan sitemap.xml uretir."""
+    kayit = {}
+    for p in Path("site").rglob("*.html"):
+        rel = p.relative_to("site").as_posix()
+        if rel.startswith(("bulten/", "haber/")):
+            kod = "tr" if p.name == "index.html" else p.stem
+        elif rel.split("/")[0] in ULKELER:
+            kod = rel.split("/")[0]
+        else:
+            kod = "tr"
+        ulke = ULKELER.get(kod) or ULKELER["tr"]
+        yol = rel[: -len("index.html")] if rel.endswith("index.html") else rel
+        kayit[f"{ulke['domain']}/{yol}"] = p.stat().st_mtime
+    satirlar = "".join(
+        f"<url><loc>{html.escape(u)}</loc>"
+        f"<lastmod>{datetime.fromtimestamp(t).strftime('%Y-%m-%d')}</lastmod></url>"
+        for u, t in sorted(kayit.items()))
+    Path("site/sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f"{satirlar}</urlset>\n", encoding="utf-8")
 
 
 def _gun_yonlendir(gun, ulke):
