@@ -16,7 +16,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 KOK = "https://naberlo627-cyber.github.io"
-CSS_SURUM = "14"
+CSS_SURUM = "15"
 
 ADSENSE = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'
            '?client=ca-pub-7811678155462430" crossorigin="anonymous"></script>')
@@ -38,6 +38,7 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:sa
 .bar{display:flex;align-items:center;gap:14px;height:52px;max-width:1040px;margin:0 auto;padding:0 20px}
 .brand{display:inline-flex;align-items:center;text-decoration:none}
 .logo{height:28px;width:auto;display:block}
+.foto-kaynak{font-size:11px;line-height:1.4;color:var(--muted);margin:-4px 0 16px}
 .dilimler-alt{max-width:1040px;margin:44px auto 0;padding:0 20px;border-top:1px solid var(--line);
 display:flex;flex-wrap:wrap;align-items:center;gap:26px}
 .dilimler-alt > span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
@@ -298,14 +299,24 @@ def _gorsel_url(b, kok=""):
 
 
 def _img_b(b, sinif="", kok=""):
-    return _img(_gorsel_url(b, kok), sinif, b.get("baslik") or "")
+    return _img(_gorsel_url(b, kok), sinif, b.get("baslik") or "",
+                f"{kok}gorseller/{gorsel_mod.konu(b)}.svg")
 
 
-def _img(url, sinif="", alt=""):
+def _img_kaynak(b):
+    _, tip = gorsel_mod.sec(b)
+    if tip != "varlik":
+        return ""
+    return '<p class="foto-kaynak">Fotoğraf: Wikimedia Commons</p>'
+
+
+def _img(url, sinif="", alt="", yedek=""):
     if not _gorsel_uygun(url):
         return ""
+    hata = (f"this.onerror=null;this.src='{yedek}'" if yedek
+            else "this.style.display='none'")
     return (f'<img class="{sinif}" src="{html.escape(url, quote=True)}" alt="{html.escape(alt, quote=True)}"'
-            ' loading="lazy" decoding="async" onerror="this.style.display=\'none\'">')
+            f' loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="{hata}">')
 
 
 def _baslik(s):
@@ -603,6 +614,7 @@ def haber_sayfasi(b, ulke, gun, yol=None, kardesler=None):
 <div class="etiket">{html.escape(b.get('bolum') or '')}</div>
 <h1>{html.escape(b['baslik'])}</h1>
 {_img_b(b, 'gorsel', '../../')}
+{_img_kaynak(b)}
 <div class="icerik">{_makale_govde(b)}</div>
 {_alinti(b, ulke["dil"])}
 {_gorusler(b)}
